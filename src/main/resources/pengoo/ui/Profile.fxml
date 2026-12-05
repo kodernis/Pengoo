@@ -4,26 +4,23 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<!-- Profile.fxml - maketa obrazovky profilu (zatial bez fx:id a onAction) -->
-<BorderPane prefHeight="750.0" prefWidth="1100.0" styleClass="root-pane"
-            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="pengoo.ui.ProfileController">
+<BorderPane prefHeight="750.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pengoo.ui.ProfileController">
 
-    <!-- TOP: tlacidlo spat a nadpis -->
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="top-bar">
+        <HBox alignment="CENTER_LEFT" spacing="15.0">
             <padding>
                 <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
             </padding>
-            <Button mnemonicParsing="false" text="Späť" />
+            <Button fx:id="backButton" text="Späť" />
             <Label text="Môj profil">
                 <font>
                     <Font name="System Bold" size="22.0" />
@@ -31,87 +28,80 @@
             </Label>
         </HBox>
     </top>
-
-    <!-- CENTER: obsah profilu so scrollovanim -->
     <center>
-        <ScrollPane fitToWidth="true" BorderPane.alignment="CENTER">
+        <ScrollPane fitToHeight="true" fitToWidth="true">
             <content>
-                <VBox alignment="TOP_CENTER" spacing="20.0">
+                <VBox alignment="CENTER">
                     <padding>
-                        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
                     </padding>
 
-                    <!-- Avatar tucniaka (obrazok sa doplni neskor cez Scene Builder) -->
-                    <ImageView fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true" />
+                    <VBox maxWidth="360.0" spacing="8.0">
 
-                    <!-- Meno a e-mail -->
-                    <VBox alignment="CENTER" spacing="4.0">
-                        <Label text="Maksym">
+                        <Label text="Môj účet">
                             <font>
-                                <Font name="System Bold" size="24.0" />
+                                <Font name="System Bold" size="28.0" />
                             </font>
+                            <VBox.margin>
+                                <Insets bottom="12.0" />
+                            </VBox.margin>
                         </Label>
-                        <Label text="makssag14@gmail.com" />
-                    </VBox>
 
-                    <!-- Statistika: tri karty vedla seba -->
-                    <HBox alignment="CENTER" spacing="20.0">
-                        <VBox alignment="CENTER" prefWidth="180.0" spacing="5.0" styleClass="stat-card">
-                            <padding>
-                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                            </padding>
-                            <Label text="Testy" />
-                            <Label text="12">
-                                <font>
-                                    <Font name="System Bold" size="28.0" />
-                                </font>
-                            </Label>
-                        </VBox>
-                        <VBox alignment="CENTER" prefWidth="180.0" spacing="5.0" styleClass="stat-card">
-                            <padding>
-                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                            </padding>
-                            <Label text="Lekcie" />
-                            <Label text="5">
-                                <font>
-                                    <Font name="System Bold" size="28.0" />
-                                </font>
-                            </Label>
-                        </VBox>
-                        <VBox alignment="CENTER" prefWidth="180.0" spacing="5.0" styleClass="stat-card">
-                            <padding>
-                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                            </padding>
-                            <Label text="Úspešnosť" />
-                            <Label text="87 %">
-                                <font>
-                                    <Font name="System Bold" size="28.0" />
-                                </font>
-                            </Label>
-                        </VBox>
-                    </HBox>
+                        <Label text="Používateľské meno" />
 
-                    <!-- Nastavenia: jazyk a vzhlad -->
-                    <VBox maxWidth="400.0" spacing="8.0" styleClass="settings-box">
-                        <padding>
-                            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                        </padding>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label fx:id="usernameLabel" text="Student">
+                                <font>
+                                    <Font size="16.0" />
+                                </font>
+                            </Label>
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button fx:id="changeUsernameButton" text="⚙" />
+                        </HBox>
+
+                        <Label text="E-mail">
+                            <VBox.margin>
+                                <Insets top="6.0" />
+                            </VBox.margin>
+                        </Label>
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label fx:id="emailLabel" text="student@email.com">
+                                <font>
+                                    <Font size="16.0" />
+                                </font>
+                            </Label>
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button fx:id="changeEmailButton" text="⚙" />
+                        </HBox>
+
+                        <Hyperlink fx:id="changePasswordLink" text="Zmeniť heslo" />
+
                         <Label text="Nastavenia">
                             <font>
-                                <Font name="System Bold" size="16.0" />
+                                <Font name="System Bold" size="22.0" />
                             </font>
+                            <VBox.margin>
+                                <Insets bottom="8.0" top="24.0" />
+                            </VBox.margin>
                         </Label>
-                        <Label text="Jazyk aplikácie" />
-                        <ComboBox maxWidth="1.7976931348623157E308" promptText="Slovenčina" />
-                        <Label text="Vzhľad" />
-                        <ChoiceBox maxWidth="1.7976931348623157E308" />
-                    </VBox>
 
-                    <!-- Tlacidla ulozit a odhlasit -->
-                    <HBox alignment="CENTER" spacing="15.0">
-                        <Button mnemonicParsing="false" prefWidth="160.0" text="Uložiť zmeny" />
-                        <Button mnemonicParsing="false" prefWidth="160.0" text="Odhlásiť sa" />
-                    </HBox>
+                        <Label text="Jazyk aplikácie" />
+                        <ComboBox fx:id="languageBox" maxWidth="1.7976931348623157E308" promptText="Vyber jazyk" />
+
+                        <Label text="Vzhľad">
+                            <VBox.margin>
+                                <Insets top="6.0" />
+                            </VBox.margin>
+                        </Label>
+                        <ChoiceBox fx:id="themeBox" maxWidth="1.7976931348623157E308" />
+
+                        <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" prefHeight="40.0" text="Odhlásiť sa">
+                            <VBox.margin>
+                                <Insets top="20.0" />
+                            </VBox.margin>
+                        </Button>
+                    </VBox>
                 </VBox>
             </content>
         </ScrollPane>
