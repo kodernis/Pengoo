@@ -1,14 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="pengoo.ui.exercises.MatchingController"
-            prefHeight="400.0" prefWidth="600.0">
+<!-- Matching.fxml - uloha: spoj anglicke slova s prekladmi.
+     Vklada sa do exercisePane v Practice.fxml.
+     Tlacidla v oboch stlpcoch vytvara Java kod. -->
+<VBox alignment="CENTER" prefHeight="450.0" prefWidth="800.0" spacing="25.0" styleClass="exercise-pane"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pengoo.ui.exercises.MatchingController">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
 
-</AnchorPane>
+    <!-- Instrukcia k ulohe -->
+    <Label fx:id="instructionLabel" styleClass="instruction-label" text="Spoj slová s ich prekladmi">
+        <font>
+            <Font size="16.0" />
+        </font>
+    </Label>
+
+    <!-- Dva stlpce: anglicke slova vlavo, premiesane preklady vpravo -->
+    <HBox alignment="TOP_CENTER" spacing="60.0">
+        <VBox fx:id="wordsBox" alignment="TOP_CENTER" prefWidth="250.0" spacing="12.0" styleClass="match-column" />
+        <VBox fx:id="translationsBox" alignment="TOP_CENTER" prefWidth="250.0" spacing="12.0" styleClass="match-column" />
+    </HBox>
+</VBox>

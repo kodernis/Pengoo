@@ -1,14 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="pengoo.ui.exercises.ChoiseController"
-            prefHeight="400.0" prefWidth="600.0">
+<!-- Choice.fxml - uloha: vyber spravny preklad.
+     Vklada sa do exercisePane v Practice.fxml.
+     Moznosti odpovede (ToggleButton) vytvara Java kod v optionsBox. -->
+<VBox alignment="CENTER" prefHeight="450.0" prefWidth="800.0" spacing="25.0" styleClass="exercise-pane"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pengoo.ui.exercises.ChoiceController">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
 
-</AnchorPane>
+    <!-- Instrukcia k ulohe -->
+    <Label fx:id="instructionLabel" styleClass="instruction-label" text="Vyber správny preklad">
+        <font>
+            <Font size="16.0" />
+        </font>
+    </Label>
+
+    <!-- Otazka: slovo alebo preklad -->
+    <Label fx:id="wordLabel" styleClass="question-label" text="apple" wrapText="true">
+        <font>
+            <Font name="System Bold" size="36.0" />
+        </font>
+    </Label>
+
+    <!-- Dynamicke moznosti odpovede (2 stlpce) -->
+    <TilePane fx:id="optionsBox" alignment="CENTER" hgap="15.0" maxWidth="560.0" prefColumns="2"
+              prefTileWidth="270.0" vgap="15.0" styleClass="options-pane" />
+</VBox>

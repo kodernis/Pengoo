@@ -1,14 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="pengoo.ui.PracticeController"
-            prefHeight="400.0" prefWidth="600.0">
+<!-- Practice.fxml - spolocne okno testu (zatial bez onAction).
+     Do exercisePane Java kod nacita jednu zo styroch uloh z priecinka exercises/. -->
+<BorderPane prefHeight="750.0" prefWidth="1100.0" styleClass="root-pane"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pengoo.ui.PracticeController">
 
-</AnchorPane>
+    <!-- TOP: ukoncenie testu, cislo otazky a progres -->
+    <top>
+        <VBox spacing="12.0" styleClass="top-bar">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                <Button fx:id="exitButton" mnemonicParsing="false" text="Ukončiť" />
+                <Label text="Precvičovanie">
+                    <font>
+                        <Font name="System Bold" size="22.0" />
+                    </font>
+                </Label>
+                <!-- Volne miesto, aby cislo otazky bolo vpravo -->
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="questionNumberLabel" text="4 / 10">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Label>
+            </HBox>
+            <ProgressBar fx:id="practiceProgressBar" maxWidth="1.7976931348623157E308" progress="0.4" />
+        </VBox>
+    </top>
+
+    <!-- CENTER: prazdny kontajner pre aktualnu ulohu -->
+    <center>
+        <StackPane fx:id="exercisePane" styleClass="exercise-container" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </StackPane>
+    </center>
+
+    <!-- BOTTOM: spatna vazba a tlacidla -->
+    <bottom>
+        <VBox alignment="CENTER" spacing="12.0" styleClass="bottom-bar">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <!-- Spravne / nespravne (text nastavi Java kod) -->
+            <Label fx:id="feedbackLabel" styleClass="feedback-label">
+                <font>
+                    <Font name="System Bold" size="16.0" />
+                </font>
+            </Label>
+            <HBox alignment="CENTER" spacing="15.0">
+                <Button fx:id="checkButton" defaultButton="true" mnemonicParsing="false" prefHeight="40.0"
+                        prefWidth="220.0" styleClass="primary-button" text="Skontrolovať odpoveď" />
+                <!-- Dalej je aktivne az po kontrole odpovede -->
+                <Button fx:id="nextButton" disable="true" mnemonicParsing="false" prefHeight="40.0"
+                        prefWidth="160.0" text="Ďalej" />
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>

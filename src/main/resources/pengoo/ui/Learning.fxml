@@ -1,13 +1,127 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="pengoo.ui.LearningController"
-            prefHeight="400.0" prefWidth="600.0">
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-</AnchorPane>
+<!-- Learning.fxml - ucenie slov, fraz a viet po jednom (zatial bez onAction).
+     Priklady pouzitia vytvara Java kod v examplesBox. -->
+<BorderPane prefHeight="750.0" prefWidth="1100.0" styleClass="root-pane"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pengoo.ui.LearningController">
+
+    <!-- TOP: spat, nazov lekcie, pozicia a progres -->
+    <top>
+        <VBox spacing="12.0" styleClass="top-bar">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                <Button fx:id="backButton" mnemonicParsing="false" text="Späť" />
+                <Label fx:id="lessonNameLabel" text="Lekcia 1: Ovocie">
+                    <font>
+                        <Font name="System Bold" size="22.0" />
+                    </font>
+                </Label>
+                <!-- Volne miesto, aby pozicia bola vpravo -->
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="positionLabel" text="3 / 15">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Label>
+            </HBox>
+            <ProgressBar fx:id="learningProgressBar" maxWidth="1.7976931348623157E308" progress="0.2" />
+        </VBox>
+    </top>
+
+    <!-- CENTER: karta materialu a priklady -->
+    <center>
+        <ScrollPane fitToWidth="true" BorderPane.alignment="CENTER">
+            <content>
+                <VBox spacing="20.0">
+                    <padding>
+                        <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+                    </padding>
+
+                    <!-- Hlavna karta: obrazok vlavo, texty vpravo -->
+                    <HBox alignment="CENTER_LEFT" spacing="35.0" styleClass="material-card">
+                        <padding>
+                            <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+                        </padding>
+
+                        <!-- Obrazok materialu (ak chyba, Java ho len skryje) -->
+                        <ImageView fx:id="materialImage" fitHeight="220.0" fitWidth="220.0"
+                                   pickOnBounds="true" preserveRatio="true" />
+
+                        <VBox alignment="CENTER_LEFT" spacing="8.0" HBox.hgrow="ALWAYS">
+                            <!-- Typ a uroven vedla seba -->
+                            <HBox spacing="10.0">
+                                <Label fx:id="materialTypeLabel" styleClass="badge" text="WORD" />
+                                <Label fx:id="levelLabel" styleClass="badge" text="A1" />
+                            </HBox>
+
+                            <!-- Slovo / fraza / veta a tlacidlo na zvuk -->
+                            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                <Label fx:id="wordLabel" text="apple" wrapText="true">
+                                    <font>
+                                        <Font name="System Bold" size="44.0" />
+                                    </font>
+                                </Label>
+                                <Button fx:id="audioButton" mnemonicParsing="false" prefHeight="44.0"
+                                        prefWidth="44.0" styleClass="play-button" text="▶" />
+                            </HBox>
+
+                            <Label fx:id="transcriptionLabel" styleClass="transcription-label" text="/ˈæp.əl/">
+                                <font>
+                                    <Font size="18.0" />
+                                </font>
+                            </Label>
+                            <Label fx:id="translationLabel" text="jablko" wrapText="true">
+                                <font>
+                                    <Font size="24.0" />
+                                </font>
+                                <VBox.margin>
+                                    <Insets top="6.0" />
+                                </VBox.margin>
+                            </Label>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Priklady pouzitia -->
+                    <Label text="Príklady použitia">
+                        <font>
+                            <Font name="System Bold" size="20.0" />
+                        </font>
+                    </Label>
+                    <VBox fx:id="examplesBox" spacing="10.0" />
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <!-- BOTTOM: navigacia medzi materialmi -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="bottom-bar">
+            <padding>
+                <Insets bottom="20.0" left="40.0" right="40.0" top="15.0" />
+            </padding>
+            <Button fx:id="previousButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="170.0"
+                    text="Predchádzajúce" />
+            <!-- Volne miesto, aby dalsie tlacidla boli vpravo -->
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="practiceButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="150.0"
+                    text="Precvičiť" />
+            <Button fx:id="nextButton" defaultButton="true" mnemonicParsing="false" prefHeight="40.0"
+                    prefWidth="150.0" styleClass="primary-button" text="Ďalej" />
+        </HBox>
+    </bottom>
+</BorderPane>
