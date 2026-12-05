@@ -7,37 +7,13 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <!-- Register.fxml - vytvorenie noveho uctu a vyber jazyka (zatial bez onAction) -->
-<HBox prefHeight="750.0" prefWidth="1100.0" styleClass="root-pane"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="pengoo.ui.RegisterController">
 
-    <!-- Vlavo: tucniak a privitanie -->
-    <VBox alignment="CENTER" prefWidth="550.0" spacing="15.0" styleClass="welcome-pane" HBox.hgrow="ALWAYS">
-        <padding>
-            <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
-        </padding>
-
-        <!-- Tucniak (obrazok sa doplni neskor cez Scene Builder) -->
-        <ImageView fitHeight="220.0" fitWidth="220.0" pickOnBounds="true" preserveRatio="true" />
-
-        <Label styleClass="app-title" text="Pengoo">
-            <font>
-                <Font name="System Bold" size="48.0" />
-            </font>
-        </Label>
-        <Label maxWidth="360.0" styleClass="welcome-text" textAlignment="CENTER" wrapText="true"
-               text="Vytvor si účet a začni sa učiť angličtinu ešte dnes.">
-            <font>
-                <Font size="16.0" />
-            </font>
-        </Label>
-    </VBox>
+<HBox prefHeight="750.0" prefWidth="1100.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pengoo.ui.RegisterController">
 
     <!-- Vpravo: registracny formular -->
     <VBox alignment="CENTER" prefWidth="550.0" styleClass="form-pane" HBox.hgrow="ALWAYS">
@@ -90,8 +66,7 @@
             <!-- Chybova sprava (text nastavi Java kod) -->
             <Label fx:id="errorLabel" styleClass="error-label" textFill="#c0392b" wrapText="true" />
 
-            <Button fx:id="registerButton" defaultButton="true" maxWidth="1.7976931348623157E308"
-                    mnemonicParsing="false" prefHeight="40.0" styleClass="primary-button" text="Registrovať sa">
+            <Button fx:id="registerButton" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" styleClass="primary-button" text="Registrovať sa">
                 <VBox.margin>
                     <Insets top="8.0" />
                 </VBox.margin>
