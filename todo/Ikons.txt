@@ -1,0 +1,12 @@
+fas-cog	- settings
+fas-user - profile
+fas-pen - edit
+fas-arrow-left	- back
+fas-arrow-right - next
+fas-volume-up - audio
+fas-search - search
+fas-lock - password
+fas-check - correct answer
+fas-times - not correct answer
+fas-eye	- show pass
+fas-sign-out-alt - exit

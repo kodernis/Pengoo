@@ -11,16 +11,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<!-- Register.fxml - vytvorenie noveho uctu a vyber jazyka (zatial bez onAction) -->
-
 <HBox prefHeight="750.0" prefWidth="1100.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pengoo.ui.RegisterController">
-
-    <!-- Vpravo: registracny formular -->
     <VBox alignment="CENTER" prefWidth="550.0" styleClass="form-pane" HBox.hgrow="ALWAYS">
         <padding>
             <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
         </padding>
-
         <VBox maxWidth="360.0" spacing="6.0">
             <Label styleClass="form-title" text="Vytvoriť účet">
                 <font>
@@ -30,48 +25,38 @@
                     <Insets bottom="12.0" />
                 </VBox.margin>
             </Label>
-
             <Label text="Používateľské meno" />
             <TextField fx:id="usernameField" />
-
             <Label text="E-mail">
                 <VBox.margin>
                     <Insets top="6.0" />
                 </VBox.margin>
             </Label>
             <TextField fx:id="emailField" promptText="napr. meno@email.sk" />
-
             <Label text="Heslo">
                 <VBox.margin>
                     <Insets top="6.0" />
                 </VBox.margin>
             </Label>
             <PasswordField fx:id="passwordField" />
-
             <Label text="Zopakuj heslo">
                 <VBox.margin>
                     <Insets top="6.0" />
                 </VBox.margin>
             </Label>
             <PasswordField fx:id="repeatPasswordField" />
-
             <Label text="Jazyk">
                 <VBox.margin>
                     <Insets top="6.0" />
                 </VBox.margin>
             </Label>
-            <!-- Zoznam jazykov naplni Java kod z tabulky Language -->
             <ComboBox fx:id="languageBox" maxWidth="1.7976931348623157E308" promptText="Vyber jazyk" />
-
-            <!-- Chybova sprava (text nastavi Java kod) -->
             <Label fx:id="errorLabel" styleClass="error-label" textFill="#c0392b" wrapText="true" />
-
             <Button fx:id="registerButton" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" styleClass="primary-button" text="Registrovať sa">
                 <VBox.margin>
                     <Insets top="8.0" />
                 </VBox.margin>
             </Button>
-
             <HBox alignment="CENTER">
                 <Hyperlink fx:id="loginLink" text="Už mám účet" />
             </HBox>

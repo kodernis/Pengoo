@@ -12,20 +12,22 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<BorderPane prefHeight="750.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pengoo.ui.ProfileController">
-
+<BorderPane prefHeight="750.0" prefWidth="1100.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pengoo.ui.ProfileController">
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <HBox alignment="CENTER_LEFT" prefHeight="65.0" spacing="15.0" styleClass="top-bar">
             <padding>
                 <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
             </padding>
-            <Button fx:id="backButton" text="Späť" />
-            <Label text="Môj profil">
-                <font>
-                    <Font name="System Bold" size="22.0" />
-                </font>
-            </Label>
+            <children>
+                <Button fx:id="backButton" mnemonicParsing="false" text="Späť" />
+                <Label text="Môj profil">
+                    <font>
+                        <Font name="System Bold" size="22.0" />
+                    </font>
+                </Label>
+            </children>
         </HBox>
     </top>
     <center>
@@ -35,73 +37,78 @@
                     <padding>
                         <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
                     </padding>
-
-                    <VBox maxWidth="360.0" spacing="8.0">
-
-                        <Label text="Môj účet">
-                            <font>
-                                <Font name="System Bold" size="28.0" />
-                            </font>
-                            <VBox.margin>
-                                <Insets bottom="12.0" />
-                            </VBox.margin>
-                        </Label>
-
-                        <Label text="Používateľské meno" />
-
-                        <HBox alignment="CENTER_LEFT" spacing="10.0">
-                            <Label fx:id="usernameLabel" text="Student">
-                                <font>
-                                    <Font size="16.0" />
-                                </font>
-                            </Label>
-                            <Region HBox.hgrow="ALWAYS" />
-                            <Button fx:id="changeUsernameButton" text="⚙" />
-                        </HBox>
-
-                        <Label text="E-mail">
-                            <VBox.margin>
-                                <Insets top="6.0" />
-                            </VBox.margin>
-                        </Label>
-
-                        <HBox alignment="CENTER_LEFT" spacing="10.0">
-                            <Label fx:id="emailLabel" text="student@email.com">
-                                <font>
-                                    <Font size="16.0" />
-                                </font>
-                            </Label>
-                            <Region HBox.hgrow="ALWAYS" />
-                            <Button fx:id="changeEmailButton" text="⚙" />
-                        </HBox>
-
-                        <Hyperlink fx:id="changePasswordLink" text="Zmeniť heslo" />
-
-                        <Label text="Nastavenia">
-                            <font>
-                                <Font name="System Bold" size="22.0" />
-                            </font>
-                            <VBox.margin>
-                                <Insets bottom="8.0" top="24.0" />
-                            </VBox.margin>
-                        </Label>
-
-                        <Label text="Jazyk aplikácie" />
-                        <ComboBox fx:id="languageBox" maxWidth="1.7976931348623157E308" promptText="Vyber jazyk" />
-
-                        <Label text="Vzhľad">
-                            <VBox.margin>
-                                <Insets top="6.0" />
-                            </VBox.margin>
-                        </Label>
-                        <ChoiceBox fx:id="themeBox" maxWidth="1.7976931348623157E308" />
-
-                        <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" prefHeight="40.0" text="Odhlásiť sa">
-                            <VBox.margin>
-                                <Insets top="20.0" />
-                            </VBox.margin>
-                        </Button>
-                    </VBox>
+                    <children>
+                        <VBox maxWidth="360.0" spacing="8.0">
+                            <children>
+                                <Label text="Môj účet">
+                                    <font>
+                                        <Font name="System Bold" size="28.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets bottom="12.0" />
+                                    </VBox.margin>
+                                </Label>
+                                <Label text="Používateľské meno" />
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label fx:id="usernameLabel" text="Student">
+                                            <font>
+                                                <Font size="16.0" />
+                                            </font>
+                                        </Label>
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Button fx:id="changeUsernameButton" mnemonicParsing="false">
+                                            <graphic>
+                                                <FontIcon iconLiteral="fas-cog" />
+                                            </graphic>
+                                        </Button>
+                                    </children>
+                                </HBox>
+                                <Label text="E-mail">
+                                    <VBox.margin>
+                                        <Insets top="6.0" />
+                                    </VBox.margin>
+                                </Label>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label fx:id="emailLabel" text="student@email.com">
+                                            <font>
+                                                <Font size="16.0" />
+                                            </font>
+                                        </Label>
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Button fx:id="changeEmailButton" mnemonicParsing="false">
+                                            <graphic>
+                                                <FontIcon iconLiteral="fas-cog" />
+                                            </graphic>
+                                        </Button>
+                                    </children>
+                                </HBox>
+                                <Hyperlink fx:id="changePasswordLink" text="Zmeniť heslo" />
+                                <Label text="Nastavenia">
+                                    <font>
+                                        <Font name="System Bold" size="22.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets bottom="8.0" top="24.0" />
+                                    </VBox.margin>
+                                </Label>
+                                <Label text="Jazyk aplikácie" />
+                                <ComboBox fx:id="languageBox" maxWidth="1.7976931348623157E308" promptText="Vyber jazyk" />
+                                <Label text="Vzhľad">
+                                    <VBox.margin>
+                                        <Insets top="6.0" />
+                                    </VBox.margin>
+                                </Label>
+                                <ChoiceBox fx:id="themeBox" maxWidth="1.7976931348623157E308" />
+                                <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" text="Odhlásiť sa">
+                                    <VBox.margin>
+                                        <Insets top="20.0" />
+                                    </VBox.margin>
+                                </Button>
+                            </children>
+                        </VBox>
+                    </children>
                 </VBox>
             </content>
         </ScrollPane>

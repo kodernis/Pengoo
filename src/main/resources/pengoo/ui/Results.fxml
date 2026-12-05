@@ -1,104 +1,131 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.chart.PieChart?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<!-- Results.fxml - vysledok testu, chyby a historia pokusov (zatial bez onAction).
-     Karty chyb a historie vytvara Java kod v mistakesBox a attemptsBox. -->
-<BorderPane prefHeight="750.0" prefWidth="1100.0" styleClass="root-pane"
-            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="pengoo.ui.ResultsController">
-
-    <!-- TOP: tlacidlo spat a nadpis -->
+<BorderPane prefHeight="750.0" prefWidth="1100.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pengoo.ui.ResultsController">
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="top-bar">
+        <HBox alignment="CENTER_LEFT" prefHeight="65.0" spacing="15.0" styleClass="top-bar">
             <padding>
                 <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
             </padding>
-            <Button fx:id="backButton" mnemonicParsing="false" text="Späť" />
-            <Label text="Výsledky">
-                <font>
-                    <Font name="System Bold" size="22.0" />
-                </font>
-            </Label>
+            <children>
+                <Button fx:id="backButton" mnemonicParsing="false" text="Späť" />
+                <Label text="Výsledky">
+                    <font>
+                        <Font name="System Bold" size="22.0" />
+                    </font>
+                </Label>
+            </children>
         </HBox>
     </top>
-
-    <!-- CENTER: vysledok pokusu a historia -->
     <center>
-        <ScrollPane fitToWidth="true" BorderPane.alignment="CENTER">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
             <content>
-                <VBox spacing="25.0">
+                <VBox alignment="TOP_CENTER" spacing="25.0">
                     <padding>
-                        <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+                        <Insets bottom="30.0" left="30.0" right="30.0" top="20.0" />
                     </padding>
-
-                    <!-- Vysledok konkretneho pokusu (Java ho skryje, ak nie je vybrany pokus) -->
-                    <VBox fx:id="resultBox" spacing="20.0" styleClass="result-box">
-                        <padding>
-                            <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
-                        </padding>
-
-                        <!-- Graf a cisla vedla seba -->
-                        <HBox alignment="CENTER_LEFT" spacing="30.0">
-                            <!-- Spravne / nespravne odpovede (data doplni Java kod) -->
-                            <PieChart fx:id="resultChart" labelsVisible="false" prefHeight="240.0" prefWidth="280.0" />
-
-                            <VBox alignment="CENTER_LEFT" spacing="8.0">
-                                <Label fx:id="resultTitleLabel" text="Výborne!">
-                                    <font>
-                                        <Font name="System Bold" size="30.0" />
-                                    </font>
-                                </Label>
-                                <Label fx:id="lessonNameLabel" text="Lekcia 1: Pozdravy" wrapText="true">
-                                    <font>
-                                        <Font size="16.0" />
-                                    </font>
-                                </Label>
-                                <Label fx:id="scoreLabel" text="8 / 10 bodov · 80 %">
+                    <children>
+                        <HBox alignment="CENTER" spacing="20.0" styleClass="statistics-box">
+                            <children>
+                                <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label fx:id="completedTopicsLabel" text="3 / 10">
+                                            <font>
+                                                <Font name="System Bold" size="28.0" />
+                                            </font>
+                                        </Label>
+                                        <Label text="Dokončené témy">
+                                            <font>
+                                                <Font size="14.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </VBox>
+                                <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label fx:id="completedLessonsLabel" text="12 / 50">
+                                            <font>
+                                                <Font name="System Bold" size="28.0" />
+                                            </font>
+                                        </Label>
+                                        <Label text="Dokončené lekcie">
+                                            <font>
+                                                <Font size="14.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </VBox>
+                                <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label fx:id="completedTestsLabel" text="18">
+                                            <font>
+                                                <Font name="System Bold" size="28.0" />
+                                            </font>
+                                        </Label>
+                                        <Label text="Absolvované testy">
+                                            <font>
+                                                <Font size="14.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15.0">
+                            <children>
+                                <Label text="História testov">
                                     <font>
                                         <Font name="System Bold" size="22.0" />
                                     </font>
-                                    <VBox.margin>
-                                        <Insets top="8.0" />
-                                    </VBox.margin>
                                 </Label>
-                                <Label fx:id="correctLabel" styleClass="correct-label" text="Správne odpovede: 8" />
-                                <Label fx:id="incorrectLabel" styleClass="incorrect-label" text="Nesprávne odpovede: 2" />
-                            </VBox>
+                                <Region HBox.hgrow="ALWAYS" />
+                                <ComboBox fx:id="topicFilterBox" prefWidth="220.0" promptText="Všetky témy" />
+                            </children>
                         </HBox>
-
-                        <!-- Tlacidla -->
-                        <HBox spacing="15.0">
-                            <Button fx:id="retryButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0"
-                                    styleClass="primary-button" text="Zopakovať test" />
-                            <Button fx:id="topicsButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0"
-                                    text="Späť na témy" />
-                        </HBox>
-
-                        <!-- Zoznam chyb -->
-                        <Label text="Nesprávne odpovede">
-                            <font>
-                                <Font name="System Bold" size="18.0" />
-                            </font>
-                        </Label>
-                        <VBox fx:id="mistakesBox" spacing="10.0" />
-                    </VBox>
-
-                    <!-- Historia vsetkych pokusov -->
-                    <Label text="História testov">
-                        <font>
-                            <Font name="System Bold" size="22.0" />
-                        </font>
-                    </Label>
-                    <VBox fx:id="attemptsBox" spacing="10.0" />
+                        <VBox fx:id="attemptsBox" spacing="12.0">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" minHeight="80.0" spacing="20.0" styleClass="attempt-row">
+                                    <padding>
+                                        <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+                                    </padding>
+                                    <children>
+                                        <VBox spacing="5.0">
+                                            <children>
+                                                <Label text="Computer basics">
+                                                    <font>
+                                                        <Font name="System Bold" size="20.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label text="Information Technology - 05.12.2026">
+                                                    <font>
+                                                        <Font size="14.0" />
+                                                    </font>
+                                                </Label>
+                                            </children>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Label text="Chyby: 3">
+                                            <font>
+                                                <Font size="16.0" />
+                                            </font>
+                                        </Label>
+                                        <FontIcon iconLiteral="fas-check-circle" iconSize="22" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
                 </VBox>
             </content>
         </ScrollPane>

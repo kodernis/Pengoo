@@ -2,35 +2,61 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<!-- Choice.fxml - uloha: vyber spravny preklad.
-     Vklada sa do exercisePane v Practice.fxml.
-     Moznosti odpovede (ToggleButton) vytvara Java kod v optionsBox. -->
-<VBox alignment="CENTER" prefHeight="450.0" prefWidth="800.0" spacing="25.0" styleClass="exercise-pane"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="pengoo.ui.exercises.ChoiceController">
+<VBox alignment="CENTER" spacing="25.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pengoo.ui.exercises.ChoiceController">
+    <fx:define>
+        <ToggleGroup fx:id="answerGroup" />
+    </fx:define>
     <padding>
         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
     </padding>
-
-    <!-- Instrukcia k ulohe -->
-    <Label fx:id="instructionLabel" styleClass="instruction-label" text="Vyber správny preklad">
-        <font>
-            <Font size="16.0" />
-        </font>
-    </Label>
-
-    <!-- Otazka: slovo alebo preklad -->
-    <Label fx:id="wordLabel" styleClass="question-label" text="apple" wrapText="true">
-        <font>
-            <Font name="System Bold" size="36.0" />
-        </font>
-    </Label>
-
-    <!-- Dynamicke moznosti odpovede (2 stlpce) -->
-    <TilePane fx:id="optionsBox" alignment="CENTER" hgap="15.0" maxWidth="560.0" prefColumns="2"
-              prefTileWidth="270.0" vgap="15.0" styleClass="options-pane" />
+    <children>
+        <Label fx:id="instructionLabel" alignment="CENTER" text="Vyber správny preklad" textAlignment="CENTER" wrapText="true">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+        <Label fx:id="materialLabel" alignment="CENTER" maxWidth="800.0" text="I use a computer every day." textAlignment="CENTER" wrapText="true">
+            <font>
+                <Font name="System Bold" size="28.0" />
+            </font>
+        </Label>
+        <GridPane alignment="CENTER" hgap="20.0" maxWidth="800.0" vgap="20.0">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50.0" />
+                <ColumnConstraints percentWidth="50.0" />
+            </columnConstraints>
+            <VBox.margin>
+                <Insets top="20.0" />
+            </VBox.margin>
+            <children>
+                <ToggleButton fx:id="answerButton1" maxWidth="Infinity" minHeight="90.0" mnemonicParsing="false" text="Každý deň používam počítač." textAlignment="CENTER" toggleGroup="$answerGroup" wrapText="true">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </ToggleButton>
+                <ToggleButton fx:id="answerButton2" maxWidth="Infinity" minHeight="90.0" mnemonicParsing="false" text="Potrebujem nový počítač." textAlignment="CENTER" toggleGroup="$answerGroup" wrapText="true" GridPane.columnIndex="1">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </ToggleButton>
+                <ToggleButton fx:id="answerButton3" maxWidth="Infinity" minHeight="90.0" mnemonicParsing="false" text="Pracujem v kancelárii." textAlignment="CENTER" toggleGroup="$answerGroup" wrapText="true" GridPane.rowIndex="1">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </ToggleButton>
+                <ToggleButton fx:id="answerButton4" maxWidth="Infinity" minHeight="90.0" mnemonicParsing="false" text="Zapni počítač." textAlignment="CENTER" toggleGroup="$answerGroup" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </ToggleButton>
+            </children>
+        </GridPane>
+    </children>
 </VBox>

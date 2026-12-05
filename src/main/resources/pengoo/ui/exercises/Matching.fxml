@@ -1,31 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<!-- Matching.fxml - uloha: spoj anglicke slova s prekladmi.
-     Vklada sa do exercisePane v Practice.fxml.
-     Tlacidla v oboch stlpcoch vytvara Java kod. -->
-<VBox alignment="CENTER" prefHeight="450.0" prefWidth="800.0" spacing="25.0" styleClass="exercise-pane"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="pengoo.ui.exercises.MatchingController">
+<VBox alignment="CENTER" spacing="25.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pengoo.ui.exercises.MatchingController">
     <padding>
         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
     </padding>
-
-    <!-- Instrukcia k ulohe -->
-    <Label fx:id="instructionLabel" styleClass="instruction-label" text="Spoj slová s ich prekladmi">
-        <font>
-            <Font size="16.0" />
-        </font>
-    </Label>
-
-    <!-- Dva stlpce: anglicke slova vlavo, premiesane preklady vpravo -->
-    <HBox alignment="TOP_CENTER" spacing="60.0">
-        <VBox fx:id="wordsBox" alignment="TOP_CENTER" prefWidth="250.0" spacing="12.0" styleClass="match-column" />
-        <VBox fx:id="translationsBox" alignment="TOP_CENTER" prefWidth="250.0" spacing="12.0" styleClass="match-column" />
-    </HBox>
+    <children>
+        <Label alignment="CENTER" text="Priraď slová k správnym prekladom" textAlignment="CENTER" wrapText="true">
+            <font>
+                <Font size="22.0" />
+            </font>
+        </Label>
+        <GridPane alignment="CENTER" hgap="40.0" maxWidth="600.0" vgap="15.0">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50.0" />
+                <ColumnConstraints percentWidth="50.0" />
+            </columnConstraints>
+            <VBox.margin>
+                <Insets top="20.0" />
+            </VBox.margin>
+            <children>
+                <Button fx:id="wordButton1" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Computer" wrapText="true">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Button>
+                <Button fx:id="wordButton2" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Keyboard" wrapText="true" GridPane.rowIndex="1">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Button>
+                <Button fx:id="wordButton3" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Mouse" wrapText="true" GridPane.rowIndex="2">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Button>
+                <Button fx:id="wordButton4" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Screen" wrapText="true" GridPane.rowIndex="3">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Button>
+                <Button fx:id="translationButton1" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Obrazovka" wrapText="true" GridPane.columnIndex="1">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Button>
+                <Button fx:id="translationButton2" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Myš" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Button>
+                <Button fx:id="translationButton3" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Počítač" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Button>
+                <Button fx:id="translationButton4" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Klávesnica" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Button>
+            </children>
+        </GridPane>
+        <Label fx:id="pairsCountLabel" text="Priradené dvojice: 0 / 4">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+    </children>
 </VBox>

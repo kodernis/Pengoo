@@ -2,33 +2,61 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<!-- Sentence.fxml - uloha: vyber spravnu vetu so zadanym slovom.
-     Vklada sa do exercisePane v Practice.fxml.
-     Vety (ToggleButton s wrapText) vytvara Java kod v optionsBox. -->
-<VBox alignment="CENTER" prefHeight="450.0" prefWidth="800.0" spacing="25.0" styleClass="exercise-pane"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="pengoo.ui.exercises.SentenceController">
+<VBox alignment="CENTER" spacing="25.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pengoo.ui.exercises.SentenceController">
+    <fx:define>
+        <ToggleGroup fx:id="answerGroup" />
+    </fx:define>
     <padding>
         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
     </padding>
-
-    <!-- Instrukcia k ulohe -->
-    <Label fx:id="instructionLabel" styleClass="instruction-label" text="Vyber správnu vetu">
-        <font>
-            <Font size="16.0" />
-        </font>
-    </Label>
-
-    <!-- Slovo, ktore ma byt vo vete -->
-    <Label fx:id="wordLabel" styleClass="question-label" text="to borrow" wrapText="true">
-        <font>
-            <Font name="System Bold" size="32.0" />
-        </font>
-    </Label>
-
-    <!-- Dynamicke vety pod sebou -->
-    <VBox fx:id="optionsBox" alignment="TOP_CENTER" maxWidth="600.0" spacing="12.0" styleClass="options-pane" />
+    <children>
+        <Label fx:id="instructionLabel" alignment="CENTER" text="Doplň chýbajúce slovo" textAlignment="CENTER" wrapText="true">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+        <Label fx:id="sentenceLabel" alignment="CENTER" maxWidth="800.0" text="Can I _____ your pen?" textAlignment="CENTER" wrapText="true">
+            <font>
+                <Font name="System Bold" size="28.0" />
+            </font>
+        </Label>
+        <GridPane alignment="CENTER" hgap="20.0" maxWidth="440.0" vgap="20.0">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50.0" />
+                <ColumnConstraints percentWidth="50.0" />
+            </columnConstraints>
+            <VBox.margin>
+                <Insets top="20.0" />
+            </VBox.margin>
+            <children>
+                <ToggleButton fx:id="answerButton1" maxWidth="Infinity" minHeight="90.0" mnemonicParsing="false" text="sleep" toggleGroup="$answerGroup" wrapText="true">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </ToggleButton>
+                <ToggleButton fx:id="answerButton2" maxWidth="Infinity" minHeight="90.0" mnemonicParsing="false" text="borrow" toggleGroup="$answerGroup" wrapText="true" GridPane.columnIndex="1">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </ToggleButton>
+                <ToggleButton fx:id="answerButton3" maxWidth="Infinity" minHeight="90.0" mnemonicParsing="false" text="listen" toggleGroup="$answerGroup" wrapText="true" GridPane.rowIndex="1">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </ToggleButton>
+                <ToggleButton fx:id="answerButton4" maxWidth="Infinity" minHeight="90.0" mnemonicParsing="false" text="arrive" toggleGroup="$answerGroup" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </ToggleButton>
+            </children>
+        </GridPane>
+    </children>
 </VBox>

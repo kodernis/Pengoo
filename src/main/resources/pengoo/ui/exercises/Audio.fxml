@@ -1,38 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<!-- Audio.fxml - uloha: vyber slovo, ktore pocujes.
-     Vklada sa do exercisePane v Practice.fxml.
-     Moznosti odpovede (ToggleButton) vytvara Java kod v optionsBox. -->
-<VBox alignment="CENTER" prefHeight="450.0" prefWidth="800.0" spacing="25.0" styleClass="exercise-pane"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="pengoo.ui.exercises.AudioController">
+<VBox alignment="CENTER" spacing="25.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pengoo.ui.exercises.AudioController">
+    <fx:define>
+        <ToggleGroup fx:id="answerGroup" />
+    </fx:define>
     <padding>
         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
     </padding>
-
-    <!-- Instrukcia k ulohe -->
-    <Label fx:id="instructionLabel" styleClass="instruction-label" text="Čo počuješ?">
-        <font>
-            <Font size="16.0" />
-        </font>
-    </Label>
-
-    <!-- Tlacidlo na prehratie zvuku (onAction #playAudio sa doplni s controllerom) -->
-    <Button fx:id="playButton" mnemonicParsing="false" prefHeight="90.0" prefWidth="90.0"
-            styleClass="play-button" text="▶">
-        <font>
-            <Font size="32.0" />
-        </font>
-    </Button>
-
-    <!-- Dynamicke moznosti odpovede (2 stlpce) -->
-    <TilePane fx:id="optionsBox" alignment="CENTER" hgap="15.0" maxWidth="560.0" prefColumns="2"
-              prefTileWidth="270.0" vgap="15.0" styleClass="options-pane" />
+    <children>
+        <Label text="Vyber správnu zvukovú nahrávku">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+        <Label fx:id="wordLabel" alignment="CENTER" text="Computer" textAlignment="CENTER" wrapText="true">
+            <font>
+                <Font name="System Bold" size="32.0" />
+            </font>
+        </Label>
+        <GridPane alignment="CENTER" hgap="20.0" maxWidth="440.0" vgap="20.0">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50.0" />
+                <ColumnConstraints percentWidth="50.0" />
+            </columnConstraints>
+            <VBox.margin>
+                <Insets top="20.0" />
+            </VBox.margin>
+            <children>
+                <ToggleButton fx:id="answerButton1" maxWidth="Infinity" mnemonicParsing="false" prefHeight="90.0" toggleGroup="$answerGroup">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-volume-up" iconSize="30" />
+                    </graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="answerButton2" maxWidth="Infinity" mnemonicParsing="false" prefHeight="90.0" toggleGroup="$answerGroup" GridPane.columnIndex="1">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-volume-up" iconSize="30" />
+                    </graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="answerButton3" maxWidth="Infinity" mnemonicParsing="false" prefHeight="90.0" toggleGroup="$answerGroup" GridPane.rowIndex="1">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-volume-up" iconSize="30" />
+                    </graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="answerButton4" maxWidth="Infinity" mnemonicParsing="false" prefHeight="90.0" toggleGroup="$answerGroup" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-volume-up" iconSize="30" />
+                    </graphic>
+                </ToggleButton>
+            </children>
+        </GridPane>
+    </children>
 </VBox>
