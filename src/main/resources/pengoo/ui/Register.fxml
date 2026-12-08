@@ -52,13 +52,13 @@
             </Label>
             <ComboBox fx:id="languageBox" maxWidth="1.7976931348623157E308" promptText="Vyber jazyk" />
             <Label fx:id="errorLabel" styleClass="error-label" textFill="#c0392b" wrapText="true" />
-            <Button fx:id="registerButton" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" styleClass="primary-button" text="Registrovať sa">
+            <Button fx:id="registerButton" defaultButton="true" onAction="#register" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" styleClass="primary-button" text="Registrovať sa">
                 <VBox.margin>
                     <Insets top="8.0" />
                 </VBox.margin>
             </Button>
             <HBox alignment="CENTER">
-                <Hyperlink fx:id="loginLink" text="Už mám účet" />
+                <Hyperlink fx:id="loginLink" onAction="#openLogin" text="Už mám účet" />
             </HBox>
         </VBox>
     </VBox>

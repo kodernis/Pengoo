@@ -7,10 +7,11 @@ import pengoo.languages.LanguageDao;
 import pengoo.languages.PostgresLanguageDao;
 import pengoo.users.PostgresUserDao;
 import pengoo.users.UserDao;
+import pengoo.users.UserService;
 
 import java.util.TimeZone;
 
-// Factory - jedno miesto, kde sa vytvaraju objekty pre celu aplikaciu (navrhovy vzor Factory).
+// Factory jedno miesto, kde sa vytvaraju objekty pre celu aplikaciu (navrhovy vzor Factory).
 // enum s jednou hodnotou INSTANCE zaruci, ze Factory existuje iba raz (singleton).
 // Kazdy objekt sa vytvori az pri prvom pouziti a potom sa uz iba vracia ten isty.
 public enum Factory {
@@ -19,6 +20,7 @@ public enum Factory {
     private JdbcTemplate jdbcTemplate;
     private LanguageDao languageDao;
     private UserDao userDao;
+    private UserService userService;
 
     // Windows hlasi staru casovu zonu "Europe/Kiev", ktoru novsi PostgreSQL nepozna.
     // Preto ju zmenime na nove meno "Europe/Kyiv". Volame aj z testov.
@@ -31,7 +33,7 @@ public enum Factory {
     public JdbcTemplate getJdbcTemplate() {
         if (jdbcTemplate == null) {
             fixTimeZone();
-            // HikariCP (https://github.com/brettwooldridge/HikariCP) - connection pool,
+            // HikariCP (https://github.com/brettwooldridge/HikariCP) connection pool,
             // drzi otvorene spojenia s databazou a pouziva ich opakovane.
             // Udaje musia sediet s docker-compose.yaml.
             HikariConfig config = new HikariConfig();
@@ -55,5 +57,12 @@ public enum Factory {
             userDao = new PostgresUserDao(getJdbcTemplate());
         }
         return userDao;
+    }
+
+    public UserService getUserService() {
+        if (userService == null) {
+            userService = new UserService(getUserDao());
+        }
+        return userService;
     }
 }

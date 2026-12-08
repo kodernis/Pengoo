@@ -1,0 +1,24 @@
+package pengoo.ui;
+
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+
+import java.io.IOException;
+
+// ScreenSwitcher prepina obrazovky v jednom okne.
+// Nacita FXML a vymeni obsah aktualnej sceny, okno zostane to iste.
+public class ScreenSwitcher {
+
+    // node = hociktory prvok z aktualnej obrazovky (napr. tlacidlo), cez neho najdeme scenu
+    // fxmlName = nazov suboru v resources/pengoo/ui, napr. "Topics.fxml"
+    public static void switchTo(Node node, String fxmlName) {
+        try {
+            FXMLLoader loader = new FXMLLoader(ScreenSwitcher.class.getResource("/pengoo/ui/" + fxmlName));
+            Parent root = loader.load();
+            node.getScene().setRoot(root);
+        } catch (IOException e) {
+            throw new RuntimeException("Nepodarilo sa otvoriť obrazovku " + fxmlName, e);
+        }
+    }
+}
