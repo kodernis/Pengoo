@@ -1,4 +1,4 @@
 package pengoo.ui.exercises;
 
-public class ChoiseController {
+public class ChoiceController {
 }
