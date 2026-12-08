@@ -5,6 +5,9 @@ import com.zaxxer.hikari.HikariDataSource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import pengoo.languages.LanguageDao;
 import pengoo.languages.PostgresLanguageDao;
+import pengoo.users.PostgresUserDao;
+import pengoo.users.UserDao;
+
 import java.util.TimeZone;
 
 // Factory - jedno miesto, kde sa vytvaraju objekty pre celu aplikaciu (navrhovy vzor Factory).
@@ -15,14 +18,19 @@ public enum Factory {
 
     private JdbcTemplate jdbcTemplate;
     private LanguageDao languageDao;
+    private UserDao userDao;
+
+    // Windows hlasi staru casovu zonu "Europe/Kiev", ktoru novsi PostgreSQL nepozna.
+    // Preto ju zmenime na nove meno "Europe/Kyiv". Volame aj z testov.
+    public static void fixTimeZone() {
+        if (TimeZone.getDefault().getID().equals("Europe/Kiev")) {
+            TimeZone.setDefault(TimeZone.getTimeZone("Europe/Kyiv"));
+        }
+    }
 
     public JdbcTemplate getJdbcTemplate() {
         if (jdbcTemplate == null) {
-            // Windows hlasi staru casovu zonu "Europe/Kiev", ktoru novsi PostgreSQL nepozna.
-            // Preto ju zmenime na nove meno "Europe/Kyiv".
-            if (TimeZone.getDefault().getID().equals("Europe/Kiev")) {
-                TimeZone.setDefault(TimeZone.getTimeZone("Europe/Kyiv"));
-            }
+            fixTimeZone();
             // HikariCP (https://github.com/brettwooldridge/HikariCP) - connection pool,
             // drzi otvorene spojenia s databazou a pouziva ich opakovane.
             // Udaje musia sediet s docker-compose.yaml.
@@ -40,5 +48,12 @@ public enum Factory {
             languageDao = new PostgresLanguageDao(getJdbcTemplate());
         }
         return languageDao;
+    }
+
+    public UserDao getUserDao() {
+        if (userDao == null) {
+            userDao = new PostgresUserDao(getJdbcTemplate());
+        }
+        return userDao;
     }
 }
