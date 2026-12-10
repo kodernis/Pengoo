@@ -5,6 +5,8 @@ import com.zaxxer.hikari.HikariDataSource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import pengoo.languages.LanguageDao;
 import pengoo.languages.PostgresLanguageDao;
+import pengoo.topics.PostgresTopicDao;
+import pengoo.topics.TopicDao;
 import pengoo.users.PostgresUserDao;
 import pengoo.users.UserDao;
 import pengoo.users.UserService;
@@ -21,6 +23,10 @@ public enum Factory {
     private LanguageDao languageDao;
     private UserDao userDao;
     private UserService userService;
+    private TopicDao topicDao;
+
+
+
 
     // Windows hlasi staru casovu zonu "Europe/Kiev", ktoru novsi PostgreSQL nepozna.
     // Preto ju zmenime na nove meno "Europe/Kyiv". Volame aj z testov.
@@ -65,4 +71,15 @@ public enum Factory {
         }
         return userService;
     }
+
+
+
+    //topic
+    public TopicDao getTopicDao(){
+        if(topicDao == null){
+            topicDao = new PostgresTopicDao(getJdbcTemplate());
+        }
+        return topicDao;
+    }
+
 }
