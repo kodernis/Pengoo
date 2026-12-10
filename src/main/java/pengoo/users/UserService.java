@@ -62,4 +62,46 @@ public class UserService {
         }
         return user;
     }
+
+    public void changeUsername(User user, String newUsername) {
+        if (newUsername.isBlank()) {
+            throw new IllegalArgumentException("Meno nemôže byť prázdne.");
+        }
+        String oldUsername = user.getUsername();
+        user.setUsername(newUsername.trim());
+        try {
+            userDao.update(user);
+        } catch (DuplicateKeyException e) {
+            // ak sa nepodari ulozit, vratime povodne meno
+            user.setUsername(oldUsername);
+            throw new IllegalArgumentException("Toto meno už používa iný používateľ.");
+        }
+    }
+
+    public void changeEmail(User user, String newEmail) {
+        if (newEmail.isBlank() || !newEmail.contains("@")) {
+            throw new IllegalArgumentException("Neplatný e-mail.");
+        }
+        String oldEmail = user.getEmail();
+        user.setEmail(newEmail.trim().toLowerCase());
+        try {
+            userDao.update(user);
+        } catch (DuplicateKeyException e) {
+            user.setEmail(oldEmail);
+            throw new IllegalArgumentException("Tento e-mail už používa iný používateľ.");
+        }
+    }
+
+    public void changePassword(User user, String newPassword) {
+        if (newPassword.length() < 6) {
+            throw new IllegalArgumentException("Heslo musí mať aspoň 6 znakov.");
+        }
+        user.setPasswordHash(passwordEncoder.encode(newPassword));
+        userDao.update(user);
+    }
+
+    public void changeLanguage(User user, Language language) {
+        user.setPreferredLanguageId(language.getId());
+        userDao.update(user);
+    }
 }

@@ -19,7 +19,7 @@
                 <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
             </padding>
             <children>
-                <Button fx:id="backButton" mnemonicParsing="false" text="Späť" />
+                <Button fx:id="backButton" mnemonicParsing="false" onAction="#goBack" text="Späť" />
                 <Label text="Výsledky">
                     <font>
                         <Font name="System Bold" size="22.0" />

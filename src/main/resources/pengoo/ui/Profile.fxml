@@ -21,7 +21,7 @@
                 <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
             </padding>
             <children>
-                <Button fx:id="backButton" mnemonicParsing="false" text="Späť" />
+                <Button fx:id="backButton" mnemonicParsing="false" onAction="#goBack" text="Späť" />
                 <Label text="Môj profil">
                     <font>
                         <Font name="System Bold" size="22.0" />
@@ -57,7 +57,7 @@
                                             </font>
                                         </Label>
                                         <Region HBox.hgrow="ALWAYS" />
-                                        <Button fx:id="changeUsernameButton" mnemonicParsing="false">
+                                        <Button fx:id="changeUsernameButton" mnemonicParsing="false" onAction="#changeUsername">
                                             <graphic>
                                                 <FontIcon iconLiteral="fas-cog" />
                                             </graphic>
@@ -77,14 +77,14 @@
                                             </font>
                                         </Label>
                                         <Region HBox.hgrow="ALWAYS" />
-                                        <Button fx:id="changeEmailButton" mnemonicParsing="false">
+                                        <Button fx:id="changeEmailButton" mnemonicParsing="false" onAction="#changeEmail">
                                             <graphic>
                                                 <FontIcon iconLiteral="fas-cog" />
                                             </graphic>
                                         </Button>
                                     </children>
                                 </HBox>
-                                <Hyperlink fx:id="changePasswordLink" text="Zmeniť heslo" />
+                                <Hyperlink fx:id="changePasswordLink" onAction="#changePassword" text="Zmeniť heslo" />
                                 <Label text="Nastavenia">
                                     <font>
                                         <Font name="System Bold" size="22.0" />
@@ -94,14 +94,14 @@
                                     </VBox.margin>
                                 </Label>
                                 <Label text="Jazyk aplikácie" />
-                                <ComboBox fx:id="languageBox" maxWidth="1.7976931348623157E308" promptText="Vyber jazyk" />
+                                <ComboBox fx:id="languageBox" maxWidth="1.7976931348623157E308" onAction="#changeLanguage" promptText="Vyber jazyk" />
                                 <Label text="Vzhľad">
                                     <VBox.margin>
                                         <Insets top="6.0" />
                                     </VBox.margin>
                                 </Label>
                                 <ChoiceBox fx:id="themeBox" maxWidth="1.7976931348623157E308" />
-                                <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" text="Odhlásiť sa">
+                                <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#logout" prefHeight="40.0" text="Odhlásiť sa">
                                     <VBox.margin>
                                         <Insets top="20.0" />
                                     </VBox.margin>
