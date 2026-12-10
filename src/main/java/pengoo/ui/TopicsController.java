@@ -87,6 +87,14 @@ public class TopicsController {
         startButton.setPrefWidth(120);
         startButton.setPrefHeight(32);
 
+        startButton.setOnAction(event ->
+                ScreenSwitcher.switchTo(
+                        startButton,
+                        "Lessons.fxml",
+                        (LessonsController controller) -> controller.setTopic(topic)
+                )
+        );
+
         Label progressLabel = new Label("0%");
         progressLabel.setPrefWidth(65);
         progressLabel.setAlignment(Pos.CENTER_RIGHT);
