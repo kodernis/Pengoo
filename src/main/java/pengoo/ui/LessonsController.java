@@ -18,6 +18,9 @@ import pengoo.Factory;
 import pengoo.lessons.Lesson;
 import pengoo.lessons.LessonDao;
 import pengoo.topics.Topic;
+import pengoo.Session;
+import pengoo.lessons.UserLessonDao;
+
 
 import java.util.List;
 
@@ -39,7 +42,7 @@ public class LessonsController {
     private VBox lessonsBox;
 
     private final LessonDao lessonDao = Factory.INSTANCE.getLessonDao();
-
+    private final UserLessonDao userLessonDao = Factory.INSTANCE.getUserLessonDao();
     private Topic topic;
     private List<Lesson> lessons = List.of();
 
@@ -61,13 +64,9 @@ public class LessonsController {
 
     public void setTopic(Topic topic) {
         this.topic = topic;
-
         topicNameLabel.setText(topic.getName());
-
         lessons = lessonDao.getByTopicId(topic.getId());
-
         lessonsCountLabel.setText("Počet lekcií: " + lessons.size());
-
         showLessons("");
     }
 
@@ -82,6 +81,9 @@ public class LessonsController {
     }
 
     private HBox createLessonRow(Lesson lesson) {
+        long userId = Session.getCurrentUser().getId();
+        boolean studied = userLessonDao.isStudied(userId, lesson.getId());
+
         HBox row = new HBox(20);
 
         row.setAlignment(Pos.CENTER_LEFT);
@@ -101,11 +103,25 @@ public class LessonsController {
         Button testButton = new Button("Test");
         testButton.setPrefWidth(80);
         testButton.setPrefHeight(32);
-        testButton.setDisable(true);
+        testButton.setDisable(!studied);
 
-        Button learnButton = new Button("Učiť sa");
+        Button learnButton;
+
+        if (studied) {
+            learnButton = new Button("Zopakovať");
+        } else {
+            learnButton = new Button("Učiť sa");
+        }
         learnButton.setPrefWidth(120);
         learnButton.setPrefHeight(32);
+
+        learnButton.setOnAction(event ->
+                ScreenSwitcher.switchTo(
+                        learnButton,
+                        "Learning.fxml",
+                        (LearningController controller) ->
+                                controller.setLesson(lesson,topic)
+                ));
 
         FontIcon statusIcon = new FontIcon();
         statusIcon.setIconLiteral("far-circle");

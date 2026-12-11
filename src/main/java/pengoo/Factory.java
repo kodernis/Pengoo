@@ -10,15 +10,20 @@ import pengoo.attempts.PostgresAttemptAnswerDao;
 import pengoo.attempts.PostgresAttemptDao;
 import pengoo.attempts.PostgresAttemptQuestionDao;
 import pengoo.attempts.StatisticsService;
+
 import pengoo.languages.LanguageDao;
 import pengoo.languages.PostgresLanguageDao;
 
+import pengoo.materials.*;
 import pengoo.topics.PostgresTopicDao;
 import pengoo.topics.TopicDao;
 
 
 import pengoo.lessons.LessonDao;
 import pengoo.lessons.PostgresLessonDao;
+
+import pengoo.lessons.UserLessonDao;
+import pengoo.lessons.PostgresUserLessonDao;
 
 import pengoo.users.PostgresUserDao;
 import pengoo.users.UserDao;
@@ -39,10 +44,12 @@ public enum Factory {
     private TopicDao topicDao;
     private LessonDao lessonDao;
     private AttemptDao attemptDao;
+    private LearningMaterialDao learningMaterialDao;
+    private MaterialTranslationDao materialTranslationDao;
     private AttemptQuestionDao attemptQuestionDao;
     private AttemptAnswerDao attemptAnswerDao;
     private StatisticsService statisticsService;
-
+    private UserLessonDao userLessonDao;
 
 
     // Windows hlasi staru casovu zonu "Europe/Kiev", ktoru novsi PostgreSQL nepozna.
@@ -103,6 +110,33 @@ public enum Factory {
             lessonDao = new PostgresLessonDao(getJdbcTemplate());
         }
         return lessonDao;
+    }
+
+    //learning_material
+    public LearningMaterialDao getLearningMaterialDao(){
+        if(learningMaterialDao == null){
+            learningMaterialDao = new PostgresLearningMaterialDao(getJdbcTemplate());
+        }
+
+        return learningMaterialDao;
+    }
+
+    //material_translation
+    public MaterialTranslationDao getMaterialTranslationDao(){
+        if(materialTranslationDao == null){
+            materialTranslationDao = new PostgresMaterialTranslationDao(getJdbcTemplate());
+        }
+
+        return materialTranslationDao;
+    }
+
+    //user_lesson
+    public UserLessonDao getUserLessonDao(){
+        if(userLessonDao == null){
+            userLessonDao = new PostgresUserLessonDao(getJdbcTemplate());
+        }
+
+        return userLessonDao;
     }
 
     //attempt
