@@ -3,6 +3,12 @@ package pengoo;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.springframework.jdbc.core.JdbcTemplate;
+import pengoo.attempts.AttemptAnswerDao;
+import pengoo.attempts.AttemptDao;
+import pengoo.attempts.AttemptQuestionDao;
+import pengoo.attempts.PostgresAttemptAnswerDao;
+import pengoo.attempts.PostgresAttemptDao;
+import pengoo.attempts.PostgresAttemptQuestionDao;
 import pengoo.languages.LanguageDao;
 import pengoo.languages.PostgresLanguageDao;
 
@@ -31,6 +37,9 @@ public enum Factory {
     private UserService userService;
     private TopicDao topicDao;
     private LessonDao lessonDao;
+    private AttemptDao attemptDao;
+    private AttemptQuestionDao attemptQuestionDao;
+    private AttemptAnswerDao attemptAnswerDao;
 
 
 
@@ -94,4 +103,25 @@ public enum Factory {
         return lessonDao;
     }
 
+    //attempt
+    public AttemptDao getAttemptDao() {
+        if (attemptDao == null) {
+            attemptDao = new PostgresAttemptDao(getJdbcTemplate());
+        }
+        return attemptDao;
+    }
+
+    public AttemptQuestionDao getAttemptQuestionDao() {
+        if (attemptQuestionDao == null) {
+            attemptQuestionDao = new PostgresAttemptQuestionDao(getJdbcTemplate());
+        }
+        return attemptQuestionDao;
+    }
+
+    public AttemptAnswerDao getAttemptAnswerDao() {
+        if (attemptAnswerDao == null) {
+            attemptAnswerDao = new PostgresAttemptAnswerDao(getJdbcTemplate());
+        }
+        return attemptAnswerDao;
+    }
 }
