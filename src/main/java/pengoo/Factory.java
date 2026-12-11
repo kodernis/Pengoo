@@ -10,6 +10,7 @@ import pengoo.attempts.PostgresAttemptAnswerDao;
 import pengoo.attempts.PostgresAttemptDao;
 import pengoo.attempts.PostgresAttemptQuestionDao;
 import pengoo.attempts.StatisticsService;
+import pengoo.exercises.ExerciseService;
 
 import pengoo.languages.LanguageDao;
 import pengoo.languages.PostgresLanguageDao;
@@ -50,6 +51,7 @@ public enum Factory {
     private AttemptAnswerDao attemptAnswerDao;
     private StatisticsService statisticsService;
     private UserLessonDao userLessonDao;
+    private ExerciseService exerciseService;
 
 
     // Windows hlasi staru casovu zonu "Europe/Kiev", ktoru novsi PostgreSQL nepozna.
@@ -166,5 +168,13 @@ public enum Factory {
             statisticsService = new StatisticsService(getAttemptDao(), getLessonDao(), getTopicDao());
         }
         return statisticsService;
+    }
+
+    public ExerciseService getExerciseService() {
+        if (exerciseService == null) {
+            exerciseService = new ExerciseService(getLearningMaterialDao(), getMaterialTranslationDao(),
+                    getAttemptDao(), getAttemptQuestionDao(), getAttemptAnswerDao());
+        }
+        return exerciseService;
     }
 }

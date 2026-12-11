@@ -104,6 +104,13 @@ public class LessonsController {
         testButton.setPrefWidth(80);
         testButton.setPrefHeight(32);
         testButton.setDisable(!studied);
+        testButton.setOnAction(event ->
+                ScreenSwitcher.switchTo(
+                        testButton,
+                        "Practice.fxml",
+                        (PracticeController controller) ->
+                                controller.setLesson(lesson, topic)
+                ));
 
         Button learnButton;
 
