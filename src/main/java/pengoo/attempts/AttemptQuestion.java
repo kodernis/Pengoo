@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
-// Entita AttemptQuestion - jedna vygenerovana otazka v pokuse (tabulka attempt_question).
+// Entita AttemptQuestion jedna vygenerovana otazka v pokuse (tabulka attempt_question).
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

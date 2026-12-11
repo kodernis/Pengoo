@@ -9,6 +9,7 @@ import pengoo.attempts.AttemptQuestionDao;
 import pengoo.attempts.PostgresAttemptAnswerDao;
 import pengoo.attempts.PostgresAttemptDao;
 import pengoo.attempts.PostgresAttemptQuestionDao;
+import pengoo.attempts.StatisticsService;
 import pengoo.languages.LanguageDao;
 import pengoo.languages.PostgresLanguageDao;
 
@@ -40,6 +41,7 @@ public enum Factory {
     private AttemptDao attemptDao;
     private AttemptQuestionDao attemptQuestionDao;
     private AttemptAnswerDao attemptAnswerDao;
+    private StatisticsService statisticsService;
 
 
 
@@ -123,5 +125,12 @@ public enum Factory {
             attemptAnswerDao = new PostgresAttemptAnswerDao(getJdbcTemplate());
         }
         return attemptAnswerDao;
+    }
+
+    public StatisticsService getStatisticsService() {
+        if (statisticsService == null) {
+            statisticsService = new StatisticsService(getAttemptDao(), getLessonDao(), getTopicDao());
+        }
+        return statisticsService;
     }
 }
