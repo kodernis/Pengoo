@@ -1,5 +1,6 @@
 package pengoo.ui;
 
+import pengoo.I18n;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -98,9 +99,9 @@ public class PracticeController {
 
         if (questions.isEmpty()) {
             feedbackLabel.setText(
-                    "Pre túto lekciu sa nedá vytvoriť test."
+                    I18n.get("practice.noQuestions")
             );
-            questionNumberLabel.setText("0 / 0");
+            questionNumberLabel.setText(I18n.get("practice.remaining") + " 0");
             practiceProgressBar.setProgress(0);
             answerButton.setDisable(true);
             return;
@@ -133,7 +134,8 @@ public class PracticeController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(
                             "/pengoo/ui/exercises/" + fxml
-                    )
+                    ),
+                    I18n.getBundle()
             );
 
             Parent exerciseRoot = loader.load();
@@ -149,9 +151,7 @@ public class PracticeController {
 
         answered = false;
         feedbackLabel.setText("");
-        answerButton.setText("Odpovedať");
-
-        questionNumberLabel.setText((currentIndex + 1) + " / " + questions.size());
+        answerButton.setText(I18n.get("practice.answer"));
 
         updateProgress();
     }
@@ -186,7 +186,7 @@ public class PracticeController {
     // aktualizacia progresu a poctu zostavajucich otazok.
     private void updateProgress() {
         questionNumberLabel.setText(
-                "Zostáva: " + (initialQuestionCount - correctCount)
+                I18n.get("practice.remaining") + " " + (initialQuestionCount - correctCount)
         );
         practiceProgressBar.setProgress((double) correctCount / initialQuestionCount);
     }
@@ -197,7 +197,7 @@ public class PracticeController {
         String selectedAnswer = currentExercise.getSelectedAnswer();
 
         if (selectedAnswer == null) {
-            feedbackLabel.setText("Najprv vyber odpoveď.");
+            feedbackLabel.setText(I18n.get("practice.selectAnswer"));
             return;
         }
 
@@ -211,11 +211,11 @@ public class PracticeController {
         // nespravne otazky si odlozime na dalsie kolo a napiseme text
         if (correct) {
             correctCount++;
-            feedbackLabel.setText("Správne!");
+            feedbackLabel.setText(I18n.get("practice.correct"));
         } else {
             wrongQuestions.add(question);
             feedbackLabel.setText(
-                    "Nesprávne. Správna odpoveď: " + question.getCorrectAnswer()
+                    I18n.get("practice.incorrect") + " " + question.getCorrectAnswer()
             );
         }
 
@@ -225,9 +225,9 @@ public class PracticeController {
         updateProgress();
 
         if (correctCount == initialQuestionCount) {
-            answerButton.setText("Dokončiť");
+            answerButton.setText(I18n.get("common.finish"));
         } else {
-            answerButton.setText("Ďalej");
+            answerButton.setText(I18n.get("common.next"));
         }
     }
 
@@ -239,14 +239,16 @@ public class PracticeController {
         Attempt attempt = practiceService.finishTest(attemptId);
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
 
-        alert.setTitle("Test dokončený");
+        alert.setTitle(I18n.get("practice.completed"));
         alert.setHeaderText(null);
 
         alert.setContentText(
-                "Výsledok: " + attempt.getScore()
+                I18n.get("practice.result") + " " + attempt.getScore()
                         + " / " + attempt.getTotalQuestions()
         );
 
+        ((Button) alert.getDialogPane().lookupButton(ButtonType.OK))
+                .setText(I18n.get("common.ok"));
         alert.showAndWait();
 
         ScreenSwitcher.switchTo(
@@ -260,10 +262,14 @@ public class PracticeController {
 
         Alert alert = new Alert(
                 Alert.AlertType.CONFIRMATION,
-                "Naozaj chceš ukončiť test? "
-                        + "Test nebude označený ako dokončený."
+                I18n.get("practice.exitConfirmation")
         );
+        alert.setTitle(I18n.get("practice.exitTitle"));
         alert.setHeaderText(null);
+        ((Button) alert.getDialogPane().lookupButton(ButtonType.OK))
+                .setText(I18n.get("common.ok"));
+        ((Button) alert.getDialogPane().lookupButton(ButtonType.CANCEL))
+                .setText(I18n.get("common.cancel"));
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent()
                 && result.get() == ButtonType.OK) {

@@ -13,7 +13,10 @@ public class PengooApp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         // Nacitanie obrazovky prihlasenia z resources
-        FXMLLoader loader = new FXMLLoader(PengooApp.class.getResource("/pengoo/ui/Login.fxml"));
+        FXMLLoader loader = new FXMLLoader(
+                PengooApp.class.getResource("/pengoo/ui/Login.fxml"),
+                I18n.getBundle()
+        );
         Parent root = loader.load();
 
         Scene scene = new Scene(root);

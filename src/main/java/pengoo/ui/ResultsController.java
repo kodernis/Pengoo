@@ -1,5 +1,6 @@
 package pengoo.ui;
 
+import pengoo.I18n;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -26,7 +27,7 @@ import java.util.List;
 // Controller pre Results.fxml - statistika a historia testov s filtrom podla temy.
 public class ResultsController {
 
-    private static final String ALL_TOPICS = "Všetky témy";
+    private final String allTopics = I18n.get("results.allTopics");
 
     @FXML
     private Button backButton;
@@ -70,11 +71,11 @@ public class ResultsController {
         completedTestsLabel.setText(String.valueOf(attempts.size()));
 
         // filter: "Všetky témy" + nazvy vsetkych tem
-        topicFilterBox.getItems().add(ALL_TOPICS);
+        topicFilterBox.getItems().add(allTopics);
         for (Topic topic : topics) {
             topicFilterBox.getItems().add(topic.getName());
         }
-        topicFilterBox.setValue(ALL_TOPICS);
+        topicFilterBox.setValue(allTopics);
         // pri zmene filtra znova vykreslime zoznam
         topicFilterBox.setOnAction(event -> showAttempts());
 
@@ -89,13 +90,13 @@ public class ResultsController {
         for (Attempt attempt : attempts) {
             Lesson lesson = findLesson(attempt.getLessonId());
             Topic topic = findTopic(lesson.getTopicId());
-            if (selectedTopic.equals(ALL_TOPICS) || selectedTopic.equals(topic.getName())) {
+            if (selectedTopic.equals(allTopics) || selectedTopic.equals(topic.getName())) {
                 attemptsBox.getChildren().add(createAttemptRow(attempt, lesson, topic));
             }
         }
 
         if (attemptsBox.getChildren().isEmpty()) {
-            attemptsBox.getChildren().add(new Label("Zatiaľ žiadne testy."));
+            attemptsBox.getChildren().add(new Label(I18n.get("results.noAttempts")));
         }
     }
 
@@ -117,7 +118,7 @@ public class ResultsController {
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
         int mistakes = attempt.getTotalQuestions() - attempt.getScore();
-        Label mistakesLabel = new Label("Chyby: " + mistakes);
+        Label mistakesLabel = new Label(I18n.get("results.errors") + " " + mistakes);
         mistakesLabel.setFont(Font.font(16));
 
         // Ikonli (https://kordamp.org/ikonli/) - ikona podla toho, ci bol test bez chyby

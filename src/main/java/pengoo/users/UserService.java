@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 // UserService biznis logika pre registraciu a prihlasenie.
 // Kontroluje udaje od pouzivatela a az potom vola UserDao.
-// Ak je nieco zle, vyhodi IllegalArgumentException so spravou pre pouzivatela.
+// Ak je nieco zle, vyhodi IllegalArgumentException s klucom prekladu chyby.
 public class UserService {
 
     private final UserDao userDao;
@@ -23,19 +23,19 @@ public class UserService {
 
     public User register(String username, String email, String password, String repeatPassword, Language language) {
         if (username.isBlank() || email.isBlank() || password.isBlank()) {
-            throw new IllegalArgumentException("Vyplň všetky polia.");
+            throw new IllegalArgumentException("validation.required");
         }
         if (!email.contains("@")) {
-            throw new IllegalArgumentException("Neplatný e-mail.");
+            throw new IllegalArgumentException("validation.email");
         }
         if (password.length() < 6) {
-            throw new IllegalArgumentException("Heslo musí mať aspoň 6 znakov.");
+            throw new IllegalArgumentException("validation.passwordLength");
         }
         if (!password.equals(repeatPassword)) {
-            throw new IllegalArgumentException("Heslá sa nezhodujú.");
+            throw new IllegalArgumentException("validation.passwordMismatch");
         }
         if (language == null) {
-            throw new IllegalArgumentException("Vyber jazyk.");
+            throw new IllegalArgumentException("validation.language");
         }
 
         User user = new User();
@@ -50,7 +50,7 @@ public class UserService {
             return userDao.save(user);
         } catch (DuplicateKeyException e) {
             // meno aj e-mail su v tabulke users UNIQUE, databaza nedovoli ulozit rovnake druhy raz
-            throw new IllegalArgumentException("Používateľ s týmto menom alebo e-mailom už existuje.");
+            throw new IllegalArgumentException("validation.duplicateUser");
         }
     }
 
@@ -58,14 +58,14 @@ public class UserService {
         User user = userDao.getByEmail(email.trim().toLowerCase());
         // BCrypt porovna zadane heslo s ulozenym hashom
         if (user == null || !passwordEncoder.matches(password, user.getPasswordHash())) {
-            throw new IllegalArgumentException("Nesprávny e-mail alebo heslo.");
+            throw new IllegalArgumentException("validation.login");
         }
         return user;
     }
 
     public void changeUsername(User user, String newUsername) {
         if (newUsername.isBlank()) {
-            throw new IllegalArgumentException("Meno nemôže byť prázdne.");
+            throw new IllegalArgumentException("validation.usernameEmpty");
         }
         String oldUsername = user.getUsername();
         user.setUsername(newUsername.trim());
@@ -74,13 +74,13 @@ public class UserService {
         } catch (DuplicateKeyException e) {
             // ak sa nepodari ulozit, vratime povodne meno
             user.setUsername(oldUsername);
-            throw new IllegalArgumentException("Toto meno už používa iný používateľ.");
+            throw new IllegalArgumentException("validation.duplicateUsername");
         }
     }
 
     public void changeEmail(User user, String newEmail) {
         if (newEmail.isBlank() || !newEmail.contains("@")) {
-            throw new IllegalArgumentException("Neplatný e-mail.");
+            throw new IllegalArgumentException("validation.email");
         }
         String oldEmail = user.getEmail();
         user.setEmail(newEmail.trim().toLowerCase());
@@ -88,13 +88,13 @@ public class UserService {
             userDao.update(user);
         } catch (DuplicateKeyException e) {
             user.setEmail(oldEmail);
-            throw new IllegalArgumentException("Tento e-mail už používa iný používateľ.");
+            throw new IllegalArgumentException("validation.duplicateEmail");
         }
     }
 
     public void changePassword(User user, String newPassword) {
         if (newPassword.length() < 6) {
-            throw new IllegalArgumentException("Heslo musí mať aspoň 6 znakov.");
+            throw new IllegalArgumentException("validation.passwordLength");
         }
         user.setPasswordHash(passwordEncoder.encode(newPassword));
         userDao.update(user);

@@ -13,7 +13,7 @@
         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
     </padding>
     <children>
-        <Label alignment="CENTER" text="Priraď slová k správnym prekladom" textAlignment="CENTER" wrapText="true">
+        <Label alignment="CENTER" text="%exercise.matching.instruction" textAlignment="CENTER" wrapText="true">
             <font>
                 <Font size="22.0" />
             </font>
@@ -69,7 +69,7 @@
                 </Button>
             </children>
         </GridPane>
-        <Label fx:id="pairsCountLabel" text="Priradené dvojice: 0 / 4">
+        <Label fx:id="pairsCountLabel" text="%exercise.matching.pairs">
             <font>
                 <Font size="14.0" />
             </font>

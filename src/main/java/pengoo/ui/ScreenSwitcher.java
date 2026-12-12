@@ -5,6 +5,8 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import java.util.function.Consumer;
 
+import pengoo.I18n;
+
 import java.io.IOException;
 
 // ScreenSwitcher prepina obrazovky v jednom okne.
@@ -16,7 +18,8 @@ public class ScreenSwitcher {
     public static void switchTo(Node node, String fxmlName) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    ScreenSwitcher.class.getResource("/pengoo/ui/" + fxmlName)
+                    ScreenSwitcher.class.getResource("/pengoo/ui/" + fxmlName),
+                    I18n.getBundle()
             );
             Parent root = loader.load();
             node.getScene().setRoot(root);
@@ -29,7 +32,8 @@ public class ScreenSwitcher {
     public static <T> void switchTo(Node node, String fxmlName, Consumer<T> configure) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    ScreenSwitcher.class.getResource("/pengoo/ui/" + fxmlName)
+                    ScreenSwitcher.class.getResource("/pengoo/ui/" + fxmlName),
+                    I18n.getBundle()
             );
             Parent root = loader.load();
             T controller = loader.getController();

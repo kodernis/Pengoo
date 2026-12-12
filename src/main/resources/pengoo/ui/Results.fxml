@@ -19,8 +19,8 @@
                 <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
             </padding>
             <children>
-                <Button fx:id="backButton" mnemonicParsing="false" onAction="#goBack" text="Späť" />
-                <Label text="Výsledky">
+                <Button fx:id="backButton" mnemonicParsing="false" onAction="#goBack" text="%common.back" />
+                <Label text="%common.results">
                     <font>
                         <Font name="System Bold" size="22.0" />
                     </font>
@@ -45,7 +45,7 @@
                                                 <Font name="System Bold" size="28.0" />
                                             </font>
                                         </Label>
-                                        <Label text="Dokončené témy">
+                                        <Label text="%results.completedTopics">
                                             <font>
                                                 <Font size="14.0" />
                                             </font>
@@ -59,7 +59,7 @@
                                                 <Font name="System Bold" size="28.0" />
                                             </font>
                                         </Label>
-                                        <Label text="Dokončené lekcie">
+                                        <Label text="%results.completedLessons">
                                             <font>
                                                 <Font size="14.0" />
                                             </font>
@@ -73,7 +73,7 @@
                                                 <Font name="System Bold" size="28.0" />
                                             </font>
                                         </Label>
-                                        <Label text="Absolvované testy">
+                                        <Label text="%results.completedTests">
                                             <font>
                                                 <Font size="14.0" />
                                             </font>
@@ -84,13 +84,13 @@
                         </HBox>
                         <HBox alignment="CENTER_LEFT" spacing="15.0">
                             <children>
-                                <Label text="História testov">
+                                <Label text="%results.history">
                                     <font>
                                         <Font name="System Bold" size="22.0" />
                                     </font>
                                 </Label>
                                 <Region HBox.hgrow="ALWAYS" />
-                                <ComboBox fx:id="topicFilterBox" prefWidth="220.0" promptText="Všetky témy" />
+                                <ComboBox fx:id="topicFilterBox" prefWidth="220.0" promptText="%results.allTopics" />
                             </children>
                         </HBox>
                         <VBox fx:id="attemptsBox" spacing="12.0">
@@ -115,7 +115,7 @@
                                             </children>
                                         </VBox>
                                         <Region HBox.hgrow="ALWAYS" />
-                                        <Label text="Chyby: 3">
+                                        <Label text="%results.errors">
                                             <font>
                                                 <Font size="16.0" />
                                             </font>

@@ -17,7 +17,7 @@
         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
     </padding>
     <children>
-        <Label fx:id="instructionLabel" alignment="CENTER" text="Vyber správny preklad" textAlignment="CENTER" wrapText="true">
+        <Label fx:id="instructionLabel" alignment="CENTER" text="%exercise.choice.instruction" textAlignment="CENTER" wrapText="true">
             <font>
                 <Font size="18.0" />
             </font>

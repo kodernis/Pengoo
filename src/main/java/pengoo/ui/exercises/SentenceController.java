@@ -39,7 +39,6 @@ public class SentenceController implements ExerciseController {
     @Override
     public void setQuestion(AttemptQuestion question) {
 
-        instructionLabel.setText("Doplň chýbajúce slovo");
         sentenceLabel.setText(question.getQuestionText());
 
         answerGroup.selectToggle(null);

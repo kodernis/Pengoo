@@ -19,15 +19,15 @@
                 <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
             </padding>
             <children>
-                <Button fx:id="backButton" mnemonicParsing="false" text="Späť" />
+                <Button fx:id="backButton" mnemonicParsing="false" text="%common.back" />
                 <Label fx:id="topicNameLabel" text="Information Technology">
                     <font>
                         <Font name="System Bold" size="22.0" />
                     </font>
                 </Label>
                 <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="resultsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Výsledky" />
-                <Button fx:id="profileButton" mnemonicParsing="false" text="Profil" />
+                <Button fx:id="resultsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="%common.results" />
+                <Button fx:id="profileButton" mnemonicParsing="false" text="%common.profile" />
             </children>
         </HBox>
     </top>
@@ -39,13 +39,13 @@
             <children>
                 <HBox alignment="CENTER_LEFT" spacing="15.0">
                     <children>
-                        <Label fx:id="lessonsCountLabel" text="Počet lekcií: 10">
+                        <Label fx:id="lessonsCountLabel" text="%lessons.count">
                             <font>
                                 <Font size="14.0" />
                             </font>
                         </Label>
                         <Region HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="searchField" prefWidth="280.0" promptText="Hľadať lekciu..." />
+                        <TextField fx:id="searchField" prefWidth="280.0" promptText="%lessons.search" />
                     </children>
                 </HBox>
                 <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
@@ -68,12 +68,12 @@
                                             </font>
                                         </Label>
                                         <Region HBox.hgrow="ALWAYS" />
-                                        <Button disable="true" mnemonicParsing="false" prefHeight="32.0" prefWidth="80.0" text="Test">
+                                        <Button disable="true" mnemonicParsing="false" prefHeight="32.0" prefWidth="80.0" text="%lessons.test">
                                             <font>
                                                 <Font size="14.0" />
                                             </font>
                                         </Button>
-                                        <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="120.0" text="Učiť sa">
+                                        <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="120.0" text="%lessons.study">
                                             <font>
                                                 <Font size="14.0" />
                                             </font>

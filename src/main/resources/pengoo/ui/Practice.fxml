@@ -20,7 +20,7 @@
                         <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
                     </padding>
                     <children>
-                        <Button fx:id="backButton" mnemonicParsing="false" text="Späť" />
+                        <Button fx:id="backButton" mnemonicParsing="false" text="%common.back" />
                         <Label fx:id="lessonNameLabel" text="Computer basics">
                             <font>
                                 <Font name="System Bold" size="22.0" />
@@ -61,7 +61,7 @@
                     </font>
                 </Label>
                 <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="answerButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="160.0" text="Odpovedať">
+                <Button fx:id="answerButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="160.0" text="%practice.answer">
                     <font>
                         <Font size="14.0" />
                     </font>

@@ -1,5 +1,6 @@
 package pengoo.ui;
 
+import pengoo.I18n;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -122,9 +123,9 @@ public class LearningController {
         audioButton.setDisable(false);
         materialTypeLabel.setText(
                 switch (material.getMaterialType()){
-                    case WORD -> "Slovo";
-                    case PHRASE -> "Fráza";
-                    case SENTENCE -> "Veta";
+                    case WORD -> I18n.get("learning.word");
+                    case PHRASE -> I18n.get("learning.phrase");
+                    case SENTENCE -> I18n.get("learning.sentence");
                 }
         );
 
@@ -150,9 +151,9 @@ public class LearningController {
         nextButton.setDisable(false);
 
         if (currentIndex == materials.size() - 1) {
-            nextButton.setText("Dokončiť");
+            nextButton.setText(I18n.get("common.finish"));
         } else {
-            nextButton.setText("Ďalej");
+            nextButton.setText(I18n.get("common.next"));
         }
     }
 
@@ -164,7 +165,7 @@ public class LearningController {
                 translationDao.getByMaterialAndLanguage(material.getId(), languageId);
 
         if(translations.isEmpty()){
-            translationLabel.setText("Preklad nie je dostupny");
+            translationLabel.setText(I18n.get("learning.noTranslation"));
             return;
         }
 
@@ -293,7 +294,7 @@ public class LearningController {
     private void showEmptyLesson() {
         stopAudio();
 
-        wordLabel.setText("Lekcia neobsahuje žiadne materiály");
+        wordLabel.setText(I18n.get("learning.noMaterials"));
         positionLabel.setText("0 / 0");
         learningProgressBar.setProgress(0);
 

@@ -1,6 +1,8 @@
 package pengoo.ui;
 
+import pengoo.I18n;
 import javafx.fxml.FXML;
+import javafx.util.StringConverter;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -51,6 +53,23 @@ public class ProfileController {
 
         // jazyky z databazy, vyberieme ten, ktory ma pouzivatel ulozeny
         List<Language> languages = Factory.INSTANCE.getLanguageDao().getAll();
+        languageBox.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(Language language) {
+                if (language == null) return "";
+                return switch (language.getCode()) {
+                    case "sk" -> I18n.get("language.sk");
+                    case "uk" -> I18n.get("language.uk");
+                    default -> language.getName();
+                };
+            }
+
+            @Override
+            public Language fromString(String text) {
+                // ComboBox nie je editovatelny.
+                return null;
+            }
+        });
         languageBox.getItems().addAll(languages);
         for (Language language : languages) {
             if (language.getId().equals(user.getPreferredLanguageId())) {
@@ -59,8 +78,8 @@ public class ProfileController {
         }
 
         // prepinanie temy doplnime spolu s CSS (light.css / dark.css)
-        themeBox.getItems().addAll("Svetlý", "Tmavý");
-        themeBox.setValue("Svetlý");
+        themeBox.getItems().addAll(I18n.get("profile.theme.light"), I18n.get("profile.theme.dark"));
+        themeBox.setValue(I18n.get("profile.theme.light"));
     }
 
     @FXML
@@ -68,11 +87,15 @@ public class ProfileController {
         User user = Session.getCurrentUser();
         // TextInputDialog - jednoduche okno s jednym textovym polom
         TextInputDialog dialog = new TextInputDialog(user.getUsername());
-        dialog.setTitle("Zmeniť meno");
+        dialog.setTitle(I18n.get("profile.changeUsername"));
         dialog.setHeaderText(null);
-        dialog.setContentText("Nové meno:");
+        dialog.setContentText(I18n.get("profile.newUsername") + ":");
 
         // showAndWait vrati Optional - je prazdny, ak pouzivatel stlacil Cancel
+        ((Button) dialog.getDialogPane().lookupButton(ButtonType.OK))
+                .setText(I18n.get("common.ok"));
+        ((Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL))
+                .setText(I18n.get("common.cancel"));
         Optional<String> result = dialog.showAndWait();
         if (result.isPresent()) {
             try {
@@ -88,10 +111,14 @@ public class ProfileController {
     void changeEmail() {
         User user = Session.getCurrentUser();
         TextInputDialog dialog = new TextInputDialog(user.getEmail());
-        dialog.setTitle("Zmeniť e-mail");
+        dialog.setTitle(I18n.get("profile.changeEmail"));
         dialog.setHeaderText(null);
-        dialog.setContentText("Nový e-mail:");
+        dialog.setContentText(I18n.get("profile.newEmail") + ":");
 
+        ((Button) dialog.getDialogPane().lookupButton(ButtonType.OK))
+                .setText(I18n.get("common.ok"));
+        ((Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL))
+                .setText(I18n.get("common.cancel"));
         Optional<String> result = dialog.showAndWait();
         if (result.isPresent()) {
             try {
@@ -108,17 +135,24 @@ public class ProfileController {
         // vlastne okno s PasswordField, aby nove heslo nebolo vidiet
         PasswordField passwordField = new PasswordField();
         Dialog<ButtonType> dialog = new Dialog<>();
-        dialog.setTitle("Zmeniť heslo");
-        dialog.setHeaderText("Nové heslo (aspoň 6 znakov):");
+        dialog.setTitle(I18n.get("profile.changePassword"));
+        dialog.setHeaderText(I18n.get("profile.passwordPrompt"));
         dialog.getDialogPane().setContent(passwordField);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
+        ((Button) dialog.getDialogPane().lookupButton(ButtonType.OK))
+                .setText(I18n.get("common.ok"));
+        ((Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL))
+                .setText(I18n.get("common.cancel"));
         Optional<ButtonType> result = dialog.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
                 userService.changePassword(Session.getCurrentUser(), passwordField.getText());
-                Alert alert = new Alert(Alert.AlertType.INFORMATION, "Heslo bolo zmenené.");
+                Alert alert = new Alert(Alert.AlertType.INFORMATION, I18n.get("profile.passwordChanged"));
+                alert.setTitle(I18n.get("common.information"));
                 alert.setHeaderText(null);
+                ((Button) alert.getDialogPane().lookupButton(ButtonType.OK))
+                        .setText(I18n.get("common.ok"));
                 alert.showAndWait();
             } catch (IllegalArgumentException e) {
                 showError(e.getMessage());
@@ -136,6 +170,9 @@ public class ProfileController {
             return;
         }
         userService.changeLanguage(user, language);
+        I18n.setLanguage(language.getCode());
+        // Nacitanie profilu s novymi prekladmi bez restartu aplikacie.
+        ScreenSwitcher.switchTo(languageBox, "Profile.fxml");
     }
 
     @FXML
@@ -146,13 +183,17 @@ public class ProfileController {
     @FXML
     void logout() {
         Session.setCurrentUser(null);
+        I18n.resetLanguage();
         ScreenSwitcher.switchTo(logoutButton, "Login.fxml");
     }
 
     // zobrazi chybove okno s textom
     private void showError(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR, message);
+        Alert alert = new Alert(Alert.AlertType.ERROR, I18n.get(message));
+        alert.setTitle(I18n.get("common.error"));
         alert.setHeaderText(null);
+        ((Button) alert.getDialogPane().lookupButton(ButtonType.OK))
+                .setText(I18n.get("common.ok"));
         alert.showAndWait();
     }
 }

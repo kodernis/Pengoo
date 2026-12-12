@@ -1,12 +1,14 @@
 package pengoo.ui;
 
 import javafx.fxml.FXML;
+import javafx.util.StringConverter;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import pengoo.Factory;
+import pengoo.I18n;
 import pengoo.languages.Language;
 
 // Controller pre Register.fxml vytvorenie noveho uctu.
@@ -37,6 +39,23 @@ public class RegisterController {
     @FXML
     void initialize() {
         // jazyky nacitame z databazy (tabulka language)
+        languageBox.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(Language language) {
+                if (language == null) return "";
+                return switch (language.getCode()) {
+                    case "sk" -> I18n.get("language.sk");
+                    case "uk" -> I18n.get("language.uk");
+                    default -> language.getName();
+                };
+            }
+
+            @Override
+            public Language fromString(String text) {
+                // ComboBox nie je editovatelny.
+                return null;
+            }
+        });
         languageBox.getItems().addAll(Factory.INSTANCE.getLanguageDao().getAll());
     }
 
@@ -53,7 +72,7 @@ public class RegisterController {
             // po uspesnej registracii sa vratime na prihlasenie
             ScreenSwitcher.switchTo(registerButton, "Login.fxml");
         } catch (IllegalArgumentException e) {
-            errorLabel.setText(e.getMessage());
+            errorLabel.setText(I18n.get(e.getMessage()));
         }
     }
 

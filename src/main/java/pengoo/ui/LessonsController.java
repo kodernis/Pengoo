@@ -1,5 +1,6 @@
 package pengoo.ui;
 
+import pengoo.I18n;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -78,7 +79,7 @@ public class LessonsController {
         long userId = Session.getCurrentUser().getId();
         completedLessonIds = statisticsService.getCompletedLessonIds(userId);
 
-        lessonsCountLabel.setText("Počet lekcií: " + lessons.size());
+        lessonsCountLabel.setText(I18n.get("lessons.count") + " " + lessons.size());
 
         showLessons("");
     }
@@ -113,7 +114,7 @@ public class LessonsController {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        Button testButton = new Button("Test");
+        Button testButton = new Button(I18n.get("lessons.test"));
         testButton.setPrefWidth(80);
         testButton.setPrefHeight(32);
         testButton.setDisable(!studied);
@@ -128,9 +129,9 @@ public class LessonsController {
         Button learnButton;
 
         if (studied) {
-            learnButton = new Button("Zopakovať");
+            learnButton = new Button(I18n.get("lessons.repeat"));
         } else {
-            learnButton = new Button("Učiť sa");
+            learnButton = new Button(I18n.get("lessons.study"));
         }
         learnButton.setPrefWidth(120);
         learnButton.setPrefHeight(32);

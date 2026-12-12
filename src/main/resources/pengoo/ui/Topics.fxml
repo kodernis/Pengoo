@@ -19,14 +19,14 @@
             <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
          </padding>
          <children>
-            <Label text="Témy">
+            <Label text="%topics.title">
                <font>
                   <Font name="System Bold" size="22.0" />
                </font>
             </Label>
             <Region HBox.hgrow="ALWAYS" />
-            <Button fx:id="resultsButton" mnemonicParsing="false" onAction="#openResults" text="Výsledky" />
-            <Button fx:id="profileButton" mnemonicParsing="false" onAction="#openProfile" text="Profil" />
+            <Button fx:id="resultsButton" mnemonicParsing="false" onAction="#openResults" text="%common.results" />
+            <Button fx:id="profileButton" mnemonicParsing="false" onAction="#openProfile" text="%common.profile" />
          </children>
       </HBox>
    </top>
@@ -38,7 +38,7 @@
          <children>
             <HBox alignment="CENTER_RIGHT" VBox.vgrow="NEVER">
                <children>
-                  <TextField fx:id="searchField" prefWidth="280.0" promptText="Hľadať tému..." />
+                  <TextField fx:id="searchField" prefWidth="280.0" promptText="%topics.search" />
                </children>
             </HBox>
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
@@ -59,7 +59,7 @@
                                  </font>
                               </Label>
                               <Region HBox.hgrow="ALWAYS" />
-                              <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="120.0" text="Pokračovať">
+                              <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="120.0" text="%topics.continue">
                                  <font>
                                     <Font size="14.0" />
                                  </font>

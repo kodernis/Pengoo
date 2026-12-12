@@ -17,7 +17,7 @@
             <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
         </padding>
         <VBox maxWidth="360.0" spacing="6.0">
-            <Label styleClass="form-title" text="Vytvoriť účet">
+            <Label styleClass="form-title" text="%login.register">
                 <font>
                     <Font name="System Bold" size="28.0" />
                 </font>
@@ -25,40 +25,40 @@
                     <Insets bottom="12.0" />
                 </VBox.margin>
             </Label>
-            <Label text="Používateľské meno" />
+            <Label text="%common.username" />
             <TextField fx:id="usernameField" />
-            <Label text="E-mail">
+            <Label text="%common.email">
                 <VBox.margin>
                     <Insets top="6.0" />
                 </VBox.margin>
             </Label>
-            <TextField fx:id="emailField" promptText="napr. meno@email.sk" />
-            <Label text="Heslo">
+            <TextField fx:id="emailField" promptText="%login.emailPrompt" />
+            <Label text="%common.password">
                 <VBox.margin>
                     <Insets top="6.0" />
                 </VBox.margin>
             </Label>
             <PasswordField fx:id="passwordField" />
-            <Label text="Zopakuj heslo">
+            <Label text="%register.repeatPassword">
                 <VBox.margin>
                     <Insets top="6.0" />
                 </VBox.margin>
             </Label>
             <PasswordField fx:id="repeatPasswordField" />
-            <Label text="Jazyk">
+            <Label text="%common.language">
                 <VBox.margin>
                     <Insets top="6.0" />
                 </VBox.margin>
             </Label>
-            <ComboBox fx:id="languageBox" maxWidth="1.7976931348623157E308" promptText="Vyber jazyk" />
+            <ComboBox fx:id="languageBox" maxWidth="1.7976931348623157E308" promptText="%common.selectLanguage" />
             <Label fx:id="errorLabel" styleClass="error-label" textFill="#c0392b" wrapText="true" />
-            <Button fx:id="registerButton" defaultButton="true" onAction="#register" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" styleClass="primary-button" text="Registrovať sa">
+            <Button fx:id="registerButton" defaultButton="true" onAction="#register" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" styleClass="primary-button" text="%register.button">
                 <VBox.margin>
                     <Insets top="8.0" />
                 </VBox.margin>
             </Button>
             <HBox alignment="CENTER">
-                <Hyperlink fx:id="loginLink" onAction="#openLogin" text="Už mám účet" />
+                <Hyperlink fx:id="loginLink" onAction="#openLogin" text="%register.haveAccount" />
             </HBox>
         </VBox>
     </VBox>

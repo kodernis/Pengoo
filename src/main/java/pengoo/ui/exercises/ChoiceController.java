@@ -44,7 +44,6 @@ public class ChoiceController implements ExerciseController {
     @Override
     public void setQuestion(AttemptQuestion question) {
 
-        instructionLabel.setText("Vyber správny preklad");
         materialLabel.setText(question.getQuestionText());
 
         answerGroup.selectToggle(null); // zrusime predchadzajuci vyber odpovede.

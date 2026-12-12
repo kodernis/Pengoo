@@ -1,5 +1,6 @@
 package pengoo.ui;
 
+import pengoo.I18n;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -99,7 +100,7 @@ public class TopicsController {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        Button startButton = new Button("Začať");
+        Button startButton = new Button(I18n.get("topics.start"));
         startButton.setPrefWidth(120);
         startButton.setPrefHeight(32);
 
