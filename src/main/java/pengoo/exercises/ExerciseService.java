@@ -21,7 +21,7 @@ import java.nio.file.Path;
 
 // Generovanie cviceni z ucebnych materialov.
 public class ExerciseService {
-    
+
     private final LearningMaterialDao materialDao;
     private final MaterialTranslationDao translationDao;
 
@@ -319,29 +319,25 @@ public class ExerciseService {
             }
         }
 
-        // Docasne vypnute, kym nebudu hotove controllery.
-        boolean enableNewExercises = false;
-        if (enableNewExercises) {
-            // Vytvorenie jedneho AUDIO cvicenia.
-            for (LearningMaterial material : materials) {
-                if (material.getMaterialType() != MaterialType.WORD) {
-                    continue;
-                }
-                AttemptQuestion audioQuestion = createAudioQuestion(
-                        material, materials, allMaterials
-                );
-                if (audioQuestion != null) {
-                    exercises.add(List.of(audioQuestion));
-                    break;
-                }
+        // Vytvorenie jedneho AUDIO cvicenia.
+        for (LearningMaterial material : materials) {
+            if (material.getMaterialType() != MaterialType.WORD) {
+                continue;
             }
-            // MATCHING obsahuje styri otazky v jednej skupine.
-            List<AttemptQuestion> matchingQuestions =
-                    createMatchingQuestions(materials, languageId);
+            AttemptQuestion audioQuestion = createAudioQuestion(
+                    material, materials, allMaterials
+            );
+            if (audioQuestion != null) {
+                exercises.add(List.of(audioQuestion));
+                break;
+            }
+        }
+        // MATCHING obsahuje styri otazky v jednej skupine.
+        List<AttemptQuestion> matchingQuestions =
+                createMatchingQuestions(materials, languageId);
 
-            if (!matchingQuestions.isEmpty()) {
-                exercises.add(matchingQuestions);
-            }
+        if (!matchingQuestions.isEmpty()) {
+            exercises.add(matchingQuestions);
         }
         // Zamiesame cele cvicenia, nie jednotlive otazky.
         Collections.shuffle(exercises);

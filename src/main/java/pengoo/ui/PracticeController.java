@@ -20,6 +20,7 @@ import pengoo.exercises.ExerciseType;
 import pengoo.lessons.Lesson;
 import pengoo.topics.Topic;
 import pengoo.ui.exercises.ExerciseController;
+import pengoo.ui.exercises.MatchingController;
 
 import java.io.IOException;
 import java.util.List;
@@ -65,6 +66,10 @@ public class PracticeController {
     private int initialQuestionCount = 0;
 
     private ExerciseController currentExercise;
+
+    // MATCHING ma na jednej obrazovke viac otazok naraz, preto ma vlastny controller a skupinu otazok
+    private MatchingController currentMatching;
+    private List<AttemptQuestion> matchingGroup;
 
     @FXML
     void initialize() {
@@ -114,35 +119,23 @@ public class PracticeController {
     // nacitanie cvicenia podla typu otazky.
     private void showQuestion() {
         disposeExercise();
+        currentExercise = null;
+        currentMatching = null;
 
         AttemptQuestion question = questions.get(currentIndex);
-        String fxml;
+        String type = question.getExerciseType();
 
-        if (question.getExerciseType().equals(
-                ExerciseType.SENTENCE.name())) {
-            fxml = "Sentence.fxml";
-        } else if (question.getExerciseType().equals(
-                ExerciseType.CHOICE.name())) {
-            fxml = "Choice.fxml";
-        } else {
-            throw new IllegalStateException(
-                    "Nepodporovany typ cvicenia: "
-                            + question.getExerciseType()
-            );
-        }
         try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/pengoo/ui/exercises/" + fxml
-                    ),
-                    I18n.getBundle()
-            );
-
-            Parent exerciseRoot = loader.load();
-            currentExercise = loader.getController();
-            currentExercise.setQuestion(question);
-            exercisePane.getChildren().setAll(exerciseRoot);
-
+            if (type.equals(ExerciseType.MATCHING.name())) {
+                FXMLLoader loader = loadExercise("Matching.fxml");
+                matchingGroup = getMatchingGroup();
+                currentMatching = loader.getController();
+                currentMatching.setQuestions(matchingGroup);
+            } else {
+                FXMLLoader loader = loadExercise(getFxmlName(type));
+                currentExercise = loader.getController();
+                currentExercise.setQuestion(question);
+            }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -154,6 +147,46 @@ public class PracticeController {
         answerButton.setText(I18n.get("practice.answer"));
 
         updateProgress();
+    }
+
+    // nacita FXML cvicenia do exercisePane a vrati loader (z neho ziskame controller)
+    private FXMLLoader loadExercise(String fxml) throws IOException {
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/pengoo/ui/exercises/" + fxml),
+                I18n.getBundle()
+        );
+        Parent exerciseRoot = loader.load();
+        exercisePane.getChildren().setAll(exerciseRoot);
+        return loader;
+    }
+
+    // FXML pre cvicenia s jednou otazkou na obrazovke
+    private String getFxmlName(String type) {
+        if (type.equals(ExerciseType.SENTENCE.name())) {
+            return "Sentence.fxml";
+        }
+        if (type.equals(ExerciseType.CHOICE.name())) {
+            return "Choice.fxml";
+        }
+        if (type.equals(ExerciseType.AUDIO.name())) {
+            return "Audio.fxml";
+        }
+        throw new IllegalStateException("Nepodporovany typ cvicenia: " + type);
+    }
+
+    // jedno MATCHING cvicenie = po sebe iduce otazky typu MATCHING s rovnakymi moznostami (najviac 4)
+    private List<AttemptQuestion> getMatchingGroup() {
+        List<AttemptQuestion> group = new ArrayList<>();
+        List<String> options = questions.get(currentIndex).getOptions();
+        for (int i = currentIndex; i < questions.size() && group.size() < 4; i++) {
+            AttemptQuestion question = questions.get(i);
+            if (!question.getExerciseType().equals(ExerciseType.MATCHING.name())
+                    || !question.getOptions().equals(options)) {
+                break;
+            }
+            group.add(question);
+        }
+        return group;
     }
 
     // kontrola odpovede alebo prechod na dalsiu otazku.
@@ -194,6 +227,11 @@ public class PracticeController {
     // kontrola a ulozenie odpovede.
     private void checkAnswer() {
 
+        if (currentMatching != null) {
+            checkMatching();
+            return;
+        }
+
         String selectedAnswer = currentExercise.getSelectedAnswer();
 
         if (selectedAnswer == null) {
@@ -214,11 +252,47 @@ public class PracticeController {
             feedbackLabel.setText(I18n.get("practice.correct"));
         } else {
             wrongQuestions.add(question);
-            feedbackLabel.setText(
-                    I18n.get("practice.incorrect") + " " + question.getCorrectAnswer()
-            );
+            if (question.getExerciseType().equals(ExerciseType.AUDIO.name())) {
+                // spravna odpoved je cesta k suboru - nevypisujeme ju, spravnu nahravku ukaze zelena farba
+                feedbackLabel.setText(I18n.get("practice.wrong"));
+            } else {
+                feedbackLabel.setText(
+                        I18n.get("practice.incorrect") + " " + question.getCorrectAnswer()
+                );
+            }
         }
 
+        afterAnswer();
+    }
+
+    // kontrola MATCHING - kazda dvojica je samostatna otazka a ulozi sa ako samostatna odpoved
+    private void checkMatching() {
+        List<String> answers = currentMatching.getAnswers();
+        if (answers == null) {
+            feedbackLabel.setText(I18n.get("exercise.matching.selectAll"));
+            return;
+        }
+
+        int correctPairs = 0;
+        for (int i = 0; i < matchingGroup.size(); i++) {
+            AttemptQuestion question = matchingGroup.get(i);
+            if (practiceService.answer(question, answers.get(i))) {
+                correctCount++;
+                correctPairs++;
+            } else {
+                wrongQuestions.add(question);
+            }
+        }
+        currentMatching.showResults();
+        feedbackLabel.setText(I18n.get("practice.correctPairs") + " " + correctPairs + " / " + matchingGroup.size());
+
+        // preskocime ostatne otazky tejto skupiny - uz su zodpovedane
+        currentIndex += matchingGroup.size() - 1;
+        afterAnswer();
+    }
+
+    // spolocne po kazdej odpovedi: zakazat zmenu odpovede, progres, text tlacidla
+    private void afterAnswer() {
         exercisePane.setDisable(true);
         answered = true;
 
