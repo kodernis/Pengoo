@@ -23,6 +23,8 @@ import pengoo.ui.exercises.ExerciseController;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
+import java.util.ArrayList;
+
 
 // controller pre priebeh testu.
 public class PracticeController {
@@ -52,6 +54,15 @@ public class PracticeController {
     private int currentIndex = 0;
     private boolean answered = false;
 
+    // otazky, na ktore pouzivatel odpovedal nespravne.
+    private final List<AttemptQuestion> wrongQuestions = new ArrayList<>();
+
+    // pocet spravne zodpovedanych otazok.
+    private int correctCount = 0;
+
+    // povodny pocet otazok na vypocet celkoveho progresu.
+    private int initialQuestionCount = 0;
+
     private ExerciseController currentExercise;
 
     @FXML
@@ -80,6 +91,10 @@ public class PracticeController {
                 lesson.getId(),
                 languageId
         );
+
+        initialQuestionCount = questions.size();
+        correctCount = 0;
+        wrongQuestions.clear();
 
         if (questions.isEmpty()) {
             feedbackLabel.setText(
@@ -138,9 +153,7 @@ public class PracticeController {
 
         questionNumberLabel.setText((currentIndex + 1) + " / " + questions.size());
 
-        practiceProgressBar.setProgress(
-                (double) currentIndex / questions.size()
-        );
+        updateProgress();
     }
 
     // kontrola odpovede alebo prechod na dalsiu otazku.
@@ -151,9 +164,31 @@ public class PracticeController {
         } else if (currentIndex < questions.size() - 1) {
             currentIndex++;
             showQuestion();
+        } else if (!wrongQuestions.isEmpty()) {
+            nextRound();
         } else {
             finishTest();
         }
+    }
+
+    // spustenie dalsieho kola iba s nespravnymi otazkami.
+    private void nextRound() {
+
+        questions = practiceService.repeatQuestions(wrongQuestions);
+
+        // vycistime zoznam pre nespravne odpovede z noveho kola.
+        wrongQuestions.clear();
+        currentIndex = 0;
+
+        showQuestion();
+    }
+
+    // aktualizacia progresu a poctu zostavajucich otazok.
+    private void updateProgress() {
+        questionNumberLabel.setText(
+                "Zostáva: " + (initialQuestionCount - correctCount)
+        );
+        practiceProgressBar.setProgress((double) correctCount / initialQuestionCount);
     }
 
     // kontrola a ulozenie odpovede.
@@ -169,24 +204,27 @@ public class PracticeController {
         AttemptQuestion question = questions.get(currentIndex);
         boolean correct = practiceService.answer(question, selectedAnswer);
 
-        //ukazem sparvnu odpoved
+        //ukazeme sparvnu odpoved
         currentExercise.showResult(question.getCorrectAnswer());
 
+
+        // nespravne otazky si odlozime na dalsie kolo a napiseme text
         if (correct) {
+            correctCount++;
             feedbackLabel.setText("Správne!");
         } else {
+            wrongQuestions.add(question);
             feedbackLabel.setText(
-                    "Nesprávne. Správna odpoveď: "
-                            + question.getCorrectAnswer()
+                    "Nesprávne. Správna odpoveď: " + question.getCorrectAnswer()
             );
         }
 
         exercisePane.setDisable(true);
         answered = true;
 
-        practiceProgressBar.setProgress((double) (currentIndex + 1) / questions.size());
+        updateProgress();
 
-        if (currentIndex == questions.size() - 1) {
+        if (correctCount == initialQuestionCount) {
             answerButton.setText("Dokončiť");
         } else {
             answerButton.setText("Ďalej");
