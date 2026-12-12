@@ -3,6 +3,7 @@ package pengoo;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.springframework.jdbc.core.JdbcTemplate;
+import pengoo.admin.ContentService;
 import pengoo.attempts.AttemptAnswerDao;
 import pengoo.attempts.AttemptDao;
 import pengoo.attempts.AttemptQuestionDao;
@@ -55,6 +56,7 @@ public enum Factory {
     private UserLessonDao userLessonDao;
     private ExerciseService exerciseService;
     private PracticeService practiceService;
+    private ContentService contentService;
 
 
     // Windows hlasi staru casovu zonu "Europe/Kiev", ktoru novsi PostgreSQL nepozna.
@@ -190,5 +192,13 @@ public enum Factory {
             );
         }
         return practiceService;
+    }
+
+    public ContentService getContentService() {
+        if (contentService == null) {
+            contentService = new ContentService(getTopicDao(), getLessonDao(),
+                    getLearningMaterialDao(), getMaterialTranslationDao());
+        }
+        return contentService;
     }
 }

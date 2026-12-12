@@ -12,4 +12,10 @@ public class Topic {
     private Long id;
     private String name;
     private String description;
+
+    // ComboBox v admin paneli zobrazuje text z toString()
+    @Override
+    public String toString() {
+        return name;
+    }
 }

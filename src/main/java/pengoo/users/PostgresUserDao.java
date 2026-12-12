@@ -43,13 +43,14 @@ public class PostgresUserDao implements UserDao {
 
     @Override
     public void update(User user) {
-        String sql = "UPDATE users SET username = ?, email = ?, password_hash = ?, preferred_language_id = ? "
+        String sql = "UPDATE users SET username = ?, email = ?, password_hash = ?, preferred_language_id = ?, is_admin = ? "
                 + "WHERE id = ?";
         jdbcTemplate.update(sql,
                 user.getUsername(),
                 user.getEmail(),
                 user.getPasswordHash(),
                 user.getPreferredLanguageId(),
+                user.isAdmin(),
                 user.getId());
     }
 
@@ -71,5 +72,16 @@ public class PostgresUserDao implements UserDao {
             return null;
         }
         return users.get(0);
+    }
+
+    @Override
+    public List<User> getAll() {
+        String sql = "SELECT * FROM users ORDER BY id";
+        return jdbcTemplate.query(sql, userRowMapper);
+    }
+
+    @Override
+    public void delete(long id) {
+        jdbcTemplate.update("DELETE FROM users WHERE id = ?", id);
     }
 }

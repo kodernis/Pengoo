@@ -1,5 +1,7 @@
 package pengoo.users;
 
+import java.util.List;
+
 // DAO rozhranie pre pouzivatelov.
 public interface UserDao {
 
@@ -14,4 +16,10 @@ public interface UserDao {
 
     // vrati pouzivatela alebo null, ak taky neexistuje
     User getByEmail(String email);
+
+    // vsetci pouzivatelia (admin panel)
+    List<User> getAll();
+
+    // vymaze pouzivatela; jeho testy a progres vymaze databaza (ON DELETE CASCADE)
+    void delete(long id);
 }

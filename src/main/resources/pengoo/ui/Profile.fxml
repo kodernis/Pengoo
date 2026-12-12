@@ -101,6 +101,11 @@
                                     </VBox.margin>
                                 </Label>
                                 <ChoiceBox fx:id="themeBox" maxWidth="1.7976931348623157E308" />
+                                <Button fx:id="adminButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openAdmin" prefHeight="40.0" text="%admin.title">
+                                    <VBox.margin>
+                                        <Insets top="20.0" />
+                                    </VBox.margin>
+                                </Button>
                                 <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#logout" prefHeight="40.0" text="%common.logout">
                                     <VBox.margin>
                                         <Insets top="20.0" />

@@ -11,4 +11,10 @@ public class Lesson {
    private Long topicId;
    private String title;
    private Integer position;
+
+   // ComboBox v admin paneli zobrazuje text z toString()
+   @Override
+   public String toString() {
+      return title;
+   }
 }

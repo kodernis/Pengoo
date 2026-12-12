@@ -5,6 +5,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import pengoo.languages.Language;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 // UserService biznis logika pre registraciu a prihlasenie.
 // Kontroluje udaje od pouzivatela a az potom vola UserDao.
@@ -103,5 +104,62 @@ public class UserService {
     public void changeLanguage(User user, Language language) {
         user.setPreferredLanguageId(language.getId());
         userDao.update(user);
+    }
+
+    // ===== Admin panel =====
+
+    public List<User> getAllUsers() {
+        return userDao.getAll();
+    }
+
+    // admin vytvori noveho pouzivatela - rovnake kontroly ako pri registracii
+    public User createUser(String username, String email, String password, Language language, boolean admin) {
+        User user = register(username, email, password, password, language);
+        if (admin) {
+            user.setAdmin(true);
+            userDao.update(user);
+        }
+        return user;
+    }
+
+    // admin upravi pouzivatela; prazdne heslo = heslo sa nemeni
+    public void updateUser(User target, String username, String email, String newPassword,
+                           Language language, boolean admin, User currentUser) {
+        if (username.isBlank() || email.isBlank()) {
+            throw new IllegalArgumentException("validation.required");
+        }
+        if (!email.contains("@")) {
+            throw new IllegalArgumentException("validation.email");
+        }
+        if (language == null) {
+            throw new IllegalArgumentException("validation.language");
+        }
+        if (!newPassword.isEmpty() && newPassword.length() < 6) {
+            throw new IllegalArgumentException("validation.passwordLength");
+        }
+        if (target.getId().equals(currentUser.getId()) && !admin) {
+            throw new IllegalArgumentException("admin.error.ownAdmin");
+        }
+
+        target.setUsername(username.trim());
+        target.setEmail(email.trim().toLowerCase());
+        target.setPreferredLanguageId(language.getId());
+        target.setAdmin(admin);
+        if (!newPassword.isEmpty()) {
+            target.setPasswordHash(passwordEncoder.encode(newPassword));
+        }
+        try {
+            userDao.update(target);
+        } catch (DuplicateKeyException e) {
+            throw new IllegalArgumentException("validation.duplicateUser");
+        }
+    }
+
+    // admin nemoze vymazat sam seba
+    public void deleteUser(User target, User currentUser) {
+        if (target.getId().equals(currentUser.getId())) {
+            throw new IllegalArgumentException("admin.error.deleteSelf");
+        }
+        userDao.delete(target.getId());
     }
 }

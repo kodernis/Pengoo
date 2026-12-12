@@ -18,4 +18,10 @@ public class LearningMaterial {
     private String imageUrl;
     private String audioUrl;
     private Integer position;
+
+    // ComboBox v admin paneli zobrazuje text z toString()
+    @Override
+    public String toString() {
+        return textEn;
+    }
 }

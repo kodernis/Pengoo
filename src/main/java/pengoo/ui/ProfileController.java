@@ -42,6 +42,9 @@ public class ProfileController {
     @FXML
     private Button logoutButton;
 
+    @FXML
+    private Button adminButton;
+
     private final UserService userService = Factory.INSTANCE.getUserService();
 
     // JavaFX zavola automaticky po nacitani FXML - naplnime obrazovku udajmi prihlaseneho pouzivatela
@@ -80,6 +83,10 @@ public class ProfileController {
         // prepinanie temy doplnime spolu s CSS (light.css / dark.css)
         themeBox.getItems().addAll(I18n.get("profile.theme.light"), I18n.get("profile.theme.dark"));
         themeBox.setValue(I18n.get("profile.theme.light"));
+
+        // tlacidlo Admin panel vidi iba administrator
+        adminButton.setVisible(user.isAdmin());
+        adminButton.setManaged(user.isAdmin());
     }
 
     @FXML
@@ -178,6 +185,11 @@ public class ProfileController {
     @FXML
     void goBack() {
         ScreenSwitcher.switchTo(backButton, "Topics.fxml");
+    }
+
+    @FXML
+    void openAdmin() {
+        ScreenSwitcher.switchTo(adminButton, "Admin.fxml");
     }
 
     @FXML

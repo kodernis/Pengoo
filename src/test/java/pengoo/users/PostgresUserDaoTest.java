@@ -11,10 +11,12 @@ import org.testcontainers.utility.MountableFile;
 import pengoo.Factory;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 // Test PostgresUserDao nad docasnou PostgreSQL databazou v Dockeri (Testcontainers, https://java.testcontainers.org).
 class PostgresUserDaoTest {
@@ -47,6 +49,11 @@ class PostgresUserDaoTest {
     // pred kazdym testom vymazeme pouzivatelov, aby sa testy navzajom neovplyvnovali
     @BeforeEach
     void clearUsers() {
+        // najprv tabulky, ktore odkazuju na pouzivatela (foreign key)
+        jdbcTemplate.update("DELETE FROM attempt_answer");
+        jdbcTemplate.update("DELETE FROM attempt_question");
+        jdbcTemplate.update("DELETE FROM attempt");
+        jdbcTemplate.update("DELETE FROM user_lesson");
         jdbcTemplate.update("DELETE FROM users");
     }
 
@@ -115,5 +122,52 @@ class PostgresUserDaoTest {
         // Assert
         User found = userDao.getById(saved.getId());
         assertEquals("maksis", found.getUsername());
+    }
+
+    @Test
+    void updateChangesAdmin() {
+        // Arrange
+        User saved = userDao.save(createUser("maksym", "maksym@test.sk"));
+        saved.setAdmin(true);
+
+        // Act
+        userDao.update(saved);
+
+        // Assert
+        assertTrue(userDao.getById(saved.getId()).isAdmin());
+    }
+
+    @Test
+    void getAllReturnsAllUsers() {
+        // Arrange
+        userDao.save(createUser("maksym", "maksym@test.sk"));
+        userDao.save(createUser("dmytro", "dmytro@test.sk"));
+
+        // Act
+        List<User> users = userDao.getAll();
+
+        // Assert
+        assertEquals(2, users.size());
+    }
+
+    @Test
+    void deleteRemovesUserWithAttemptsAndProgress() {
+        // Arrange - pouzivatel s jednym testom a jednou dokoncenou lekciou
+        User saved = userDao.save(createUser("maksym", "maksym@test.sk"));
+        long topicId = jdbcTemplate.queryForObject(
+                "INSERT INTO topic (name) VALUES ('Jedlo') RETURNING id", Long.class);
+        long lessonId = jdbcTemplate.queryForObject(
+                "INSERT INTO lesson (topic_id, title, position) VALUES (?, 'Ovocie', 1) RETURNING id",
+                Long.class, topicId);
+        jdbcTemplate.update("INSERT INTO attempt (user_id, lesson_id, started_at) VALUES (?, ?, now())",
+                saved.getId(), lessonId);
+        jdbcTemplate.update("INSERT INTO user_lesson (user_id, lesson_id, studied_at) VALUES (?, ?, now())",
+                saved.getId(), lessonId);
+
+        // Act
+        userDao.delete(saved.getId());
+
+        // Assert
+        assertNull(userDao.getById(saved.getId()));
     }
 }
