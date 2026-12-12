@@ -24,7 +24,6 @@ import pengoo.lessons.UserLessonDao;
 
 import pengoo.attempts.StatisticsService;
 import java.util.Set;
-import javafx.scene.paint.Color;
 
 
 import java.util.List;
@@ -149,7 +148,7 @@ public class LessonsController {
         // lekcia je dokoncena, ak pouzivatel dokoncil test.
         if (completedLessonIds.contains(lesson.getId())) {
             statusIcon.setIconLiteral("fas-check-circle");
-            statusIcon.setIconColor(Color.GREEN);
+            statusIcon.getStyleClass().add("status-success");
         } else {
             statusIcon.setIconLiteral("far-circle");
         }

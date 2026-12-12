@@ -17,7 +17,7 @@
             <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
         </padding>
         <VBox maxWidth="360.0" spacing="6.0">
-            <Label styleClass="form-title" text="%login.register">
+            <Label styleClass="form-title" wrapText="true" maxWidth="360.0" text="%login.register">
                 <font>
                     <Font name="System Bold" size="28.0" />
                 </font>
@@ -51,7 +51,7 @@
                 </VBox.margin>
             </Label>
             <ComboBox fx:id="languageBox" maxWidth="1.7976931348623157E308" promptText="%common.selectLanguage" />
-            <Label fx:id="errorLabel" styleClass="error-label" textFill="#c0392b" wrapText="true" />
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" />
             <Button fx:id="registerButton" defaultButton="true" onAction="#register" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" styleClass="primary-button" text="%register.button">
                 <VBox.margin>
                     <Insets top="8.0" />

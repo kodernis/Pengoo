@@ -96,7 +96,7 @@ public class AdminLessonsController {
             contentService.saveLesson(lesson);
             reload();
         } catch (IllegalArgumentException e) {
-            AdminDialogs.showError(e.getMessage());
+            AdminDialogs.showError(lessonsTable, e.getMessage());
         }
     }
 
@@ -116,14 +116,14 @@ public class AdminLessonsController {
     @FXML
     void delete() {
         Lesson selected = AdminDialogs.getSelected(lessonsTable);
-        if (selected == null || !AdminDialogs.confirmDelete()) {
+        if (selected == null || !AdminDialogs.confirmDelete(lessonsTable)) {
             return;
         }
         try {
             contentService.deleteLesson(selected);
             reload();
         } catch (IllegalArgumentException e) {
-            AdminDialogs.showError(e.getMessage());
+            AdminDialogs.showError(lessonsTable, e.getMessage());
         }
     }
 

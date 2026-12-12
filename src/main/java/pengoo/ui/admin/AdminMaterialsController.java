@@ -139,7 +139,7 @@ public class AdminMaterialsController {
             contentService.saveMaterial(material);
             reload();
         } catch (IllegalArgumentException e) {
-            AdminDialogs.showError(e.getMessage());
+            AdminDialogs.showError(materialsTable, e.getMessage());
         }
     }
 
@@ -167,14 +167,14 @@ public class AdminMaterialsController {
     @FXML
     void delete() {
         LearningMaterial selected = AdminDialogs.getSelected(materialsTable);
-        if (selected == null || !AdminDialogs.confirmDelete()) {
+        if (selected == null || !AdminDialogs.confirmDelete(materialsTable)) {
             return;
         }
         try {
             contentService.deleteMaterial(selected);
             reload();
         } catch (IllegalArgumentException e) {
-            AdminDialogs.showError(e.getMessage());
+            AdminDialogs.showError(materialsTable, e.getMessage());
         }
     }
 
@@ -228,7 +228,7 @@ public class AdminMaterialsController {
         try {
             return contentService.copyMediaFile(file, folder);
         } catch (IllegalArgumentException e) {
-            AdminDialogs.showError(e.getMessage());
+            AdminDialogs.showError(materialsTable, e.getMessage());
             return oldPath;
         }
     }

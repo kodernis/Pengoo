@@ -67,7 +67,7 @@
                             </children>
                         </HBox>
                         <ImageView fx:id="materialImage" fitHeight="200.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true" />
-                        <Label fx:id="wordLabel" alignment="CENTER" text="Computer" textAlignment="CENTER" wrapText="true">
+                        <Label styleClass="exercise-title" fx:id="wordLabel" alignment="CENTER" text="Computer" textAlignment="CENTER" wrapText="true">
                             <font>
                                 <Font name="System Bold" size="32.0" />
                             </font>
@@ -77,7 +77,7 @@
                                 <Font size="18.0" />
                             </font>
                         </Label>
-                        <Button fx:id="audioButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="50.0">
+                        <Button styleClass="icon-button" fx:id="audioButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="50.0">
                             <graphic>
                                 <FontIcon iconLiteral="fas-volume-up" iconSize="22" />
                             </graphic>

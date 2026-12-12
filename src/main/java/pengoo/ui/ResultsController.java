@@ -125,8 +125,10 @@ public class ResultsController {
         FontIcon icon = new FontIcon();
         if (mistakes == 0) {
             icon.setIconLiteral("fas-check-circle");
+            icon.getStyleClass().add("status-success");
         } else {
             icon.setIconLiteral("fas-times-circle");
+            icon.getStyleClass().add("status-error");
         }
         icon.setIconSize(22);
 

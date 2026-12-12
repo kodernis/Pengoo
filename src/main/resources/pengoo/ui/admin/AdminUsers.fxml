@@ -10,6 +10,7 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.VBox?>
 
 <!-- Karta Používatelia: tabulka a formular -->
@@ -41,7 +42,7 @@
                 <Label text="%common.language" />
                 <ComboBox fx:id="languageBox" maxWidth="1.7976931348623157E308" />
                 <CheckBox fx:id="adminCheckBox" mnemonicParsing="false" text="%admin.isAdmin" />
-                <HBox spacing="8.0">
+                <FlowPane hgap="8.0" vgap="8.0">
                     <VBox.margin>
                         <Insets top="10.0" />
                     </VBox.margin>
@@ -51,7 +52,7 @@
                         <Button mnemonicParsing="false" onAction="#delete" text="%common.delete" />
                         <Button mnemonicParsing="false" onAction="#cancel" text="%common.cancel" />
                     </children>
-                </HBox>
+                </FlowPane>
             </children>
         </VBox>
     </children>

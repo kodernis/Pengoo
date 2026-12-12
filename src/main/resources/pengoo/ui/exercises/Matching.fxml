@@ -13,7 +13,7 @@
         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
     </padding>
     <children>
-        <Label alignment="CENTER" text="%exercise.matching.instruction" textAlignment="CENTER" wrapText="true">
+        <Label styleClass="exercise-subtitle" alignment="CENTER" text="%exercise.matching.instruction" textAlignment="CENTER" wrapText="true">
             <font>
                 <Font size="22.0" />
             </font>
@@ -27,42 +27,42 @@
                 <Insets top="20.0" />
             </VBox.margin>
             <children>
-                <Button fx:id="wordButton1" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Computer" wrapText="true">
+                <Button styleClass="matching-answer" fx:id="wordButton1" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Computer" wrapText="true">
                     <font>
                         <Font size="18.0" />
                     </font>
                 </Button>
-                <Button fx:id="wordButton2" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Keyboard" wrapText="true" GridPane.rowIndex="1">
+                <Button styleClass="matching-answer" fx:id="wordButton2" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Keyboard" wrapText="true" GridPane.rowIndex="1">
                     <font>
                         <Font size="18.0" />
                     </font>
                 </Button>
-                <Button fx:id="wordButton3" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Mouse" wrapText="true" GridPane.rowIndex="2">
+                <Button styleClass="matching-answer" fx:id="wordButton3" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Mouse" wrapText="true" GridPane.rowIndex="2">
                     <font>
                         <Font size="18.0" />
                     </font>
                 </Button>
-                <Button fx:id="wordButton4" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Screen" wrapText="true" GridPane.rowIndex="3">
+                <Button styleClass="matching-answer" fx:id="wordButton4" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Screen" wrapText="true" GridPane.rowIndex="3">
                     <font>
                         <Font size="18.0" />
                     </font>
                 </Button>
-                <Button fx:id="translationButton1" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Obrazovka" wrapText="true" GridPane.columnIndex="1">
+                <Button styleClass="matching-answer" fx:id="translationButton1" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Obrazovka" wrapText="true" GridPane.columnIndex="1">
                     <font>
                         <Font size="18.0" />
                     </font>
                 </Button>
-                <Button fx:id="translationButton2" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Myš" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Button styleClass="matching-answer" fx:id="translationButton2" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Myš" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1">
                     <font>
                         <Font size="18.0" />
                     </font>
                 </Button>
-                <Button fx:id="translationButton3" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Počítač" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <Button styleClass="matching-answer" fx:id="translationButton3" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Počítač" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2">
                     <font>
                         <Font size="18.0" />
                     </font>
                 </Button>
-                <Button fx:id="translationButton4" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Klávesnica" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <Button styleClass="matching-answer" fx:id="translationButton4" maxWidth="Infinity" mnemonicParsing="false" prefHeight="60.0" text="Klávesnica" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3">
                     <font>
                         <Font size="18.0" />
                     </font>

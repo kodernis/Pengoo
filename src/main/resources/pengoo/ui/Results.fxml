@@ -38,42 +38,42 @@
                     <children>
                         <HBox alignment="CENTER" spacing="20.0" styleClass="statistics-box">
                             <children>
-                                <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS">
+                                <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS" styleClass="statistics-card">
                                     <children>
                                         <Label fx:id="completedTopicsLabel" text="3 / 10">
                                             <font>
                                                 <Font name="System Bold" size="28.0" />
                                             </font>
                                         </Label>
-                                        <Label text="%results.completedTopics">
+                                        <Label text="%results.completedTopics" wrapText="true" textAlignment="CENTER">
                                             <font>
                                                 <Font size="14.0" />
                                             </font>
                                         </Label>
                                     </children>
                                 </VBox>
-                                <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS">
+                                <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS" styleClass="statistics-card">
                                     <children>
                                         <Label fx:id="completedLessonsLabel" text="12 / 50">
                                             <font>
                                                 <Font name="System Bold" size="28.0" />
                                             </font>
                                         </Label>
-                                        <Label text="%results.completedLessons">
+                                        <Label text="%results.completedLessons" wrapText="true" textAlignment="CENTER">
                                             <font>
                                                 <Font size="14.0" />
                                             </font>
                                         </Label>
                                     </children>
                                 </VBox>
-                                <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS">
+                                <VBox alignment="CENTER" spacing="8.0" HBox.hgrow="ALWAYS" styleClass="statistics-card">
                                     <children>
                                         <Label fx:id="completedTestsLabel" text="18">
                                             <font>
                                                 <Font name="System Bold" size="28.0" />
                                             </font>
                                         </Label>
-                                        <Label text="%results.completedTests">
+                                        <Label text="%results.completedTests" wrapText="true" textAlignment="CENTER">
                                             <font>
                                                 <Font size="14.0" />
                                             </font>

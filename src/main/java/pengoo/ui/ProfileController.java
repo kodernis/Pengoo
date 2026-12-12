@@ -6,7 +6,6 @@ import javafx.util.StringConverter;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
@@ -37,7 +36,7 @@ public class ProfileController {
     private ComboBox<Language> languageBox;
 
     @FXML
-    private ChoiceBox<String> themeBox;
+    private ComboBox<String> themeBox;
 
     @FXML
     private Button logoutButton;
@@ -46,6 +45,7 @@ public class ProfileController {
     private Button adminButton;
 
     private final UserService userService = Factory.INSTANCE.getUserService();
+    private static boolean darkMode = false;
 
     // JavaFX zavola automaticky po nacitani FXML - naplnime obrazovku udajmi prihlaseneho pouzivatela
     @FXML
@@ -80,9 +80,9 @@ public class ProfileController {
             }
         }
 
-        // prepinanie temy doplnime spolu s CSS (light.css / dark.css)
+        // Nastavenie aktualnej temy
         themeBox.getItems().addAll(I18n.get("profile.theme.light"), I18n.get("profile.theme.dark"));
-        themeBox.setValue(I18n.get("profile.theme.light"));
+        themeBox.getSelectionModel().select(darkMode ? 1 : 0);
 
         // tlacidlo Admin panel vidi iba administrator
         adminButton.setVisible(user.isAdmin());
@@ -103,6 +103,7 @@ public class ProfileController {
                 .setText(I18n.get("common.ok"));
         ((Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL))
                 .setText(I18n.get("common.cancel"));
+        ScreenSwitcher.styleDialog(backButton, dialog);
         Optional<String> result = dialog.showAndWait();
         if (result.isPresent()) {
             try {
@@ -126,6 +127,7 @@ public class ProfileController {
                 .setText(I18n.get("common.ok"));
         ((Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL))
                 .setText(I18n.get("common.cancel"));
+        ScreenSwitcher.styleDialog(backButton, dialog);
         Optional<String> result = dialog.showAndWait();
         if (result.isPresent()) {
             try {
@@ -151,6 +153,7 @@ public class ProfileController {
                 .setText(I18n.get("common.ok"));
         ((Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL))
                 .setText(I18n.get("common.cancel"));
+        ScreenSwitcher.styleDialog(backButton, dialog);
         Optional<ButtonType> result = dialog.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
@@ -160,6 +163,7 @@ public class ProfileController {
                 alert.setHeaderText(null);
                 ((Button) alert.getDialogPane().lookupButton(ButtonType.OK))
                         .setText(I18n.get("common.ok"));
+                ScreenSwitcher.styleDialog(backButton, alert);
                 alert.showAndWait();
             } catch (IllegalArgumentException e) {
                 showError(e.getMessage());
@@ -180,6 +184,23 @@ public class ProfileController {
         I18n.setLanguage(language.getCode());
         // Nacitanie profilu s novymi prekladmi bez restartu aplikacie.
         ScreenSwitcher.switchTo(languageBox, "Profile.fxml");
+    }
+
+    // Prepnutie temy bez restartu aplikacie.
+    @FXML
+    void changeTheme() {
+        if (themeBox.getScene() == null) {
+            return;
+        }
+        String darkCss = getClass().getResource("/css/dark.css").toExternalForm();
+        darkMode = themeBox.getSelectionModel().getSelectedIndex() == 1;
+        if (darkMode) {
+            if (!themeBox.getScene().getStylesheets().contains(darkCss)) {
+                themeBox.getScene().getStylesheets().add(darkCss);
+            }
+        } else {
+            themeBox.getScene().getStylesheets().remove(darkCss);
+        }
     }
 
     @FXML
@@ -206,6 +227,7 @@ public class ProfileController {
         alert.setHeaderText(null);
         ((Button) alert.getDialogPane().lookupButton(ButtonType.OK))
                 .setText(I18n.get("common.ok"));
+        ScreenSwitcher.styleDialog(backButton, alert);
         alert.showAndWait();
     }
 }

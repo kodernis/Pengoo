@@ -249,6 +249,7 @@ public class PracticeController {
 
         ((Button) alert.getDialogPane().lookupButton(ButtonType.OK))
                 .setText(I18n.get("common.ok"));
+        ScreenSwitcher.styleDialog(backButton, alert);
         alert.showAndWait();
 
         ScreenSwitcher.switchTo(
@@ -270,6 +271,7 @@ public class PracticeController {
                 .setText(I18n.get("common.ok"));
         ((Button) alert.getDialogPane().lookupButton(ButtonType.CANCEL))
                 .setText(I18n.get("common.cancel"));
+        ScreenSwitcher.styleDialog(backButton, alert);
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent()
                 && result.get() == ButtonType.OK) {

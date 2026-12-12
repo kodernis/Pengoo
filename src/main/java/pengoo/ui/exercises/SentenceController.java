@@ -70,12 +70,12 @@ public class SentenceController implements ExerciseController {
         for (ToggleButton button : getButtons()) {
             if (button.getText().equals(correctAnswer)) {
                 button.setStyle(
-                        "-fx-background-color: #4CAF50;"
+                        "-fx-background-color: #2E7D32; -fx-border-color: #2E7D32;"
                                 + "-fx-text-fill: white;"
                 );
             } else if (button.isSelected()) {
                 button.setStyle(
-                        "-fx-background-color: #E53935;"
+                        "-fx-background-color: #C62828; -fx-border-color: #C62828;"
                                 + "-fx-text-fill: white;"
                 );
             }

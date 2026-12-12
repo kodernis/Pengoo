@@ -18,12 +18,12 @@
         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
     </padding>
     <children>
-        <Label text="%exercise.audio.instruction">
+        <Label styleClass="exercise-subtitle" text="%exercise.audio.instruction">
             <font>
                 <Font size="18.0" />
             </font>
         </Label>
-        <Label fx:id="wordLabel" alignment="CENTER" text="Computer" textAlignment="CENTER" wrapText="true">
+        <Label styleClass="exercise-title" fx:id="wordLabel" alignment="CENTER" text="Computer" textAlignment="CENTER" wrapText="true">
             <font>
                 <Font name="System Bold" size="32.0" />
             </font>

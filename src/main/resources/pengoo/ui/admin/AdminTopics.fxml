@@ -8,6 +8,7 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.VBox?>
 
 <!-- Karta Témy: tabulka a formular -->
@@ -33,7 +34,7 @@
                 <TextField fx:id="nameField" />
                 <Label text="%admin.description" />
                 <TextArea fx:id="descriptionArea" prefRowCount="5" wrapText="true" />
-                <HBox spacing="8.0">
+                <FlowPane hgap="8.0" vgap="8.0">
                     <VBox.margin>
                         <Insets top="10.0" />
                     </VBox.margin>
@@ -43,7 +44,7 @@
                         <Button mnemonicParsing="false" onAction="#delete" text="%common.delete" />
                         <Button mnemonicParsing="false" onAction="#cancel" text="%common.cancel" />
                     </children>
-                </HBox>
+                </FlowPane>
             </children>
         </VBox>
     </children>

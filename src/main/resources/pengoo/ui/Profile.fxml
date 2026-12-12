@@ -2,7 +2,6 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
@@ -51,13 +50,13 @@
                                 <Label text="%common.username" />
                                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                                     <children>
-                                        <Label fx:id="usernameLabel" text="Student">
+                                        <Label fx:id="usernameLabel" wrapText="true" text="Student">
                                             <font>
                                                 <Font size="16.0" />
                                             </font>
                                         </Label>
                                         <Region HBox.hgrow="ALWAYS" />
-                                        <Button fx:id="changeUsernameButton" mnemonicParsing="false" onAction="#changeUsername">
+                                        <Button styleClass="icon-button" fx:id="changeUsernameButton" mnemonicParsing="false" onAction="#changeUsername">
                                             <graphic>
                                                 <FontIcon iconLiteral="fas-cog" />
                                             </graphic>
@@ -71,13 +70,13 @@
                                 </Label>
                                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                                     <children>
-                                        <Label fx:id="emailLabel" text="student@email.com">
+                                        <Label fx:id="emailLabel" wrapText="true" text="student@email.com">
                                             <font>
                                                 <Font size="16.0" />
                                             </font>
                                         </Label>
                                         <Region HBox.hgrow="ALWAYS" />
-                                        <Button fx:id="changeEmailButton" mnemonicParsing="false" onAction="#changeEmail">
+                                        <Button styleClass="icon-button" fx:id="changeEmailButton" mnemonicParsing="false" onAction="#changeEmail">
                                             <graphic>
                                                 <FontIcon iconLiteral="fas-cog" />
                                             </graphic>
@@ -100,7 +99,7 @@
                                         <Insets top="6.0" />
                                     </VBox.margin>
                                 </Label>
-                                <ChoiceBox fx:id="themeBox" maxWidth="1.7976931348623157E308" />
+                                <ComboBox fx:id="themeBox" maxWidth="1.7976931348623157E308" onAction="#changeTheme" />
                                 <Button fx:id="adminButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openAdmin" prefHeight="40.0" text="%admin.title">
                                     <VBox.margin>
                                         <Insets top="20.0" />

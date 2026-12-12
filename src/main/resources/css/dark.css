@@ -1,0 +1,21 @@
+/* Tmava tema - menime iba farby */
+.root, .root-pane, .combo-box-popup, .context-menu, .dialog-pane {
+    -app-background: #20252C;
+    -app-surface: #2B323B;
+    -app-text: #D5E4F3;
+    -app-title: #A9D3FF;
+    -app-muted: #A0B2C5;
+    -app-primary: #79B6F2;
+    -app-pressed: #64A4E2;
+    -app-on-primary: #20252C;
+    -app-border: #465362;
+    -app-soft-border: #3B4652;
+    -app-hover-border: #79B6F2;
+    -app-hover: #344353;
+    -app-selected: #354A60;
+    -app-prompt: #9AAABD;
+    -app-scroll: #536477;
+    -app-track: #414D5B;
+    -app-error: #FF8585;
+    -app-success: #81C784;
+}

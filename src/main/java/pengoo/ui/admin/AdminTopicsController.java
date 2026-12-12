@@ -66,7 +66,7 @@ public class AdminTopicsController {
             contentService.saveTopic(topic);
             reload();
         } catch (IllegalArgumentException e) {
-            AdminDialogs.showError(e.getMessage());
+            AdminDialogs.showError(topicsTable, e.getMessage());
         }
     }
 
@@ -86,14 +86,14 @@ public class AdminTopicsController {
     @FXML
     void delete() {
         Topic selected = AdminDialogs.getSelected(topicsTable);
-        if (selected == null || !AdminDialogs.confirmDelete()) {
+        if (selected == null || !AdminDialogs.confirmDelete(topicsTable)) {
             return;
         }
         try {
             contentService.deleteTopic(selected);
             reload();
         } catch (IllegalArgumentException e) {
-            AdminDialogs.showError(e.getMessage());
+            AdminDialogs.showError(topicsTable, e.getMessage());
         }
     }
 

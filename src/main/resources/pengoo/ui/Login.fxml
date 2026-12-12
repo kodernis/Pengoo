@@ -16,7 +16,7 @@
             <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
         </padding>
         <VBox maxWidth="360.0" spacing="8.0">
-            <Label styleClass="form-title" text="%login.welcome">
+            <Label styleClass="form-title" wrapText="true" maxWidth="360.0" text="%login.welcome">
                 <font>
                     <Font name="System Bold" size="28.0" />
                 </font>
@@ -33,7 +33,7 @@
                 </VBox.margin>
             </Label>
             <PasswordField fx:id="passwordField" />
-            <Label fx:id="errorLabel" styleClass="error-label" textFill="#c0392b" wrapText="true" />
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" />
             <Button fx:id="loginButton" defaultButton="true" onAction="#login" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" styleClass="primary-button" text="%login.button">
                 <VBox.margin>
                     <Insets top="10.0" />

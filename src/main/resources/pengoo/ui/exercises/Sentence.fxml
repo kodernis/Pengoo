@@ -17,12 +17,12 @@
         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
     </padding>
     <children>
-        <Label fx:id="instructionLabel" alignment="CENTER" text="%exercise.sentence.instruction" textAlignment="CENTER" wrapText="true">
+        <Label styleClass="exercise-subtitle" fx:id="instructionLabel" alignment="CENTER" text="%exercise.sentence.instruction" textAlignment="CENTER" wrapText="true">
             <font>
                 <Font size="18.0" />
             </font>
         </Label>
-        <Label fx:id="sentenceLabel" alignment="CENTER" maxWidth="800.0" text="Can I _____ your pen?" textAlignment="CENTER" wrapText="true">
+        <Label styleClass="exercise-title" fx:id="sentenceLabel" alignment="CENTER" maxWidth="800.0" text="Can I _____ your pen?" textAlignment="CENTER" wrapText="true">
             <font>
                 <Font name="System Bold" size="28.0" />
             </font>

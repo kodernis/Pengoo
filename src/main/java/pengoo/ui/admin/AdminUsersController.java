@@ -102,7 +102,7 @@ public class AdminUsersController {
                     languageBox.getValue(), adminCheckBox.isSelected());
             reload();
         } catch (IllegalArgumentException e) {
-            AdminDialogs.showError(e.getMessage());
+            AdminDialogs.showError(usersTable, e.getMessage());
         }
     }
 
@@ -117,7 +117,7 @@ public class AdminUsersController {
             userService.updateUser(selected, usernameField.getText(), emailField.getText(), passwordField.getText(),
                     languageBox.getValue(), adminCheckBox.isSelected(), Session.getCurrentUser());
         } catch (IllegalArgumentException e) {
-            AdminDialogs.showError(e.getMessage());
+            AdminDialogs.showError(usersTable, e.getMessage());
         }
         // aj po chybe nacitame tabulku znova, aby ukazovala udaje z databazy
         reload();
@@ -126,14 +126,14 @@ public class AdminUsersController {
     @FXML
     void delete() {
         User selected = AdminDialogs.getSelected(usersTable);
-        if (selected == null || !AdminDialogs.confirmDelete()) {
+        if (selected == null || !AdminDialogs.confirmDelete(usersTable)) {
             return;
         }
         try {
             userService.deleteUser(selected, Session.getCurrentUser());
             reload();
         } catch (IllegalArgumentException e) {
-            AdminDialogs.showError(e.getMessage());
+            AdminDialogs.showError(usersTable, e.getMessage());
         }
     }
 

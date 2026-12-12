@@ -118,7 +118,7 @@ public class AdminTranslationsController {
             contentService.saveTranslation(translation);
             reload();
         } catch (IllegalArgumentException e) {
-            AdminDialogs.showError(e.getMessage());
+            AdminDialogs.showError(translationsTable, e.getMessage());
         }
     }
 
@@ -138,7 +138,7 @@ public class AdminTranslationsController {
     @FXML
     void delete() {
         MaterialTranslation selected = AdminDialogs.getSelected(translationsTable);
-        if (selected == null || !AdminDialogs.confirmDelete()) {
+        if (selected == null || !AdminDialogs.confirmDelete(translationsTable)) {
             return;
         }
         contentService.deleteTranslation(selected);

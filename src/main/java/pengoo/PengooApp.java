@@ -20,6 +20,12 @@ public class PengooApp extends Application {
         Parent root = loader.load();
 
         Scene scene = new Scene(root);
+
+        //link css
+        scene.getStylesheets().add(
+                getClass().getResource("/css/style.css").toExternalForm()
+        );
+
         stage.setScene(scene);
         stage.setTitle("Pengoo");
         // Ikona okna (logo tucniaka)
