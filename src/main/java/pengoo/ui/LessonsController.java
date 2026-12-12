@@ -21,6 +21,10 @@ import pengoo.topics.Topic;
 import pengoo.Session;
 import pengoo.lessons.UserLessonDao;
 
+import pengoo.attempts.StatisticsService;
+import java.util.Set;
+import javafx.scene.paint.Color;
+
 
 import java.util.List;
 
@@ -43,6 +47,9 @@ public class LessonsController {
 
     private final LessonDao lessonDao = Factory.INSTANCE.getLessonDao();
     private final UserLessonDao userLessonDao = Factory.INSTANCE.getUserLessonDao();
+    private final StatisticsService statisticsService = Factory.INSTANCE.getStatisticsService();
+    private Set<Long> completedLessonIds = Set.of();
+
     private Topic topic;
     private List<Lesson> lessons = List.of();
 
@@ -64,9 +71,15 @@ public class LessonsController {
 
     public void setTopic(Topic topic) {
         this.topic = topic;
+
         topicNameLabel.setText(topic.getName());
         lessons = lessonDao.getByTopicId(topic.getId());
+
+        long userId = Session.getCurrentUser().getId();
+        completedLessonIds = statisticsService.getCompletedLessonIds(userId);
+
         lessonsCountLabel.setText("Počet lekcií: " + lessons.size());
+
         showLessons("");
     }
 
@@ -131,7 +144,15 @@ public class LessonsController {
                 ));
 
         FontIcon statusIcon = new FontIcon();
-        statusIcon.setIconLiteral("far-circle");
+
+        // lekcia je dokoncena, ak pouzivatel dokoncil test.
+        if (completedLessonIds.contains(lesson.getId())) {
+            statusIcon.setIconLiteral("fas-check-circle");
+            statusIcon.setIconColor(Color.GREEN);
+        } else {
+            statusIcon.setIconLiteral("far-circle");
+        }
+
         statusIcon.setIconSize(22);
 
         row.getChildren().addAll(

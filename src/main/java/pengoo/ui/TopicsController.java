@@ -12,6 +12,14 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import pengoo.Factory;
 import pengoo.topics.Topic;
+
+import pengoo.Session;
+import pengoo.attempts.StatisticsService;
+import pengoo.lessons.Lesson;
+import pengoo.lessons.LessonDao;
+import java.util.Set;
+
+
 import pengoo.topics.TopicDao;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.TextField;
@@ -22,8 +30,12 @@ import java.util.List;
 public class TopicsController {
 
     private final TopicDao topicDao = Factory.INSTANCE.getTopicDao();
-    private List<Topic> topics;
+    private final LessonDao lessonDao = Factory.INSTANCE.getLessonDao();
+    private final StatisticsService statisticsService = Factory.INSTANCE.getStatisticsService();
 
+    private List<Topic> topics;
+    private List<Lesson> lessons;
+    private Set<Long> completedLessonIds;
 
     private void showTopics(String search){
         topicsBox.getChildren().clear();
@@ -38,6 +50,11 @@ public class TopicsController {
     @FXML
     void initialize() {
         topics = topicDao.getAll();
+        lessons = lessonDao.getAll();
+
+        long userId = Session.getCurrentUser().getId();
+        completedLessonIds = statisticsService.getCompletedLessonIds(userId);
+
         showTopics("");
 
         searchField.textProperty().addListener(
@@ -45,7 +62,6 @@ public class TopicsController {
                         showTopics(newValue))
         );
     }
-
 
     @FXML
     private Button profileButton;
@@ -95,7 +111,7 @@ public class TopicsController {
                 )
         );
 
-        Label progressLabel = new Label("0%");
+        Label progressLabel = new Label(calculateProgress(topic) + "%");
         progressLabel.setPrefWidth(65);
         progressLabel.setAlignment(Pos.CENTER_RIGHT);
 
@@ -107,5 +123,29 @@ public class TopicsController {
         );
 
         return row;
+    }
+
+    // vypocet percenta dokoncenych lekcii v teme.
+    private int calculateProgress(Topic topic) {
+        int total = 0;
+        int completed = 0;
+
+        for (Lesson lesson : lessons) {
+
+            if (lesson.getTopicId().equals(topic.getId())) {
+                total++;
+
+                if (completedLessonIds.contains(lesson.getId())) {
+                    completed++;
+                }
+            }
+        }
+
+        // ak tema nema ziadne lekcie.
+        if (total == 0) {
+            return 0;
+        }
+
+        return (int) Math.round(100.0 * completed / total);
     }
 }
