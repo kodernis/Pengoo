@@ -9,11 +9,13 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.StackPane;
+
 import pengoo.Factory;
 import pengoo.Session;
 import pengoo.attempts.Attempt;
 import pengoo.attempts.AttemptQuestion;
-import pengoo.exercises.ExerciseService;
+import pengoo.exercises.PracticeService;
+import pengoo.exercises.ExerciseType;
 import pengoo.lessons.Lesson;
 import pengoo.topics.Topic;
 import pengoo.ui.exercises.ExerciseController;
@@ -22,40 +24,34 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
-// Controller pre Practice.fxml priebeh testu.
-// Do exercisePane nacitava podla typu otazky Choice.fxml alebo Sentence.fxml.
+// controller pre priebeh testu.
 public class PracticeController {
 
     @FXML
     private Button backButton;
-
     @FXML
     private Label lessonNameLabel;
-
     @FXML
     private Label questionNumberLabel;
-
     @FXML
     private ProgressBar practiceProgressBar;
-
     @FXML
     private StackPane exercisePane;
-
     @FXML
     private Label feedbackLabel;
-
     @FXML
     private Button answerButton;
 
-    private final ExerciseService exerciseService = Factory.INSTANCE.getExerciseService();
+    private final PracticeService practiceService =
+            Factory.INSTANCE.getPracticeService();
 
     private Lesson lesson;
     private Topic topic;
+
     private List<AttemptQuestion> questions;
     private int currentIndex = 0;
-    // true = na aktualnu otazku uz bolo odpovedane, tlacidlo teraz znamena "Ďalej"
     private boolean answered = false;
-    // controller prave zobrazenej ulohy (Choice alebo Sentence)
+
     private ExerciseController currentExercise;
 
     @FXML
@@ -64,56 +60,92 @@ public class PracticeController {
         backButton.setOnAction(event -> exitTest());
     }
 
-    // vola LessonsController pri otvoreni testu
+    // spustenie testu vybranej lekcie.
     public void setLesson(Lesson lesson, Topic topic) {
+
         this.lesson = lesson;
         this.topic = topic;
+
+        currentIndex = 0;
+        answered = false;
+
         lessonNameLabel.setText(lesson.getTitle());
 
         long userId = Session.getCurrentUser().getId();
-        long languageId = Session.getCurrentUser().getPreferredLanguageId();
-        questions = exerciseService.startTest(userId, lesson.getId(), languageId);
+        long languageId = Session.getCurrentUser()
+                .getPreferredLanguageId();
+
+        questions = practiceService.startTest(
+                userId,
+                lesson.getId(),
+                languageId
+        );
 
         if (questions.isEmpty()) {
-            feedbackLabel.setText("Lekcia nemá materiály s prekladom, test sa nedá vytvoriť.");
-            answerButton.setDisable(true);
+            feedbackLabel.setText(
+                    "Pre túto lekciu sa nedá vytvoriť test."
+            );
             questionNumberLabel.setText("0 / 0");
+            practiceProgressBar.setProgress(0);
+            answerButton.setDisable(true);
             return;
         }
+
+        answerButton.setDisable(false);
         showQuestion();
     }
 
-    // nacita FXML ulohy podla typu otazky a zobrazi ju
+    // nacitanie cvicenia podla typu otazky.
     private void showQuestion() {
+        disposeExercise();
+
         AttemptQuestion question = questions.get(currentIndex);
+        String fxml;
 
-        String fxmlName;
-        if (question.getExerciseType().equals(ExerciseService.SENTENCE)) {
-            fxmlName = "Sentence.fxml";
+        if (question.getExerciseType().equals(
+                ExerciseType.SENTENCE.name())) {
+            fxml = "Sentence.fxml";
+        } else if (question.getExerciseType().equals(
+                ExerciseType.CHOICE.name())) {
+            fxml = "Choice.fxml";
         } else {
-            fxmlName = "Choice.fxml";
+            throw new IllegalStateException(
+                    "Nepodporovany typ cvicenia: "
+                            + question.getExerciseType()
+            );
         }
-
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/pengoo/ui/exercises/" + fxmlName));
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/pengoo/ui/exercises/" + fxml
+                    )
+            );
+
             Parent exerciseRoot = loader.load();
             currentExercise = loader.getController();
             currentExercise.setQuestion(question);
             exercisePane.getChildren().setAll(exerciseRoot);
+
         } catch (IOException e) {
-            throw new RuntimeException("Nepodarilo sa nacitat ulohu " + fxmlName, e);
+            throw new RuntimeException(e);
         }
 
         exercisePane.setDisable(false);
+
         answered = false;
         feedbackLabel.setText("");
         answerButton.setText("Odpovedať");
+
         questionNumberLabel.setText((currentIndex + 1) + " / " + questions.size());
-        practiceProgressBar.setProgress((double) currentIndex / questions.size());
+
+        practiceProgressBar.setProgress(
+                (double) currentIndex / questions.size()
+        );
     }
 
-    // jedno tlacidlo dole: najprv "Odpovedať", po odpovedi "Ďalej" / "Dokončiť"
+    // kontrola odpovede alebo prechod na dalsiu otazku.
     private void onAnswerButton() {
+
         if (!answered) {
             checkAnswer();
         } else if (currentIndex < questions.size() - 1) {
@@ -124,24 +156,34 @@ public class PracticeController {
         }
     }
 
+    // kontrola a ulozenie odpovede.
     private void checkAnswer() {
-        String selected = currentExercise.getSelectedAnswer();
-        if (selected == null) {
+
+        String selectedAnswer = currentExercise.getSelectedAnswer();
+
+        if (selectedAnswer == null) {
             feedbackLabel.setText("Najprv vyber odpoveď.");
             return;
         }
 
         AttemptQuestion question = questions.get(currentIndex);
-        boolean correct = exerciseService.answer(question, selected);
+        boolean correct = practiceService.answer(question, selectedAnswer);
+
+        //ukazem sparvnu odpoved
+        currentExercise.showResult(question.getCorrectAnswer());
+
         if (correct) {
-            feedbackLabel.setText("✔ Správne!");
+            feedbackLabel.setText("Správne!");
         } else {
-            feedbackLabel.setText("✖ Nesprávne. Správna odpoveď: " + question.getCorrectAnswer());
+            feedbackLabel.setText(
+                    "Nesprávne. Správna odpoveď: "
+                            + question.getCorrectAnswer()
+            );
         }
 
-        // po odpovedi uz nedovolime zmenit vyber
         exercisePane.setDisable(true);
         answered = true;
+
         practiceProgressBar.setProgress((double) (currentIndex + 1) / questions.size());
 
         if (currentIndex == questions.size() - 1) {
@@ -151,26 +193,56 @@ public class PracticeController {
         }
     }
 
+    // ukoncenie testu a zobrazenie vysledkov.
     private void finishTest() {
-        Attempt attempt = exerciseService.finishTest(questions.get(0).getAttemptId());
+        disposeExercise();
 
-        Alert alert = new Alert(Alert.AlertType.INFORMATION,
-                "Výsledok: " + attempt.getScore() + " / " + attempt.getTotalQuestions());
+        long attemptId = questions.get(0).getAttemptId();
+        Attempt attempt = practiceService.finishTest(attemptId);
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+
         alert.setTitle("Test dokončený");
         alert.setHeaderText(null);
+
+        alert.setContentText(
+                "Výsledok: " + attempt.getScore()
+                        + " / " + attempt.getTotalQuestions()
+        );
+
         alert.showAndWait();
 
-        ScreenSwitcher.switchTo(answerButton, "Results.fxml");
+        ScreenSwitcher.switchTo(
+                answerButton,
+                "Results.fxml"
+        );
     }
 
-    // pred odchodom z testu sa opytame, ci ho naozaj chce prerusit
+    // prerusenie nedokonceneho testu.
     private void exitTest() {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Naozaj chceš ukončiť test? Výsledok sa neuloží.");
+
+        Alert alert = new Alert(
+                Alert.AlertType.CONFIRMATION,
+                "Naozaj chceš ukončiť test? "
+                        + "Test nebude označený ako dokončený."
+        );
         alert.setHeaderText(null);
         Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get() == ButtonType.OK) {
-            ScreenSwitcher.switchTo(backButton, "Lessons.fxml",
-                    (LessonsController controller) -> controller.setTopic(topic));
+        if (result.isPresent()
+                && result.get() == ButtonType.OK) {
+
+            disposeExercise();
+            ScreenSwitcher.switchTo(
+                    backButton,
+                    "Lessons.fxml",
+                    (LessonsController controller) ->
+                            controller.setTopic(topic)
+            );
+        }
+    }
+    // Uvolnenie prostriedkov pred opustenim aktualneho cvicenia.
+    private void disposeExercise() {
+        if (currentExercise != null) {
+            currentExercise.dispose();
         }
     }
 }
