@@ -18,7 +18,7 @@ import pengoo.users.UserService;
 
 import java.util.List;
 
-// Karta Používatelia - pridanie, uprava, mazanie pouzivatelov a zmena roly.
+// karta pouzivatelia.
 public class AdminUsersController {
 
     @FXML
@@ -56,8 +56,8 @@ public class AdminUsersController {
 
     @FXML
     void initialize() {
-        // setCellValueFactory - aka hodnota sa zobrazi v stlpci pre jeden riadok (cell.getValue())
-        // kliknutim na hlavicku stlpca sa tabulka zoradi A-Z / Z-A (TableView to robi sam)
+        // setCellValueFactory - co sa ukaze v stlpci.
+        // zoradenie robi TableView sam (klik na hlavicku).
         idColumn.setCellValueFactory(cell -> new SimpleObjectProperty<>(cell.getValue().getId()));
         usernameColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getUsername()));
         emailColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getEmail()));
@@ -113,13 +113,13 @@ public class AdminUsersController {
             return;
         }
         try {
-            // prazdne heslo = heslo sa nemeni
+            // prazdne heslo = bez zmeny.
             userService.updateUser(selected, usernameField.getText(), emailField.getText(), passwordField.getText(),
                     languageBox.getValue(), adminCheckBox.isSelected(), Session.getCurrentUser());
         } catch (IllegalArgumentException e) {
             AdminDialogs.showError(usersTable, e.getMessage());
         }
-        // aj po chybe nacitame tabulku znova, aby ukazovala udaje z databazy
+        // aj po chybe nacitame tabulku znova.
         reload();
     }
 
@@ -137,7 +137,7 @@ public class AdminUsersController {
         }
     }
 
-    // Zrušiť - zrusi vyber a vycisti formular
+    // zrusenie vyberu a vycistenie formulara.
     @FXML
     void cancel() {
         usersTable.getSelectionModel().clearSelection();

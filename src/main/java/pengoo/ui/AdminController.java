@@ -9,8 +9,8 @@ import pengoo.ui.admin.AdminTopicsController;
 import pengoo.ui.admin.AdminTranslationsController;
 import pengoo.ui.admin.AdminUsersController;
 
-// Controller pre Admin.fxml - obal admin panelu s 5 kartami.
-// JavaFX vlozi controller kazdej karty do pola s menom <fx:id z fx:include> + "Controller".
+// controller pre admin panel (5 kariet).
+// controller karty je v poli fx:id + Controller (fx:include).
 public class AdminController {
 
     @FXML
@@ -36,7 +36,7 @@ public class AdminController {
 
     @FXML
     void initialize() {
-        // pri prepnuti karty nacitame data znova (napr. nova tema sa hned objavi v karte Lekcie)
+        // pri prepnuti karty nacitame data znova.
         tabPane.getSelectionModel().selectedIndexProperty().addListener(
                 (observable, oldIndex, newIndex) -> reloadTab(newIndex.intValue()));
     }

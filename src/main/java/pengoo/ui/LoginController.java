@@ -11,8 +11,7 @@ import pengoo.Session;
 import pengoo.users.User;
 import pengoo.languages.Language;
 
-// Controller pre Login.fxml prihlasenie pouzivatela.
-// Polia s @FXML JavaFX automaticky prepoji s prvkami, ktore maju rovnake fx:id.
+// controller pre login.
 public class LoginController {
 
     @FXML
@@ -27,7 +26,7 @@ public class LoginController {
     @FXML
     private Button loginButton;
 
-    // vola sa po kliknuti na "Prihlásiť sa" (onAction="#login")
+    // prihlasenie.
     @FXML
     void login() {
         try {
@@ -46,7 +45,7 @@ public class LoginController {
         }
     }
 
-    // vola sa po kliknuti na "Vytvoriť účet" (onAction="#openRegister")
+    // prechod na registraciu.
     @FXML
     void openRegister() {
         ScreenSwitcher.switchTo(loginButton, "Register.fxml");

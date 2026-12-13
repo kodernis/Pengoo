@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-// Test PostgresLessonDao nad docasnou PostgreSQL databazou v Dockeri (Testcontainers, https://java.testcontainers.org).
+// test PostgresLessonDao cez Testcontainers (https://java.testcontainers.org).
 class PostgresLessonDaoTest {
 
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16")
@@ -37,7 +37,7 @@ class PostgresLessonDaoTest {
         jdbcTemplate = new JdbcTemplate(dataSource);
         lessonDao = new PostgresLessonDao(jdbcTemplate);
 
-        // lekcia potrebuje temu - vlozime dve priamo cez SQL
+        // lekcia potrebuje temu, vlozime cez sql.
         foodTopicId = jdbcTemplate.queryForObject(
                 "INSERT INTO topic (name) VALUES ('Jedlo') RETURNING id", Long.class);
         travelTopicId = jdbcTemplate.queryForObject(

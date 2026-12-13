@@ -35,7 +35,7 @@ public class TopicRestController {
         return dao.save(topic);
     }
 
-    @PostMapping("/topics/update")
+    @PutMapping("/topics/update")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void update(@RequestBody Topic topic){
         dao.update(topic);

@@ -1,5 +1,7 @@
 package pengoo.topics;
 
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
 import pengoo.rest.RestOperations;
 import pengoo.rest.RestResponse;
 import pengoo.rest.RestClientException;
@@ -41,6 +43,11 @@ public class RestTopicDao implements TopicDao{
     @Override
     public Topic save(Topic topic) {
         var response = restOperations.POSTRequest("/topics/save", topic, Topic.class);
+        // 409 - duplicitny zaznam.
+        if (response.statusCode() == 409) {
+            throw new DuplicateKeyException("topic");
+        }
+
         restOperations.checkStatus(response, 201);
         topic.setId(response.body().getId());
 
@@ -50,13 +57,23 @@ public class RestTopicDao implements TopicDao{
     //uprava existujucej temy
     @Override
     public void update(Topic topic) {
-        var response = restOperations.PUTRequest("topics/update", topic, Void.class);
+        var response = restOperations.PUTRequest("/topics/update", topic, Void.class);
+        // 409 - duplicitny zaznam.
+        if (response.statusCode() == 409) {
+            throw new DuplicateKeyException("topic");
+        }
+
         restOperations.checkStatus(response, 204);
     }
 
     @Override
     public void delete(long id) {
         var response = restOperations.DELETERequest("/topics/delete/" + id);
+        // 409 - zaznam sa este pouziva (napr. v testoch).
+        if (response.statusCode() == 409) {
+            throw new DataIntegrityViolationException("topic");
+        }
+
         restOperations.checkStatus(response,204);
     }
 }

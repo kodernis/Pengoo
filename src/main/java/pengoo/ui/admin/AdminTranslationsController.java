@@ -14,7 +14,7 @@ import pengoo.materials.MaterialTranslation;
 
 import java.util.List;
 
-// Karta Preklady - material, jazyk a preklad. Jeden material moze mat viac prekladov aj v rovnakom jazyku.
+// karta preklady, material moze mat viac prekladov.
 public class AdminTranslationsController {
 
     @FXML
@@ -56,7 +56,7 @@ public class AdminTranslationsController {
         reload();
     }
 
-    // materialy nacitame znova aj pre ComboBox - mohli pribudnut v karte Učebné materiály
+    // materialy pre ComboBox nacitame znova.
     public void reload() {
         materials = contentService.getMaterials();
         materialBox.getItems().setAll(materials);
@@ -72,7 +72,7 @@ public class AdminTranslationsController {
         return "";
     }
 
-    // kod jazyka do tabulky, napr. "SK"
+    // kod jazyka, napr. SK.
     private String languageCode(Long languageId) {
         for (Language language : languages) {
             if (language.getId().equals(languageId)) {
@@ -102,7 +102,7 @@ public class AdminTranslationsController {
         translationField.setText(translation.getTranslation());
     }
 
-    // Pridať (id == null) aj Uložiť (id vybrateho prekladu) robia to iste - ulozia formular
+    // pridat (id null) aj ulozit - ulozenie formulara.
     private void saveForm(Long id) {
         Long materialId = null;
         if (materialBox.getValue() != null) {

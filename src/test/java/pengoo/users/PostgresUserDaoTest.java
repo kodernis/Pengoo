@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Test PostgresUserDao nad docasnou PostgreSQL databazou v Dockeri (Testcontainers, https://java.testcontainers.org).
+// test PostgresUserDao cez Testcontainers (https://java.testcontainers.org).
 class PostgresUserDaoTest {
 
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16")
@@ -37,7 +37,7 @@ class PostgresUserDaoTest {
                 postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword());
         jdbcTemplate = new JdbcTemplate(dataSource);
         userDao = new PostgresUserDao(jdbcTemplate);
-        // id slovenciny potrebujeme ako preferovany jazyk pouzivatela
+        // id slovenciny pre pouzivatela.
         slovakId = jdbcTemplate.queryForObject("SELECT id FROM language WHERE code = 'sk'", Long.class);
     }
 
@@ -46,10 +46,10 @@ class PostgresUserDaoTest {
         postgres.stop();
     }
 
-    // pred kazdym testom vymazeme pouzivatelov, aby sa testy navzajom neovplyvnovali
+    // pred kazdym testom zmazeme pouzivatelov.
     @BeforeEach
     void clearUsers() {
-        // najprv tabulky, ktore odkazuju na pouzivatela (foreign key)
+        // najprv tabulky s foreign key na pouzivatela.
         jdbcTemplate.update("DELETE FROM attempt_answer");
         jdbcTemplate.update("DELETE FROM attempt_question");
         jdbcTemplate.update("DELETE FROM attempt");
@@ -57,7 +57,7 @@ class PostgresUserDaoTest {
         jdbcTemplate.update("DELETE FROM users");
     }
 
-    // pomocna metoda vytvori testovacieho pouzivatela (este neulozeneho)
+    // testovaci pouzivatel (neulozeny).
     private User createUser(String username, String email) {
         return new User(null, username, email, "hash123", slovakId, false, LocalDateTime.now());
     }

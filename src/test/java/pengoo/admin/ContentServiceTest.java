@@ -22,8 +22,8 @@ import pengoo.topics.Topic;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-// Test biznis logiky admin panelu (ContentService): validacia, obsadena pozicia,
-// CASCADE a RESTRICT pri mazani. Docasna PostgreSQL databaza cez Testcontainers (https://java.testcontainers.org).
+// test ContentService - validacia, obsadena pozicia, CASCADE a RESTRICT.
+// db cez Testcontainers (https://java.testcontainers.org).
 class ContentServiceTest {
 
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16")
@@ -54,7 +54,7 @@ class ContentServiceTest {
         postgres.stop();
     }
 
-    // vdaka ON DELETE CASCADE staci vymazat pokusy, pouzivatelov a temy
+    // vdaka CASCADE staci zmazat pokusy, pouzivatelov a temy.
     @BeforeEach
     void clearContent() {
         jdbcTemplate.update("DELETE FROM attempt");
@@ -62,7 +62,7 @@ class ContentServiceTest {
         jdbcTemplate.update("DELETE FROM topic");
     }
 
-    // pomocna metoda - tema s jednou lekciou na pozicii 1
+    // tema s jednou lekciou.
     private Lesson createTopicWithLesson() {
         Topic topic = new Topic(null, "Jedlo", "Ovocie a zelenina");
         contentService.saveTopic(topic);

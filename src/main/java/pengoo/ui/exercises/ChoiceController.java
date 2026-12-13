@@ -8,7 +8,7 @@ import pengoo.attempts.AttemptQuestion;
 
 import java.util.List;
 
-// Controller pre exercises/Choice.fxml - vyber spravny preklad zo 4 moznosti.
+// controller pre choice cvicenie.
 public class ChoiceController implements ExerciseController {
 
     @FXML
@@ -16,7 +16,7 @@ public class ChoiceController implements ExerciseController {
     @FXML
     private Label materialLabel;
 
-    // ToggleGroup - z tlacidiel v skupine moze byt vybrate iba jedno
+    // ToggleGroup - vybrate iba jedno.
     @FXML
     private ToggleGroup answerGroup;
     @FXML

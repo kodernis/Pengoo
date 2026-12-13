@@ -5,19 +5,19 @@ import org.springframework.jdbc.core.RowMapper;
 
 import java.util.List;
 
-// Implementacia LanguageDao pre PostgreSQL pomocou JdbcTemplate (Spring JDBC).
+// LanguageDao cez JdbcTemplate.
 public class PostgresLanguageDao implements LanguageDao {
 
     private final JdbcTemplate jdbcTemplate;
 
-    // RowMapper prevedie jeden riadok z vysledku SQL dotazu na objekt Language
+    // riadok z db -> Language.
     private final RowMapper<Language> languageRowMapper = (rs, rowNum) -> new Language(
             rs.getLong("id"),
             rs.getString("code"),
             rs.getString("name")
     );
 
-    // JdbcTemplate dostaneme zvonku (z Factory alebo z testu)
+    // JdbcTemplate dostaneme z factory alebo z testu.
     public PostgresLanguageDao(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }

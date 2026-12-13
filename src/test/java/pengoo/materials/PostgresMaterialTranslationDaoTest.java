@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-// Test PostgresMaterialTranslationDao nad docasnou PostgreSQL databazou v Dockeri (Testcontainers, https://java.testcontainers.org).
+// test PostgresMaterialTranslationDao cez Testcontainers (https://java.testcontainers.org).
 class PostgresMaterialTranslationDaoTest {
 
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16")

@@ -2,15 +2,15 @@ package pengoo.languages;
 
 import java.util.List;
 
-// DAO rozhranie pre jazyky - hovori CO vieme robit, nie AKO.
-// Jazyky sa iba citaju (vklada ich init.sql), preto tu nie je save ani delete.
+// dao pre jazyky.
+// jazyky sa iba citaju (su v init.sql).
 public interface LanguageDao {
 
     List<Language> getAll();
 
-    // vrati jazyk alebo null, ak taky neexistuje
+    // jazyk alebo null.
     Language getById(long id);
 
-    // vrati jazyk alebo null, ak taky neexistuje
+    // jazyk alebo null.
     Language getByCode(String code);
 }

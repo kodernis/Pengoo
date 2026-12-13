@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-// Test PostgresAttemptDao nad docasnou PostgreSQL databazou v Dockeri (Testcontainers, https://java.testcontainers.org).
+// test PostgresAttemptDao cez Testcontainers (https://java.testcontainers.org).
 class PostgresAttemptDaoTest {
 
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16")
@@ -38,7 +38,7 @@ class PostgresAttemptDaoTest {
         jdbcTemplate = new JdbcTemplate(dataSource);
         attemptDao = new PostgresAttemptDao(jdbcTemplate);
 
-        // pokus potrebuje existujuceho pouzivatela a lekciu, vlozime ich priamo cez SQL
+        // pokus potrebuje pouzivatela a lekciu, vlozime cez sql.
         userId = jdbcTemplate.queryForObject(
                 "INSERT INTO users (username, email, password_hash, preferred_language_id, created_at) "
                         + "VALUES ('test', 'test@test.sk', 'hash', (SELECT id FROM language WHERE code = 'sk'), now()) "
@@ -55,7 +55,7 @@ class PostgresAttemptDaoTest {
         postgres.stop();
     }
 
-    // pred kazdym testom vymazeme pokusy (najprv tabulky, ktore na ne odkazuju)
+    // pred kazdym testom zmazeme pokusy.
     @BeforeEach
     void clearAttempts() {
         jdbcTemplate.update("DELETE FROM attempt_answer");
@@ -63,7 +63,7 @@ class PostgresAttemptDaoTest {
         jdbcTemplate.update("DELETE FROM attempt");
     }
 
-    // pomocna metoda - novy, este nedokonceny pokus
+    // novy nedokonceny pokus.
     private Attempt createAttempt() {
         return new Attempt(null, userId, lessonId, LocalDateTime.now(), null, null, 10);
     }

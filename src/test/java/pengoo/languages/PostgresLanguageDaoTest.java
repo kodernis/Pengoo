@@ -15,9 +15,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-// Test PostgresLanguageDao nad skutocnou PostgreSQL databazou v Dockeri.
-// Testcontainers (https://java.testcontainers.org) spusti docasny kontajner len pre tento test.
-// Do kontajnera sa nakopiruje nas init.sql, takze databaza ma rovnaku schemu ako aplikacia.
+// test PostgresLanguageDao cez Testcontainers (https://java.testcontainers.org).
+// do kontajnera dame init.sql, schema je rovnaka.
 class PostgresLanguageDaoTest {
 
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16")
@@ -28,7 +27,7 @@ class PostgresLanguageDaoTest {
 
     @BeforeAll
     static void startDatabase() {
-        // rovnaka oprava casovej zony ako vo Factory
+        // oprava casovej zony ako vo factory.
         if (TimeZone.getDefault().getID().equals("Europe/Kiev")) {
             TimeZone.setDefault(TimeZone.getTimeZone("Europe/Kyiv"));
         }

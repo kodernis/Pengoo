@@ -2,14 +2,14 @@ package pengoo.ui.exercises;
 
 import pengoo.attempts.AttemptQuestion;
 
-// Spolocne rozhranie pre vsetky typy uloh (Choice, Sentence...).
-// PracticeController vdaka nemu nemusi vediet, aky typ ulohy prave zobrazuje.
+// spolocne rozhranie pre cvicenia.
+// PracticeController nemusi vediet typ cvicenia.
 public interface ExerciseController {
 
-    // zobrazi otazku
+    // zobrazenie otazky.
     void setQuestion(AttemptQuestion question);
 
-    // vrati odpoved, ktoru pouzivatel vybral, alebo null
+    // vybrata odpoved alebo null.
     String getSelectedAnswer();
 
     void showResult(String correctAnswer); //vizualne ukazuje result odpovede (green, red)

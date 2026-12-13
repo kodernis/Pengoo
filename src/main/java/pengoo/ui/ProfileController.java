@@ -20,7 +20,7 @@ import pengoo.users.UserService;
 import java.util.List;
 import java.util.Optional;
 
-// Controller pre Profile.fxml udaje o ucte a nastavenia.
+// controller pre profil.
 public class ProfileController {
 
     @FXML
@@ -47,14 +47,14 @@ public class ProfileController {
     private final UserService userService = Factory.INSTANCE.getUserService();
     private static boolean darkMode = false;
 
-    // JavaFX zavola automaticky po nacitani FXML - naplnime obrazovku udajmi prihlaseneho pouzivatela
+    // naplnenie udajov prihlaseneho pouzivatela.
     @FXML
     void initialize() {
         User user = Session.getCurrentUser();
         usernameLabel.setText(user.getUsername());
         emailLabel.setText(user.getEmail());
 
-        // jazyky z databazy, vyberieme ten, ktory ma pouzivatel ulozeny
+        // jazyky z db, vyberieme ulozeny.
         List<Language> languages = Factory.INSTANCE.getLanguageDao().getAll();
         languageBox.setConverter(new StringConverter<>() {
             @Override
@@ -84,7 +84,7 @@ public class ProfileController {
         themeBox.getItems().addAll(I18n.get("profile.theme.light"), I18n.get("profile.theme.dark"));
         themeBox.getSelectionModel().select(darkMode ? 1 : 0);
 
-        // tlacidlo Admin panel vidi iba administrator
+        // admin panel iba pre admina.
         adminButton.setVisible(user.isAdmin());
         adminButton.setManaged(user.isAdmin());
     }
@@ -92,13 +92,13 @@ public class ProfileController {
     @FXML
     void changeUsername() {
         User user = Session.getCurrentUser();
-        // TextInputDialog - jednoduche okno s jednym textovym polom
+        // dialog s jednym polom.
         TextInputDialog dialog = new TextInputDialog(user.getUsername());
         dialog.setTitle(I18n.get("profile.changeUsername"));
         dialog.setHeaderText(null);
         dialog.setContentText(I18n.get("profile.newUsername") + ":");
 
-        // showAndWait vrati Optional - je prazdny, ak pouzivatel stlacil Cancel
+        // prazdny Optional = Cancel.
         ((Button) dialog.getDialogPane().lookupButton(ButtonType.OK))
                 .setText(I18n.get("common.ok"));
         ((Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL))
@@ -141,7 +141,7 @@ public class ProfileController {
 
     @FXML
     void changePassword() {
-        // vlastne okno s PasswordField, aby nove heslo nebolo vidiet
+        // okno s PasswordField aby heslo nebolo vidiet.
         PasswordField passwordField = new PasswordField();
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle(I18n.get("profile.changePassword"));
@@ -171,12 +171,12 @@ public class ProfileController {
         }
     }
 
-    // vola sa pri vybere jazyka v languageBox
+    // zmena jazyka.
     @FXML
     void changeLanguage() {
         Language language = languageBox.getValue();
         User user = Session.getCurrentUser();
-        // ak sa jazyk nezmenil (napr. pri otvoreni obrazovky), nic neukladame
+        // ak sa jazyk nezmenil, nic neukladame.
         if (language == null || language.getId().equals(user.getPreferredLanguageId())) {
             return;
         }
@@ -221,7 +221,7 @@ public class ProfileController {
         ScreenSwitcher.switchTo(logoutButton, "Login.fxml");
     }
 
-    // zobrazi chybove okno s textom
+    // chybove okno.
     private void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR, I18n.get(message));
         alert.setTitle(I18n.get("common.error"));

@@ -5,12 +5,12 @@ import org.springframework.jdbc.core.RowMapper;
 
 import java.util.List;
 
-// Implementacia AttemptAnswerDao pre PostgreSQL pomocou JdbcTemplate (Spring JDBC).
+// AttemptAnswerDao cez JdbcTemplate.
 public class PostgresAttemptAnswerDao implements AttemptAnswerDao {
 
     private final JdbcTemplate jdbcTemplate;
 
-    // RowMapper prevedie jeden riadok z tabulky attempt_answer na objekt AttemptAnswer
+    // riadok z db -> AttemptAnswer.
     private final RowMapper<AttemptAnswer> answerRowMapper = (rs, rowNum) -> new AttemptAnswer(
             rs.getLong("id"),
             rs.getLong("attempt_question_id"),
@@ -38,7 +38,7 @@ public class PostgresAttemptAnswerDao implements AttemptAnswerDao {
 
     @Override
     public List<AttemptAnswer> getByAttemptId(long attemptId) {
-        // odpoved nema priamo attempt_id, preto ju spojime (JOIN) s otazkou, ktora ho ma
+        // odpoved nema attempt_id, preto JOIN s otazkou.
         String sql = "SELECT aa.* FROM attempt_answer aa "
                 + "JOIN attempt_question aq ON aa.attempt_question_id = aq.id "
                 + "WHERE aq.attempt_id = ? ORDER BY aq.question_number";

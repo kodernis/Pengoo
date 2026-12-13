@@ -18,8 +18,8 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
 
-// ContentService - biznis logika admin panelu: kontrola udajov a volanie existujucich DAO.
-// Chyby vyhadzuje ako IllegalArgumentException s klucom prekladu (napr. "admin.error.topicName").
+// logika admin panelu, kontrola udajov a volanie dao.
+// chyba = IllegalArgumentException s klucom prekladu.
 public class ContentService {
 
     private final TopicDao topicDao;
@@ -35,13 +35,13 @@ public class ContentService {
         this.translationDao = translationDao;
     }
 
-    // ===== Temy =====
+    // temy
 
     public List<Topic> getTopics() {
         return topicDao.getAll();
     }
 
-    // id == null -> nova tema, inak uprava existujucej
+    // id null - nova tema, inak uprava.
     public void saveTopic(Topic topic) {
         if (isBlank(topic.getName())) {
             throw new IllegalArgumentException("admin.error.topicName");
@@ -57,8 +57,8 @@ public class ContentService {
         }
     }
 
-    // lekcie, materialy a preklady temy vymaze databaza (ON DELETE CASCADE);
-    // ak uz niekto robil test z niektorej lekcie, databaza mazanie zastavi (ON DELETE RESTRICT)
+    // lekcie, materialy a preklady zmaze db sama (CASCADE).
+    // ak lekcia ma testy, db mazanie nedovoli (RESTRICT).
     public void deleteTopic(Topic topic) {
         try {
             topicDao.delete(topic.getId());
@@ -67,7 +67,7 @@ public class ContentService {
         }
     }
 
-    // ===== Lekcie =====
+    // lekcie
 
     public List<Lesson> getLessons() {
         return lessonDao.getAll();
@@ -88,7 +88,7 @@ public class ContentService {
                 lessonDao.update(lesson);
             }
         } catch (DuplicateKeyException e) {
-            // (topic_id, position) je v databaze UNIQUE
+            // topic_id + position je UNIQUE.
             throw new IllegalArgumentException("admin.error.positionTaken");
         }
     }
@@ -101,7 +101,7 @@ public class ContentService {
         }
     }
 
-    // ===== Ucebne materialy =====
+    // materialy
 
     public List<LearningMaterial> getMaterials() {
         return materialDao.getAll();
@@ -125,7 +125,7 @@ public class ContentService {
                 materialDao.update(material);
             }
         } catch (DuplicateKeyException e) {
-            // (lesson_id, position) je v databaze UNIQUE
+            // lesson_id + position je UNIQUE.
             throw new IllegalArgumentException("admin.error.positionTaken");
         }
     }
@@ -138,7 +138,7 @@ public class ContentService {
         }
     }
 
-    // ===== Preklady =====
+    // preklady
 
     public List<MaterialTranslation> getTranslations() {
         return translationDao.getAll();
@@ -169,14 +169,14 @@ public class ContentService {
         translationDao.delete(translation.getId());
     }
 
-    // ===== Obrazky a audio =====
+    // obrazky a audio
 
-    // skopiruje vybraty subor do media/images alebo media/audio a vrati relativnu cestu do databazy
+    // kopirovanie suboru do media/images alebo media/audio, vrati cestu pre db.
     public String copyMediaFile(File source, String folder) {
         try {
             Path targetFolder = Path.of("media", folder);
             Files.createDirectories(targetFolder);
-            // cas pred menom suboru, aby sa subory s rovnakym menom neprepisali
+            // cas v mene aby sa subory neprepisali.
             String fileName = System.currentTimeMillis() + "_" + source.getName();
             Files.copy(source.toPath(), targetFolder.resolve(fileName), StandardCopyOption.REPLACE_EXISTING);
             return "media/" + folder + "/" + fileName;
@@ -185,7 +185,7 @@ public class ContentService {
         }
     }
 
-    // ===== Pomocne metody =====
+    // pomocne metody
 
     private boolean isBlank(String text) {
         return text == null || text.isBlank();

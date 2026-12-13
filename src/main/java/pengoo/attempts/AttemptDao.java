@@ -2,18 +2,18 @@ package pengoo.attempts;
 
 import java.util.List;
 
-// DAO rozhranie pre pokusy o test.
+// dao pre pokusy.
 public interface AttemptDao {
 
-    // ulozi novy pokus a vrati ho aj s novym id
+    // ulozenie pokusu, vrati aj id.
     Attempt save(Attempt attempt);
 
-    // ulozi koniec testu: cas dokoncenia, skore a pocet otazok
+    // koniec testu - cas, skore, pocet otazok.
     void update(Attempt attempt);
 
-    // vrati pokus alebo null, ak taky neexistuje
+    // pokus podla id alebo null.
     Attempt getById(long id);
 
-    // vsetky pokusy pouzivatela, najnovsie ako prve
+    // pokusy pouzivatela, najnovsie prve.
     List<Attempt> getByUserId(long userId);
 }

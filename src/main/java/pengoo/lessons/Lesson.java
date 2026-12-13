@@ -12,7 +12,7 @@ public class Lesson {
    private String title;
    private Integer position;
 
-   // ComboBox v admin paneli zobrazuje text z toString()
+   // pre ComboBox v admin paneli.
    @Override
    public String toString() {
       return title;

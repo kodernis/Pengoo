@@ -9,15 +9,15 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-// Implementacia AttemptQuestionDao pre PostgreSQL pomocou JdbcTemplate (Spring JDBC).
+// AttemptQuestionDao cez JdbcTemplate.
 public class PostgresAttemptQuestionDao implements AttemptQuestionDao {
 
     private final JdbcTemplate jdbcTemplate;
 
-    // Jackson (https://github.com/FasterXML/jackson) - prevod zoznamu moznosti na JSON text a spat
+    // Jackson (https://github.com/FasterXML/jackson) - zoznam na json a spat.
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    // RowMapper prevedie jeden riadok z tabulky attempt_question na objekt AttemptQuestion
+    // riadok z db -> AttemptQuestion.
     private final RowMapper<AttemptQuestion> questionRowMapper = (rs, rowNum) -> {
         AttemptQuestion question = new AttemptQuestion();
         question.setId(rs.getLong("id"));
@@ -37,7 +37,7 @@ public class PostgresAttemptQuestionDao implements AttemptQuestionDao {
 
     @Override
     public AttemptQuestion save(AttemptQuestion question) {
-        // ?::jsonb - PostgreSQL prevedie text na typ JSONB
+        // ?::jsonb - text na jsonb.
         String sql = "INSERT INTO attempt_question "
                 + "(attempt_id, material_id, question_number, exercise_type, question_text, correct_answer, options) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?::jsonb) RETURNING id";
@@ -59,7 +59,7 @@ public class PostgresAttemptQuestionDao implements AttemptQuestionDao {
         return jdbcTemplate.query(sql, questionRowMapper, attemptId);
     }
 
-    // zoznam ["apple", "pear"] -> text '["apple","pear"]'
+    // zoznam -> json text.
     private String toJson(List<String> options) {
         if (options == null) {
             return null;
@@ -71,7 +71,7 @@ public class PostgresAttemptQuestionDao implements AttemptQuestionDao {
         }
     }
 
-    // text '["apple","pear"]' -> zoznam ["apple", "pear"]
+    // json text -> zoznam.
     private List<String> fromJson(String json) {
         if (json == null) {
             return new ArrayList<>();

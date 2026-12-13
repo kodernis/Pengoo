@@ -11,7 +11,7 @@ import pengoo.Factory;
 import pengoo.I18n;
 import pengoo.languages.Language;
 
-// Controller pre Register.fxml vytvorenie noveho uctu.
+// controller pre registraciu.
 public class RegisterController {
 
     @FXML
@@ -35,10 +35,10 @@ public class RegisterController {
     @FXML
     private Button registerButton;
 
-    // initialize() JavaFX zavola automaticky hned po nacitani FXML
+    // volane po nacitani fxml.
     @FXML
     void initialize() {
-        // jazyky nacitame z databazy (tabulka language)
+        // jazyky z db.
         languageBox.setConverter(new StringConverter<>() {
             @Override
             public String toString(Language language) {
@@ -59,7 +59,7 @@ public class RegisterController {
         languageBox.getItems().addAll(Factory.INSTANCE.getLanguageDao().getAll());
     }
 
-    // vola sa po kliknuti na "Registrovať sa" (onAction="#register")
+    // registracia.
     @FXML
     void register() {
         try {
@@ -69,14 +69,14 @@ public class RegisterController {
                     passwordField.getText(),
                     repeatPasswordField.getText(),
                     languageBox.getValue());
-            // po uspesnej registracii sa vratime na prihlasenie
+            // po registracii spat na login.
             ScreenSwitcher.switchTo(registerButton, "Login.fxml");
         } catch (IllegalArgumentException e) {
             errorLabel.setText(I18n.get(e.getMessage()));
         }
     }
 
-    // vola sa po kliknuti na "Už mám účet" (onAction="#openLogin")
+    // prechod na login.
     @FXML
     void openLogin() {
         ScreenSwitcher.switchTo(registerButton, "Login.fxml");

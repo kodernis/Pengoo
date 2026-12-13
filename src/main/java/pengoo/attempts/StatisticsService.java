@@ -10,9 +10,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-// StatisticsService pocita statistiku pouzivatela z jeho pokusov o testy.
-// Lekcia je dokoncena, ak ma pouzivatel z nej aspon jeden dokonceny test.
-// Tema je dokoncena, ak su dokoncene vsetky jej lekcie.
+// statistika pouzivatela z jeho testov.
+// lekcia je hotova ak ma aspon jeden dokonceny test.
+// tema je hotova ak su hotove vsetky lekcie.
 public class StatisticsService {
 
     private final AttemptDao attemptDao;
@@ -25,7 +25,7 @@ public class StatisticsService {
         this.topicDao = topicDao;
     }
 
-    // iba dokoncene pokusy (nedokonceny test nema finishedAt), najnovsie ako prve
+    // iba dokoncene pokusy, najnovsie prve.
     public List<Attempt> getFinishedAttempts(long userId) {
         List<Attempt> finished = new ArrayList<>();
         for (Attempt attempt : attemptDao.getByUserId(userId)) {
@@ -36,8 +36,8 @@ public class StatisticsService {
         return finished;
     }
 
-    // id vsetkych lekcii, z ktorych ma pouzivatel dokonceny test
-    // Set - kazde id je v nom iba raz, aj ked test z lekcie robil viackrat
+    // id lekcii s dokoncenym testom.
+    // Set - kazde id iba raz.
     public Set<Long> getCompletedLessonIds(long userId) {
         Set<Long> lessonIds = new HashSet<>();
         for (Attempt attempt : getFinishedAttempts(userId)) {

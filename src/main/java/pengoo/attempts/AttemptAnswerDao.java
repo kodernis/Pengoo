@@ -2,12 +2,12 @@ package pengoo.attempts;
 
 import java.util.List;
 
-// DAO rozhranie pre odpovede pouzivatela.
+// dao pre odpovede.
 public interface AttemptAnswerDao {
 
-    // ulozi novu odpoved a vrati ju aj s novym id
+    // ulozenie odpovede, vrati aj id.
     AttemptAnswer save(AttemptAnswer answer);
 
-    // vsetky odpovede v jednom pokuse (podla poradia otazok)
+    // odpovede v pokuse podla poradia otazok.
     List<AttemptAnswer> getByAttemptId(long attemptId);
 }

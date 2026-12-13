@@ -4,18 +4,18 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-// Entita Language - podporovany jazyk (tabulka language).
-// Lombok (https://projectlombok.org) vygeneruje gettery, settery, equals, hashCode a konstruktory.
+// jazyk (tabulka language).
+// Lombok (https://projectlombok.org) - gettery, settery, equals, hashCode, konstruktory.
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Language {
 
     private Long id;
-    private String code;   // napr. "sk", "uk"
-    private String name;   // napr. "Slovenčina"
+    private String code;   // sk, uk
+    private String name;   // nazov jazyka
 
-    // ComboBox zobrazuje text z toString(), preto vratime iba nazov jazyka
+    // ComboBox ukazuje toString(), preto iba nazov.
     @Override
     public String toString() {
         return name;

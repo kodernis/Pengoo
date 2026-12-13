@@ -50,9 +50,9 @@ import pengoo.users.RestUserDao;
 
 import java.util.TimeZone;
 
-// Factory jedno miesto, kde sa vytvaraju objekty pre celu aplikaciu (navrhovy vzor Factory).
-// enum s jednou hodnotou INSTANCE zaruci, ze Factory existuje iba raz (singleton).
-// Kazdy objekt sa vytvori az pri prvom pouziti a potom sa uz iba vracia ten isty.
+// factory - tu sa vytvaraju vsetky dao a services (vzor factory).
+// enum s INSTANCE = singleton, factory je iba jedna.
+// objekt sa vytvori az ked ho prvy raz potrebujeme.
 public enum Factory {
     INSTANCE;
 
@@ -93,8 +93,8 @@ public enum Factory {
         return daoType;
     }
 
-    // Windows hlasi staru casovu zonu "Europe/Kiev", ktoru novsi PostgreSQL nepozna.
-    // Preto ju zmenime na nove meno "Europe/Kyiv". Volame aj z testov.
+    // windows ma staru zonu Europe/Kiev, postgres ju nepozna.
+    // zmenime ju na Europe/Kyiv, volame aj z testov.
     public static void fixTimeZone() {
         if (TimeZone.getDefault().getID().equals("Europe/Kiev")) {
             TimeZone.setDefault(TimeZone.getTimeZone("Europe/Kyiv"));
@@ -104,9 +104,8 @@ public enum Factory {
     public JdbcTemplate getJdbcTemplate() {
         if (jdbcTemplate == null) {
             fixTimeZone();
-            // HikariCP (https://github.com/brettwooldridge/HikariCP) connection pool,
-            // drzi otvorene spojenia s databazou a pouziva ich opakovane.
-            // Udaje musia sediet s docker-compose.yaml.
+            // HikariCP pool spojeni (https://github.com/brettwooldridge/HikariCP).
+            // udaje su rovnake ako v docker-compose.yaml.
             HikariConfig config = new HikariConfig();
             config.setJdbcUrl("jdbc:postgresql://localhost:5432/pengoo");
             config.setUsername("pengoo");
@@ -248,7 +247,7 @@ public enum Factory {
         return userLessonDao;
     }
 
-    //attempt
+    // attempt
     public AttemptDao getAttemptDao() {
         if (attemptDao == null) {
             switch (daoType) {

@@ -18,7 +18,7 @@ import pengoo.materials.MaterialType;
 import java.io.File;
 import java.util.List;
 
-// Karta Učebné materiály - lekcia, anglicky text, typ, transkripcia, uroven, pozicia, obrazok a audio.
+// karta materialy.
 public class AdminMaterialsController {
 
     @FXML
@@ -62,7 +62,7 @@ public class AdminMaterialsController {
 
     private final ContentService contentService = Factory.INSTANCE.getContentService();
     private List<Lesson> lessons;
-    // cesty k obrazku a audiu vo formulari - do databazy sa ulozia az tlacidlom Pridať / Uložiť
+    // cesty k obrazku a audiu, do db az po ulozeni.
     private String imageUrl;
     private String audioUrl;
 
@@ -126,7 +126,7 @@ public class AdminMaterialsController {
         audioPathLabel.setText(audioUrl == null ? "-" : audioUrl);
     }
 
-    // Pridať (id == null) aj Uložiť (id vybrateho materialu) robia to iste - ulozia formular
+    // pridat (id null) aj ulozit - ulozenie formulara.
     private void saveForm(Long id) {
         Long lessonId = null;
         if (lessonBox.getValue() != null) {
@@ -143,7 +143,7 @@ public class AdminMaterialsController {
         }
     }
 
-    // prazdne pole sa ulozi do databazy ako NULL
+    // prazdne pole = NULL.
     private String emptyToNull(String text) {
         if (text == null || text.isBlank()) {
             return null;
@@ -184,7 +184,7 @@ public class AdminMaterialsController {
         showInForm(null);
     }
 
-    // ===== Obrazok a audio =====
+    // obrazok a audio
 
     @FXML
     void chooseImage() {
@@ -216,14 +216,14 @@ public class AdminMaterialsController {
         showFilePaths();
     }
 
-    // FileChooser - systemove okno na vyber suboru s povolenymi priponami
+    // vyber suboru.
     private File chooseFile(String... extensions) {
         FileChooser chooser = new FileChooser();
         chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(String.join(", ", extensions), extensions));
         return chooser.showOpenDialog(materialsTable.getScene().getWindow());
     }
 
-    // skopiruje subor do media/<folder>; pri chybe ukaze hlasku a ponecha povodnu cestu
+    // kopirovanie suboru, pri chybe ostane stara cesta.
     private String copyFile(File file, String folder, String oldPath) {
         try {
             return contentService.copyMediaFile(file, folder);

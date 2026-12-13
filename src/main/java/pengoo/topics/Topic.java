@@ -13,7 +13,7 @@ public class Topic {
     private String name;
     private String description;
 
-    // ComboBox v admin paneli zobrazuje text z toString()
+    // pre ComboBox v admin paneli.
     @Override
     public String toString() {
         return name;

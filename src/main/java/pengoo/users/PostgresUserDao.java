@@ -5,12 +5,12 @@ import org.springframework.jdbc.core.RowMapper;
 
 import java.util.List;
 
-// Implementacia UserDao pre PostgreSQL pomocou JdbcTemplate (Spring JDBC).
+// UserDao cez JdbcTemplate.
 public class PostgresUserDao implements UserDao {
 
     private final JdbcTemplate jdbcTemplate;
 
-    // RowMapper prevedie jeden riadok z tabulky users na objekt User
+    // riadok z db -> User.
     private final RowMapper<User> userRowMapper = (rs, rowNum) -> new User(
             rs.getLong("id"),
             rs.getString("username"),
@@ -27,7 +27,7 @@ public class PostgresUserDao implements UserDao {
 
     @Override
     public User save(User user) {
-        // RETURNING id PostgreSQL nam hned vrati id, ktore vytvoril pre novy riadok
+        // RETURNING id - postgres vrati nove id.
         String sql = "INSERT INTO users (username, email, password_hash, preferred_language_id, is_admin, created_at) "
                 + "VALUES (?, ?, ?, ?, ?, ?) RETURNING id";
         Long id = jdbcTemplate.queryForObject(sql, Long.class,

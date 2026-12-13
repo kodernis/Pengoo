@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Test PostgresAttemptAnswerDao nad docasnou PostgreSQL databazou v Dockeri (Testcontainers, https://java.testcontainers.org).
+// test PostgresAttemptAnswerDao cez Testcontainers (https://java.testcontainers.org).
 class PostgresAttemptAnswerDaoTest {
 
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16")
@@ -40,7 +40,7 @@ class PostgresAttemptAnswerDaoTest {
         jdbcTemplate = new JdbcTemplate(dataSource);
         answerDao = new PostgresAttemptAnswerDao(jdbcTemplate);
 
-        // odpoved potrebuje otazku, otazka pokus a slovo - vlozime ich priamo cez SQL
+        // odpoved potrebuje otazku, pokus a material, vlozime cez sql.
         long userId = jdbcTemplate.queryForObject(
                 "INSERT INTO users (username, email, password_hash, preferred_language_id, created_at) "
                         + "VALUES ('test', 'test@test.sk', 'hash', (SELECT id FROM language WHERE code = 'sk'), now()) "

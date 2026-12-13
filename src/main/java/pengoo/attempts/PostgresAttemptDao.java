@@ -6,19 +6,19 @@ import org.springframework.jdbc.core.RowMapper;
 import java.sql.Timestamp;
 import java.util.List;
 
-// Implementacia AttemptDao pre PostgreSQL pomocou JdbcTemplate (Spring JDBC).
+// AttemptDao cez JdbcTemplate.
 public class PostgresAttemptDao implements AttemptDao {
 
     private final JdbcTemplate jdbcTemplate;
 
-    // RowMapper prevedie jeden riadok z tabulky attempt na objekt Attempt
+    // riadok z db -> Attempt.
     private final RowMapper<Attempt> attemptRowMapper = (rs, rowNum) -> {
         Attempt attempt = new Attempt();
         attempt.setId(rs.getLong("id"));
         attempt.setUserId(rs.getLong("user_id"));
         attempt.setLessonId(rs.getLong("lesson_id"));
         attempt.setStartedAt(rs.getTimestamp("started_at").toLocalDateTime());
-        // finished_at, score a total_questions mozu byt v databaze NULL
+        // finished_at, score, total_questions mozu byt NULL.
         Timestamp finishedAt = rs.getTimestamp("finished_at");
         if (finishedAt != null) {
             attempt.setFinishedAt(finishedAt.toLocalDateTime());

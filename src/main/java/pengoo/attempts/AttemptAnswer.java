@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-// Entita AttemptAnswer odpoved pouzivatela na jednu otazku (tabulka attempt_answer).
+// odpoved na jednu otazku (tabulka attempt_answer).
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

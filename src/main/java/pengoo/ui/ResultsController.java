@@ -24,7 +24,7 @@ import pengoo.topics.Topic;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-// Controller pre Results.fxml - statistika a historia testov s filtrom podla temy.
+// controller pre vysledky, statistika a historia.
 public class ResultsController {
 
     private final String allTopics = I18n.get("results.allTopics");
@@ -58,31 +58,31 @@ public class ResultsController {
     void initialize() {
         long userId = Session.getCurrentUser().getId();
 
-        // nacitame vsetko raz, potom uz iba filtrujeme v pamati
+        // nacitame raz, potom iba filtrujeme.
         attempts = statisticsService.getFinishedAttempts(userId);
         lessons = Factory.INSTANCE.getLessonDao().getAll();
         topics = Factory.INSTANCE.getTopicDao().getAll();
 
-        // statistika hore
+        // statistika.
         completedTopicsLabel.setText(statisticsService.countCompletedTopics(userId)
                 + " / " + statisticsService.countAllTopics());
         completedLessonsLabel.setText(statisticsService.countCompletedLessons(userId)
                 + " / " + statisticsService.countAllLessons());
         completedTestsLabel.setText(String.valueOf(attempts.size()));
 
-        // filter: "Všetky témy" + nazvy vsetkych tem
+        // filter - vsetky temy + nazvy tem.
         topicFilterBox.getItems().add(allTopics);
         for (Topic topic : topics) {
             topicFilterBox.getItems().add(topic.getName());
         }
         topicFilterBox.setValue(allTopics);
-        // pri zmene filtra znova vykreslime zoznam
+        // pri zmene filtra prekreslime zoznam.
         topicFilterBox.setOnAction(event -> showAttempts());
 
         showAttempts();
     }
 
-    // vykresli historiu testov podla vybratej temy vo filtri
+    // historia testov podla filtra.
     private void showAttempts() {
         attemptsBox.getChildren().clear();
         String selectedTopic = topicFilterBox.getValue();
@@ -100,7 +100,7 @@ public class ResultsController {
         }
     }
 
-    // jeden riadok historie: lekcia, tema a datum, pocet chyb, ikona
+    // jeden riadok historie.
     private HBox createAttemptRow(Attempt attempt, Lesson lesson, Topic topic) {
         HBox row = new HBox(20);
         row.setAlignment(Pos.CENTER_LEFT);
@@ -121,7 +121,7 @@ public class ResultsController {
         Label mistakesLabel = new Label(I18n.get("results.errors") + " " + mistakes);
         mistakesLabel.setFont(Font.font(16));
 
-        // Ikonli (https://kordamp.org/ikonli/) - ikona podla toho, ci bol test bez chyby
+        // Ikonli (https://kordamp.org/ikonli/) - ikona podla chyb.
         FontIcon icon = new FontIcon();
         if (mistakes == 0) {
             icon.setIconLiteral("fas-check-circle");

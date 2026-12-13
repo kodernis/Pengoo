@@ -7,15 +7,15 @@ import pengoo.languages.Language;
 import java.time.LocalDateTime;
 import java.util.List;
 
-// UserService biznis logika pre registraciu a prihlasenie.
-// Kontroluje udaje od pouzivatela a az potom vola UserDao.
+// logika pre registraciu a prihlasenie.
+// najprv kontrola udajov, potom UserDao.
 // Ak je nieco zle, vyhodi IllegalArgumentException s klucom prekladu chyby.
 public class UserService {
 
     private final UserDao userDao;
 
     // BCrypt zo Spring Security Crypto (https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html)
-    // z hesla vytvori hash, z ktoreho sa povodne heslo neda ziskat spat
+    // hash sa neda vratit spat na heslo.
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public UserService(UserDao userDao) {
@@ -62,7 +62,7 @@ public class UserService {
         try {
             return userDao.save(user);
         } catch (DuplicateKeyException e) {
-            // meno aj e-mail su v tabulke users UNIQUE, databaza nedovoli ulozit rovnake druhy raz
+            // meno a email su UNIQUE.
             throw new IllegalArgumentException("validation.duplicateUser");
         }
     }
@@ -101,7 +101,7 @@ public class UserService {
         try {
             userDao.update(user);
         } catch (DuplicateKeyException e) {
-            // ak sa nepodari ulozit, vratime povodne meno
+            // pri chybe vratime stare meno.
             user.setUsername(oldUsername);
             throw new IllegalArgumentException("validation.duplicateUsername");
         }
@@ -159,12 +159,12 @@ public class UserService {
         userDao.update(user);
     }
 
-    // ===== Admin panel =====
+    // admin panel
     public List<User> getAllUsers() {
         return userDao.getAll();
     }
 
-    // admin vytvori noveho pouzivatela - rovnake kontroly ako pri registracii
+    // admin vytvori pouzivatela, kontroly ako pri registracii.
     public User createUser(String username, String email, String password, Language language, boolean admin) {
         //vytvorenie pouzivatela administratorom cez REST.
         if (userDao instanceof RestUserDao restUserDao) {
@@ -186,7 +186,7 @@ public class UserService {
         return user;
     }
 
-    // admin upravi pouzivatela; prazdne heslo = heslo sa nemeni
+    // admin uprava, prazdne heslo = bez zmeny.
     public void updateUser(User target, String username, String email,
                            String newPassword, Language language,
                            boolean admin, User currentUser) {
@@ -252,7 +252,7 @@ public class UserService {
         }
     }
 
-    // admin nemoze vymazat sam seba
+    // admin nemoze zmazat sam seba.
     public void deleteUser(User target, User currentUser) {
         if (target.getId().equals(currentUser.getId())) {
             throw new IllegalArgumentException("admin.error.deleteSelf");

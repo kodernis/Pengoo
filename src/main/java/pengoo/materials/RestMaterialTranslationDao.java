@@ -1,5 +1,7 @@
 package pengoo.materials;
 
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
 import pengoo.rest.RestOperations;
 
 import java.util.List;
@@ -70,6 +72,11 @@ public class RestMaterialTranslationDao
                 "/translations/save", translation,
                 MaterialTranslation.class);
 
+        // 409 - duplicitny zaznam.
+        if (response.statusCode() == 409) {
+            throw new DuplicateKeyException("translation");
+        }
+
         restOperations.checkStatus(response, 201);
         translation.setId(response.body().getId());
 
@@ -82,6 +89,11 @@ public class RestMaterialTranslationDao
         var response = restOperations.PUTRequest(
                 "/translations/update", translation, Void.class);
 
+        // 409 - duplicitny zaznam.
+        if (response.statusCode() == 409) {
+            throw new DuplicateKeyException("translation");
+        }
+
         restOperations.checkStatus(response, 204);
     }
 
@@ -90,6 +102,11 @@ public class RestMaterialTranslationDao
     public void delete(long id) {
         var response = restOperations.DELETERequest(
                 "/translations/delete/" + id);
+
+        // 409 - zaznam sa este pouziva (napr. v testoch).
+        if (response.statusCode() == 409) {
+            throw new DataIntegrityViolationException("translation");
+        }
 
         restOperations.checkStatus(response, 204);
     }

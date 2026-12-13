@@ -9,8 +9,8 @@ import lombok.ToString;
 
 import java.time.LocalDateTime;
 
-// Entita User pouzivatelsky ucet (tabulka users).
-// Lombok (https://projectlombok.org) vygeneruje gettery, settery a konstruktory.
+// pouzivatel (tabulka users).
+// Lombok (https://projectlombok.org) - gettery, settery, konstruktory.
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -21,8 +21,8 @@ public class User {
     private String email;
     @JsonIgnore
     @ToString.Exclude
-    private String passwordHash;     // heslo ulozene ako BCrypt hash, nikdy nie ako obycajny text
-    private Long preferredLanguageId;   // id z tabulky language
+    private String passwordHash;     // BCrypt hash, nie heslo
+    private Long preferredLanguageId;   // id jazyka
     private boolean admin;
     private LocalDateTime createdAt;
 }

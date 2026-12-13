@@ -1,5 +1,7 @@
 package pengoo.lessons;
 
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
 import pengoo.rest.RestOperations;
 
 import java.util.List;
@@ -48,6 +50,11 @@ public class RestLessonDao implements LessonDao {
     public Lesson save(Lesson lesson) {
         var response = restOperations.POSTRequest("/lessons/save", lesson, Lesson.class);
 
+        // 409 - duplicitny zaznam.
+        if (response.statusCode() == 409) {
+            throw new DuplicateKeyException("lesson");
+        }
+
         restOperations.checkStatus(response, 201);
         lesson.setId(response.body().getId());
 
@@ -59,6 +66,11 @@ public class RestLessonDao implements LessonDao {
     public void update(Lesson lesson) {
         var response = restOperations.PUTRequest("/lessons/update", lesson, Void.class);
 
+        // 409 - duplicitny zaznam.
+        if (response.statusCode() == 409) {
+            throw new DuplicateKeyException("lesson");
+        }
+
         restOperations.checkStatus(response, 204);
     }
 
@@ -66,6 +78,11 @@ public class RestLessonDao implements LessonDao {
     @Override
     public void delete(long id) {
         var response = restOperations.DELETERequest("/lessons/delete/" + id);
+
+        // 409 - zaznam sa este pouziva (napr. v testoch).
+        if (response.statusCode() == 409) {
+            throw new DataIntegrityViolationException("lesson");
+        }
 
         restOperations.checkStatus(response, 204);
     }

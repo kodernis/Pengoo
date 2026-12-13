@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-// Test PostgresLearningMaterialDao nad docasnou PostgreSQL databazou v Dockeri (Testcontainers, https://java.testcontainers.org).
+// test PostgresLearningMaterialDao cez Testcontainers (https://java.testcontainers.org).
 class PostgresLearningMaterialDaoTest {
 
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16")
@@ -58,7 +58,7 @@ class PostgresLearningMaterialDaoTest {
         jdbcTemplate.update("DELETE FROM learning_material");
     }
 
-    // pomocna metoda - slovo v lekcii na danej pozicii
+    // slovo v lekcii.
     private LearningMaterial createWord(long lessonId, String textEn, int position) {
         return new LearningMaterial(null, lessonId, textEn, MaterialType.WORD,
                 "/ˈæp.əl/", "A1", "media/images/apple.jpg", "media/audio/apple.mp3", position);

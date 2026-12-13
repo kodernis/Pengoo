@@ -16,8 +16,8 @@ import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-// Test biznis logiky StatisticsService nad docasnou PostgreSQL databazou (Testcontainers, https://java.testcontainers.org).
-// Data: jedna tema s dvoma lekciami a jeden pouzivatel.
+// test StatisticsService cez Testcontainers (https://java.testcontainers.org).
+// data - tema s dvoma lekciami a pouzivatel.
 class StatisticsServiceTest {
 
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16")
@@ -68,7 +68,7 @@ class StatisticsServiceTest {
         jdbcTemplate.update("DELETE FROM attempt");
     }
 
-    // pomocna metoda - dokonceny test z lekcie s danym skore z 10 otazok
+    // dokonceny test so skore z 10.
     private void saveFinishedAttempt(long lessonId, int score) {
         attemptDao.save(new Attempt(null, userId, lessonId,
                 LocalDateTime.now(), LocalDateTime.now(), score, 10));

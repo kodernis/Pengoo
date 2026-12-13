@@ -9,9 +9,9 @@ import pengoo.attempts.AttemptQuestion;
 import java.util.ArrayList;
 import java.util.List;
 
-// Controller pre exercises/Matching.fxml vlavo anglicke slova, vpravo premiesane preklady.
-// Pouzivatel klikne na slovo a potom na preklad - vznikne dvojica.
-// Jedno cvicenie = az 4 otazky (jedna otazka = jedno slovo a jeho spravny preklad).
+// controller pre matching, vlavo slova vpravo preklady.
+// klik na slovo a potom na preklad = dvojica.
+// jedno cvicenie = max 4 otazky.
 public class MatchingController {
 
     @FXML
@@ -39,9 +39,9 @@ public class MatchingController {
     private static final String WRONG_STYLE = "-fx-background-color: #E53935; -fx-text-fill: white;";
 
     private List<AttemptQuestion> questions;
-    // answers.get(i) = preklad, ktory pouzivatel priradil k slovu i (null = este nepriradene)
+    // preklad priradeny k slovu i, null = nic.
     private final List<String> answers = new ArrayList<>();
-    // index slova, na ktore pouzivatel prave klikol (-1 = ziadne)
+    // vybrate slovo, -1 = ziadne.
     private int selectedWordIndex = -1;
 
     private List<Button> getWordButtons() {
@@ -54,7 +54,7 @@ public class MatchingController {
 
     @FXML
     void initialize() {
-        // kazdemu tlacidlu priradime jeho poradove cislo
+        // poradove cislo tlacidla.
         for (int i = 0; i < 4; i++) {
             int index = i;
             getWordButtons().get(i).setOnAction(event -> clickWord(index));
@@ -62,7 +62,7 @@ public class MatchingController {
         }
     }
 
-    // vsetky otazky jedneho cvicenia maju rovnake moznosti - 4 premiesane preklady
+    // vsetky otazky maju rovnake moznosti.
     public void setQuestions(List<AttemptQuestion> questions) {
         this.questions = questions;
         answers.clear();
@@ -92,7 +92,7 @@ public class MatchingController {
 
     private void clickWord(int index) {
         if (answers.get(index) != null) {
-            // slovo uz ma dvojicu - druhym kliknutim dvojicu zrusime
+            // druhy klik zrusi dvojicu.
             answers.set(index, null);
             selectedWordIndex = -1;
         } else {
@@ -111,7 +111,7 @@ public class MatchingController {
         refreshButtons();
     }
 
-    // podla stavu dvojic nastavi farby tlacidiel a pocet priradenych dvojic
+    // farby tlacidiel a pocet dvojic.
     private void refreshButtons() {
         int pairs = 0;
         for (int i = 0; i < answers.size(); i++) {
@@ -135,7 +135,7 @@ public class MatchingController {
         pairsCountLabel.setText(I18n.get("exercise.matching.pairs") + " " + pairs + " / " + answers.size());
     }
 
-    // vrati priradene preklady (v poradi slov), alebo null, ak este nie su priradene vsetky
+    // priradene preklady alebo null ak nie su vsetky.
     public List<String> getAnswers() {
         if (answers.contains(null)) {
             return null;
@@ -143,7 +143,7 @@ public class MatchingController {
         return new ArrayList<>(answers);
     }
 
-    // spravne dvojice zafarbime na zeleno, nespravne na cerveno
+    // spravne zelena, nespravne cervena.
     public void showResults() {
         for (int i = 0; i < answers.size(); i++) {
             boolean correct = answers.get(i).equals(questions.get(i).getCorrectAnswer());

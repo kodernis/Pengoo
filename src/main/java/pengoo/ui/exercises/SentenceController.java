@@ -8,7 +8,7 @@ import pengoo.attempts.AttemptQuestion;
 
 import java.util.List;
 
-// Controller pre exercises/Sentence.fxml doplnenie chybajuceho slova do vety.
+// controller pre sentence cvicenie.
 public class SentenceController implements ExerciseController {
 
     @FXML

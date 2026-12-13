@@ -14,7 +14,7 @@ import pengoo.topics.Topic;
 
 import java.util.List;
 
-// Karta Lekcie - tema, nazov a pozicia lekcie.
+// karta lekcie.
 public class AdminLessonsController {
 
     @FXML
@@ -52,7 +52,7 @@ public class AdminLessonsController {
         reload();
     }
 
-    // temy nacitame znova aj pre ComboBox - mohli pribudnut v karte Témy
+    // temy pre ComboBox nacitame znova.
     public void reload() {
         topics = contentService.getTopics();
         topicBox.getItems().setAll(topics);
@@ -84,7 +84,7 @@ public class AdminLessonsController {
         }
     }
 
-    // Pridať (id == null) aj Uložiť (id vybratej lekcie) robia to iste - ulozia formular
+    // pridat (id null) aj ulozit - ulozenie formulara.
     private void saveForm(Long id) {
         Long topicId = null;
         if (topicBox.getValue() != null) {

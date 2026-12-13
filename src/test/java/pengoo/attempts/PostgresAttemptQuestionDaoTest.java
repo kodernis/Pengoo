@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Test PostgresAttemptQuestionDao nad docasnou PostgreSQL databazou v Dockeri (Testcontainers, https://java.testcontainers.org).
+// test PostgresAttemptQuestionDao cez Testcontainers (https://java.testcontainers.org).
 class PostgresAttemptQuestionDaoTest {
 
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16")
@@ -37,7 +37,7 @@ class PostgresAttemptQuestionDaoTest {
         jdbcTemplate = new JdbcTemplate(dataSource);
         questionDao = new PostgresAttemptQuestionDao(jdbcTemplate);
 
-        // otazka potrebuje pokus a slovo (material), vlozime ich priamo cez SQL
+        // otazka potrebuje pokus a material, vlozime cez sql.
         long userId = jdbcTemplate.queryForObject(
                 "INSERT INTO users (username, email, password_hash, preferred_language_id, created_at) "
                         + "VALUES ('test', 'test@test.sk', 'hash', (SELECT id FROM language WHERE code = 'sk'), now()) "
@@ -66,7 +66,7 @@ class PostgresAttemptQuestionDaoTest {
         jdbcTemplate.update("DELETE FROM attempt_question");
     }
 
-    // pomocna metoda - otazka typu CHOICE so styrmi moznostami
+    // choice otazka so 4 moznostami.
     private AttemptQuestion createQuestion(int number) {
         return new AttemptQuestion(null, attemptId, materialId, number, "CHOICE",
                 "apple", "jablko", List.of("jablko", "hruška", "slivka", "banán"));

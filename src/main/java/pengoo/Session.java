@@ -2,8 +2,8 @@ package pengoo;
 
 import pengoo.users.User;
 
-// Session pamata si prihlaseneho pouzivatela, aby ho videli vsetky obrazovky.
-// Po prihlaseni sa nastavi, po odhlaseni sa vymaze (null).
+// prihlaseny pouzivatel pre vsetky obrazovky.
+// po odhlaseni je null.
 public class Session {
 
     private static User currentUser;

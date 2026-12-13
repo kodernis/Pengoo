@@ -10,10 +10,10 @@ import pengoo.ui.ScreenSwitcher;
 
 import java.util.Optional;
 
-// Spolocne pomocne metody pre vsetky karty admin panelu (texty cez I18n).
+// pomocne metody pre karty admin panelu.
 public class AdminDialogs {
 
-    // key = kluc prekladu, napr. "admin.error.topicName"
+    // key - kluc prekladu.
     public static void showError(Node node, String key) {
         Alert alert = new Alert(Alert.AlertType.ERROR, I18n.get(key));
         alert.setTitle(I18n.get("common.error"));
@@ -23,7 +23,7 @@ public class AdminDialogs {
         alert.showAndWait();
     }
 
-    // vrati true, ak pouzivatel potvrdil vymazanie
+    // potvrdenie mazania.
     public static boolean confirmDelete(Node node) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION, I18n.get("admin.confirmDelete"));
         alert.setTitle(I18n.get("common.delete"));
@@ -35,8 +35,8 @@ public class AdminDialogs {
         return result.isPresent() && result.get() == ButtonType.OK;
     }
 
-    // vrati vybraty riadok tabulky; ak nie je nic vybrate, ukaze chybu a vrati null
-    // <T> - funguje pre tabulku s hocijakym typom (Topic, Lesson...)
+    // vybraty riadok alebo chyba a null.
+    // <T> - pre hocijaku tabulku.
     public static <T> T getSelected(TableView<T> table) {
         T selected = table.getSelectionModel().getSelectedItem();
         if (selected == null) {
@@ -45,7 +45,7 @@ public class AdminDialogs {
         return selected;
     }
 
-    // cislo z textoveho pola (pozicia), alebo null ak to nie je cislo
+    // cislo z pola alebo null.
     public static Integer parseNumber(String text) {
         try {
             return Integer.parseInt(text.trim());

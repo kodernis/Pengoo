@@ -17,8 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Test biznis logiky UserService (registracia, prihlasenie, sprava pouzivatelov adminom)
-// nad docasnou PostgreSQL databazou (Testcontainers, https://java.testcontainers.org).
+// test UserService - registracia, prihlasenie, admin.
+// cez Testcontainers (https://java.testcontainers.org).
 class UserServiceTest {
 
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16")

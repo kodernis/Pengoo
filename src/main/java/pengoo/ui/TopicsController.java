@@ -27,7 +27,7 @@ import javafx.scene.control.TextField;
 
 import java.util.List;
 
-// Controller pre Topics.fxml hlavne menu s temami.
+// controller pre zoznam tem.
 public class TopicsController {
 
     private final TopicDao topicDao = Factory.INSTANCE.getTopicDao();

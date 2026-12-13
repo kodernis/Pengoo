@@ -10,8 +10,8 @@ import pengoo.I18n;
 
 import java.io.IOException;
 
-// ScreenSwitcher prepina obrazovky v jednom okne.
-// Nacita FXML a vymeni obsah aktualnej sceny, okno zostane to iste.
+// prepinanie obrazoviek v jednom okne.
+// nacita fxml a vymeni obsah sceny.
 public class ScreenSwitcher {
 
     // Dialog ma vlastnu scenu, preto prevezme aktualne CSS.
@@ -20,8 +20,8 @@ public class ScreenSwitcher {
     }
 
 
-    // node = hociktory prvok z aktualnej obrazovky (napr. tlacidlo), cez neho najdeme scenu
-    // fxmlName = nazov suboru v resources/pengoo/ui, napr. "Topics.fxml"
+    // node - prvok z obrazovky, cez neho najdeme scenu.
+    // fxmlName - napr. Topics.fxml.
     public static void switchTo(Node node, String fxmlName) {
         try {
             FXMLLoader loader = new FXMLLoader(

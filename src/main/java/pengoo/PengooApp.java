@@ -7,12 +7,12 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
-// Hlavna trieda aplikacie - spusta JavaFX a otvara prvu obrazovku (Login)
+// hlavna trieda, spusti javafx a otvori login.
 public class PengooApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        // Nacitanie obrazovky prihlasenia z resources
+        // nacitanie login obrazovky.
         FXMLLoader loader = new FXMLLoader(
                 PengooApp.class.getResource("/pengoo/ui/Login.fxml"),
                 I18n.getBundle()
@@ -28,7 +28,7 @@ public class PengooApp extends Application {
 
         stage.setScene(scene);
         stage.setTitle("Pengoo");
-        // Ikona okna (logo tucniaka)
+        // ikona okna.
         stage.getIcons().add(new Image(PengooApp.class.getResourceAsStream("/images/pengooLogo.png")));
         stage.show();
     }

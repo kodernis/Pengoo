@@ -12,9 +12,9 @@ import pengoo.attempts.AttemptQuestion;
 import java.nio.file.Path;
 import java.util.List;
 
-// Controller pre exercises/Audio.fxml - pouzivatel vidi anglicke slovo
-// a zo 4 nahravok vyberie tu, v ktorej zaznie toto slovo.
-// Kazde tlacidlo si pamata cestu k svojej nahravke (userData) a po kliknuti ju prehra.
+// controller pre audio cvicenie.
+// slovo + 4 nahravky, vyberie spravnu.
+// cesta k nahravke je v userData tlacidla.
 public class AudioController implements ExerciseController {
 
     @FXML
@@ -30,7 +30,7 @@ public class AudioController implements ExerciseController {
     @FXML
     private ToggleButton answerButton4;
 
-    // JavaFX Media (modul javafx-media) - prehravanie zvuku
+    // prehravac (javafx-media).
     private MediaPlayer mediaPlayer;
 
     private List<ToggleButton> getButtons() {
@@ -48,19 +48,19 @@ public class AudioController implements ExerciseController {
             ToggleButton button = buttons.get(i);
             button.setStyle("");
             if (i < options.size()) {
-                // cesta k nahravke, napr. "media/audio/apple.mp3"
+                // cesta k nahravke.
                 String audioPath = options.get(i);
                 button.setUserData(audioPath);
                 button.setOnAction(event -> play(audioPath));
                 button.setVisible(true);
             } else {
-                // ak je menej nahravok ako 4, zvysne tlacidla skryjeme
+                // ak je menej ako 4, skryjeme tlacidla.
                 button.setVisible(false);
             }
         }
     }
 
-    // vrati cestu k vybratej nahravke, alebo null
+    // vybrata nahravka alebo null.
     @Override
     public String getSelectedAnswer() {
         ToggleButton selected = (ToggleButton) answerGroup.getSelectedToggle();
@@ -70,7 +70,7 @@ public class AudioController implements ExerciseController {
         return (String) selected.getUserData();
     }
 
-    // spravnu nahravku zafarbime na zeleno, vybratu nespravnu na cerveno
+    // spravna zelena, nespravna cervena.
     @Override
     public void showResult(String correctAnswer) {
         for (ToggleButton button : getButtons()) {
@@ -82,7 +82,7 @@ public class AudioController implements ExerciseController {
         }
     }
 
-    // prehra nahravku; predchadzajucu najprv zastavi
+    // prehratie nahravky, stara sa zastavi.
     private void play(String audioPath) {
         dispose();
         try {
@@ -90,12 +90,12 @@ public class AudioController implements ExerciseController {
             mediaPlayer = new MediaPlayer(media);
             mediaPlayer.play();
         } catch (MediaException e) {
-            // subor sa neda prehrat - cvicenie pokracuje bez zvuku
+            // ak sa neda prehrat, ideme dalej bez zvuku.
             mediaPlayer = null;
         }
     }
 
-    // pri odchode z cvicenia zastavime a uvolnime prehravac
+    // zastavenie prehravaca pri odchode.
     @Override
     public void dispose() {
         if (mediaPlayer != null) {

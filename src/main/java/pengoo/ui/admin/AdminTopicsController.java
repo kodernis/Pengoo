@@ -11,7 +11,7 @@ import pengoo.Factory;
 import pengoo.admin.ContentService;
 import pengoo.topics.Topic;
 
-// Karta Témy - nazov a popis temy.
+// karta temy.
 public class AdminTopicsController {
 
     @FXML
@@ -59,7 +59,7 @@ public class AdminTopicsController {
         }
     }
 
-    // Pridať (id == null) aj Uložiť (id vybratej temy) robia to iste - ulozia formular
+    // pridat (id null) aj ulozit - ulozenie formulara.
     private void saveForm(Long id) {
         Topic topic = new Topic(id, nameField.getText().trim(), descriptionArea.getText().trim());
         try {

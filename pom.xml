@@ -162,6 +162,15 @@
                 </configuration>
             </plugin>
 
+            <!-- REST server: mvn spring-boot:run (verziu urcuje spring-boot-starter-parent) -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>pengoo.RestApplication</mainClass>
+                </configuration>
+            </plugin>
+
             <!-- Spustenie automatickych testov. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

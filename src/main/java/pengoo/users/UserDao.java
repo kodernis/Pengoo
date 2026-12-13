@@ -2,24 +2,24 @@ package pengoo.users;
 
 import java.util.List;
 
-// DAO rozhranie pre pouzivatelov.
+// dao pre pouzivatelov.
 public interface UserDao {
 
-    // ulozi noveho pouzivatela a vrati ho aj s novym id
+    // ulozenie pouzivatela, vrati aj id.
     User save(User user);
 
-    // zmeni meno, e-mail, heslo a jazyk existujuceho pouzivatela
+    // uprava pouzivatela.
     void update(User user);
 
-    // vrati pouzivatela alebo null, ak taky neexistuje
+    // pouzivatel alebo null.
     User getById(long id);
 
-    // vrati pouzivatela alebo null, ak taky neexistuje
+    // pouzivatel alebo null.
     User getByEmail(String email);
 
-    // vsetci pouzivatelia (admin panel)
+    // vsetci pouzivatelia pre admina.
     List<User> getAll();
 
-    // vymaze pouzivatela; jeho testy a progres vymaze databaza (ON DELETE CASCADE)
+    // mazanie pouzivatela, testy zmaze db (CASCADE).
     void delete(long id);
 }
