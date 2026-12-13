@@ -34,6 +34,7 @@ public class PengooApp extends Application {
     }
 
     public static void main(String[] args) {
+        Factory.INSTANCE.setDaoType(Factory.DaoType.REST);
         launch(args);
     }
 }

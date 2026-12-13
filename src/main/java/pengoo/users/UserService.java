@@ -23,6 +23,18 @@ public class UserService {
     }
 
     public User register(String username, String email, String password, String repeatPassword, Language language) {
+        //registracia cez REST server.
+        if (userDao instanceof RestUserDao restUserDao) {
+            return restUserDao.register(new UserRequest(
+                    username,
+                    email,
+                    password,
+                    repeatPassword,
+                    language == null ? null : language.getId(),
+                    false
+            ));
+        }
+
         if (username.isBlank() || email.isBlank() || password.isBlank()) {
             throw new IllegalArgumentException("validation.required");
         }
@@ -56,11 +68,20 @@ public class UserService {
     }
 
     public User login(String email, String password) {
+
+        //prihlasovanie cez REST server.
+        if (userDao instanceof RestUserDao restUserDao) {
+            return restUserDao.login(email, password);
+        }
+
         User user = userDao.getByEmail(email.trim().toLowerCase());
-        // BCrypt porovna zadane heslo s ulozenym hashom
-        if (user == null || !passwordEncoder.matches(password, user.getPasswordHash())) {
+
+        if (user == null || !passwordEncoder.matches(
+                password, user.getPasswordHash())) {
+
             throw new IllegalArgumentException("validation.login");
         }
+
         return user;
     }
 
@@ -114,6 +135,18 @@ public class UserService {
 
     // admin vytvori noveho pouzivatela - rovnake kontroly ako pri registracii
     public User createUser(String username, String email, String password, Language language, boolean admin) {
+        //vytvorenie pouzivatela administratorom cez REST.
+        if (userDao instanceof RestUserDao restUserDao) {
+            return restUserDao.save(new UserRequest(
+                    username,
+                    email,
+                    password,
+                    password,
+                    language == null ? null : language.getId(),
+                    admin
+            ));
+        }
+
         User user = register(username, email, password, password, language);
         if (admin) {
             user.setAdmin(true);

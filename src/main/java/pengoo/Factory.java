@@ -33,6 +33,21 @@ import pengoo.users.PostgresUserDao;
 import pengoo.users.UserDao;
 import pengoo.users.UserService;
 
+
+//REST
+import com.fasterxml.jackson.databind.ObjectMapper;
+import pengoo.rest.RestOperations;
+import pengoo.topics.RestTopicDao;
+import pengoo.languages.RestLanguageDao;
+import pengoo.lessons.RestLessonDao;
+import pengoo.lessons.RestUserLessonDao;
+import pengoo.attempts.RestAttemptDao;
+import pengoo.attempts.RestAttemptQuestionDao;
+import pengoo.attempts.RestAttemptAnswerDao;
+import java.net.URI;
+import java.net.http.HttpClient;
+import pengoo.users.RestUserDao;
+
 import java.util.TimeZone;
 
 // Factory jedno miesto, kde sa vytvaraju objekty pre celu aplikaciu (navrhovy vzor Factory).
@@ -40,6 +55,14 @@ import java.util.TimeZone;
 // Kazdy objekt sa vytvori az pri prvom pouziti a potom sa uz iba vracia ten isty.
 public enum Factory {
     INSTANCE;
+
+    public enum DaoType {
+        POSTGRESQL,
+        REST
+    }
+
+    private DaoType daoType = DaoType.POSTGRESQL;
+    private RestOperations restOperations;
 
     private JdbcTemplate jdbcTemplate;
     private LanguageDao languageDao;
@@ -58,6 +81,17 @@ public enum Factory {
     private PracticeService practiceService;
     private ContentService contentService;
 
+
+
+    // Nastavenie typu DAO pred vytvorenim DAO a services.
+    public void setDaoType(DaoType daoType) {
+        this.daoType = daoType;
+    }
+
+    // Ziskanie aktualneho typu DAO.
+    public DaoType getDaoType() {
+        return daoType;
+    }
 
     // Windows hlasi staru casovu zonu "Europe/Kiev", ktoru novsi PostgreSQL nepozna.
     // Preto ju zmenime na nove meno "Europe/Kyiv". Volame aj z testov.
@@ -82,20 +116,48 @@ public enum Factory {
         return jdbcTemplate;
     }
 
+
+    //vytvorenie REST klienta
+    public RestOperations getRestOperations(){
+        if(restOperations == null){
+            restOperations = new RestOperations(new ObjectMapper().findAndRegisterModules(),
+                    URI.create("http://127.0.0.1:8080"),
+                    HttpClient.newHttpClient());
+        }
+
+        return restOperations;
+    }
+
     public LanguageDao getLanguageDao() {
         if (languageDao == null) {
-            languageDao = new PostgresLanguageDao(getJdbcTemplate());
+            switch (daoType){
+                case POSTGRESQL:
+                    languageDao = new PostgresLanguageDao(getJdbcTemplate());
+                    break;
+                case REST:
+                    languageDao = new RestLanguageDao(getRestOperations());
+                    break;
+            }
         }
         return languageDao;
     }
 
+    //userDao
     public UserDao getUserDao() {
         if (userDao == null) {
-            userDao = new PostgresUserDao(getJdbcTemplate());
+            switch (daoType) {
+                case POSTGRESQL:
+                    userDao = new PostgresUserDao(getJdbcTemplate());
+                    break;
+
+                case REST:
+                    userDao = new RestUserDao(getRestOperations());
+                    break;
+            }
         }
+
         return userDao;
     }
-
     public UserService getUserService() {
         if (userService == null) {
             userService = new UserService(getUserDao());
@@ -103,44 +165,84 @@ public enum Factory {
         return userService;
     }
 
-    //topic
+    //topic memory + rest
     public TopicDao getTopicDao(){
         if(topicDao == null){
-            topicDao = new PostgresTopicDao(getJdbcTemplate());
+            switch (daoType){
+                case POSTGRESQL:
+                    topicDao = new PostgresTopicDao(getJdbcTemplate());
+                    break;
+
+                case REST:
+                    topicDao = new RestTopicDao(getRestOperations());
+                    break;
+            }
         }
         return topicDao;
     }
 
     //lesson
-    public LessonDao getLessonDao(){
-        if(lessonDao == null){
-            lessonDao = new PostgresLessonDao(getJdbcTemplate());
+    public LessonDao getLessonDao() {
+        if (lessonDao == null) {
+            switch (daoType) {
+                case POSTGRESQL:
+                    lessonDao = new PostgresLessonDao(getJdbcTemplate());
+                    break;
+
+                case REST:
+                    lessonDao = new RestLessonDao(getRestOperations());
+                    break;
+            }
         }
         return lessonDao;
     }
 
     //learning_material
-    public LearningMaterialDao getLearningMaterialDao(){
-        if(learningMaterialDao == null){
-            learningMaterialDao = new PostgresLearningMaterialDao(getJdbcTemplate());
+    public LearningMaterialDao getLearningMaterialDao() {
+        if (learningMaterialDao == null) {
+            switch (daoType) {
+                case POSTGRESQL:
+                    learningMaterialDao = new PostgresLearningMaterialDao(getJdbcTemplate());
+                    break;
+
+                case REST:
+                    learningMaterialDao = new RestLearningMaterialDao(getRestOperations());
+                    break;
+            }
         }
 
         return learningMaterialDao;
     }
 
     //material_translation
-    public MaterialTranslationDao getMaterialTranslationDao(){
-        if(materialTranslationDao == null){
-            materialTranslationDao = new PostgresMaterialTranslationDao(getJdbcTemplate());
+    public MaterialTranslationDao getMaterialTranslationDao() {
+        if (materialTranslationDao == null) {
+            switch (daoType) {
+                case POSTGRESQL:
+                    materialTranslationDao = new PostgresMaterialTranslationDao(getJdbcTemplate());
+                    break;
+
+                case REST:
+                    materialTranslationDao = new RestMaterialTranslationDao(getRestOperations());
+                    break;
+            }
         }
 
         return materialTranslationDao;
     }
 
     //user_lesson
-    public UserLessonDao getUserLessonDao(){
-        if(userLessonDao == null){
-            userLessonDao = new PostgresUserLessonDao(getJdbcTemplate());
+    public UserLessonDao getUserLessonDao() {
+        if (userLessonDao == null) {
+            switch (daoType) {
+                case POSTGRESQL:
+                    userLessonDao = new PostgresUserLessonDao(getJdbcTemplate());
+                    break;
+
+                case REST:
+                    userLessonDao = new RestUserLessonDao(getRestOperations());
+                    break;
+            }
         }
 
         return userLessonDao;
@@ -149,22 +251,50 @@ public enum Factory {
     //attempt
     public AttemptDao getAttemptDao() {
         if (attemptDao == null) {
-            attemptDao = new PostgresAttemptDao(getJdbcTemplate());
+            switch (daoType) {
+                case POSTGRESQL:
+                    attemptDao = new PostgresAttemptDao(getJdbcTemplate());
+                    break;
+
+                case REST:
+                    attemptDao = new RestAttemptDao(getRestOperations());
+                    break;
+            }
         }
+
         return attemptDao;
     }
 
+    //attempt question
     public AttemptQuestionDao getAttemptQuestionDao() {
         if (attemptQuestionDao == null) {
-            attemptQuestionDao = new PostgresAttemptQuestionDao(getJdbcTemplate());
+            switch (daoType) {
+                case POSTGRESQL:
+                    attemptQuestionDao = new PostgresAttemptQuestionDao(getJdbcTemplate());
+                    break;
+
+                case REST:
+                    attemptQuestionDao = new RestAttemptQuestionDao(getRestOperations());
+                    break;
+            }
         }
+
         return attemptQuestionDao;
     }
-
+    //attempt answer
     public AttemptAnswerDao getAttemptAnswerDao() {
         if (attemptAnswerDao == null) {
-            attemptAnswerDao = new PostgresAttemptAnswerDao(getJdbcTemplate());
+            switch (daoType) {
+                case POSTGRESQL:
+                    attemptAnswerDao = new PostgresAttemptAnswerDao(getJdbcTemplate());
+                    break;
+
+                case REST:
+                    attemptAnswerDao = new RestAttemptAnswerDao(getRestOperations());
+                    break;
+            }
         }
+
         return attemptAnswerDao;
     }
 
@@ -201,4 +331,5 @@ public enum Factory {
         }
         return contentService;
     }
+
 }

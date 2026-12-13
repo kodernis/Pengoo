@@ -4,6 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.ToString;
+
 import java.time.LocalDateTime;
 
 // Entita User pouzivatelsky ucet (tabulka users).
@@ -16,7 +19,9 @@ public class User {
     private Long id;
     private String username;
     private String email;
-    private String passwordHash;        // heslo ulozene ako BCrypt hash, nikdy nie ako obycajny text
+    @JsonIgnore
+    @ToString.Exclude
+    private String passwordHash;     // heslo ulozene ako BCrypt hash, nikdy nie ako obycajny text
     private Long preferredLanguageId;   // id z tabulky language
     private boolean admin;
     private LocalDateTime createdAt;
