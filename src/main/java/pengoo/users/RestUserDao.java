@@ -164,4 +164,8 @@ public class RestUserDao implements UserDao {
     public User changeLanguage(long languageId) {
         return updateProfile("/profile/language/" + languageId, null);
     }
+    //odhlasenie pouzivatela.
+    public void logout() {
+        restOperations.logout();
+    }
 }

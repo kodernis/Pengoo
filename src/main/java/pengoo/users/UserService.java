@@ -86,6 +86,13 @@ public class UserService {
     }
 
     public void changeUsername(User user, String newUsername) {
+        //zmena mena cez REST.
+        if (userDao instanceof RestUserDao restUserDao) {
+            User updated = restUserDao.changeUsername(newUsername);
+            user.setUsername(updated.getUsername());
+            return;
+        }
+
         if (newUsername.isBlank()) {
             throw new IllegalArgumentException("validation.usernameEmpty");
         }
@@ -101,6 +108,16 @@ public class UserService {
     }
 
     public void changeEmail(User user, String newEmail) {
+
+        //zmena e-mailu cez REST.
+        if (userDao instanceof RestUserDao restUserDao) {
+            User updated = restUserDao.changeEmail(newEmail);
+
+            restUserDao.updateCredentials(updated.getEmail(), null);
+            user.setEmail(updated.getEmail());
+            return;
+        }
+
         if (newEmail.isBlank() || !newEmail.contains("@")) {
             throw new IllegalArgumentException("validation.email");
         }
@@ -115,6 +132,14 @@ public class UserService {
     }
 
     public void changePassword(User user, String newPassword) {
+
+        //zmena hesla cez REST.
+        if (userDao instanceof RestUserDao restUserDao) {
+            restUserDao.changePassword(newPassword);
+            restUserDao.updateCredentials(user.getEmail(), newPassword);
+            return;
+        }
+
         if (newPassword.length() < 6) {
             throw new IllegalArgumentException("validation.passwordLength");
         }
@@ -123,12 +148,18 @@ public class UserService {
     }
 
     public void changeLanguage(User user, Language language) {
+        //zmena jazyka cez REST.
+        if (userDao instanceof RestUserDao restUserDao) {
+            User updated = restUserDao.changeLanguage(language.getId());
+            user.setPreferredLanguageId(updated.getPreferredLanguageId());
+            return;
+        }
+
         user.setPreferredLanguageId(language.getId());
         userDao.update(user);
     }
 
     // ===== Admin panel =====
-
     public List<User> getAllUsers() {
         return userDao.getAll();
     }
@@ -156,8 +187,41 @@ public class UserService {
     }
 
     // admin upravi pouzivatela; prazdne heslo = heslo sa nemeni
-    public void updateUser(User target, String username, String email, String newPassword,
-                           Language language, boolean admin, User currentUser) {
+    public void updateUser(User target, String username, String email,
+                           String newPassword, Language language,
+                           boolean admin, User currentUser) {
+
+        //uprava pouzivatela cez REST.
+        if (userDao instanceof RestUserDao restUserDao) {
+
+            restUserDao.update(target.getId(), new UserRequest(
+                    username,
+                    email,
+                    newPassword,
+                    newPassword,
+                    language == null ? null : language.getId(),
+                    admin
+            ));
+
+            target.setUsername(username.trim());
+            target.setEmail(email.trim().toLowerCase());
+            target.setPreferredLanguageId(language.getId());
+            target.setAdmin(admin);
+
+            if (target.getId().equals(currentUser.getId())) {
+                restUserDao.updateCredentials(
+                        target.getEmail(), newPassword);
+
+                currentUser.setUsername(target.getUsername());
+                currentUser.setEmail(target.getEmail());
+                currentUser.setPreferredLanguageId(
+                        target.getPreferredLanguageId());
+                currentUser.setAdmin(target.isAdmin());
+            }
+
+            return;
+        }
+
         if (username.isBlank() || email.isBlank()) {
             throw new IllegalArgumentException("validation.required");
         }
@@ -194,5 +258,12 @@ public class UserService {
             throw new IllegalArgumentException("admin.error.deleteSelf");
         }
         userDao.delete(target.getId());
+    }
+
+    //ohlasenie pouzivatela.
+    public void logout() {
+        if (userDao instanceof RestUserDao restUserDao) {
+            restUserDao.logout();
+        }
     }
 }

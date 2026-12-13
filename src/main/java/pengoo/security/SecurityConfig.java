@@ -101,6 +101,11 @@ public class SecurityConfig {
                                 "/attempt-questions/**",
                                 "/attempt-answers/**")
                         .authenticated()
+
+                        //uprava vlastneho profilu.
+                        .requestMatchers(HttpMethod.PUT, "/profile/**")
+                        .authenticated()
+
                         .anyRequest().denyAll()
                 );
 

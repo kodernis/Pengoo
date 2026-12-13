@@ -215,6 +215,7 @@ public class ProfileController {
 
     @FXML
     void logout() {
+        userService.logout();
         Session.setCurrentUser(null);
         I18n.resetLanguage();
         ScreenSwitcher.switchTo(logoutButton, "Login.fxml");
