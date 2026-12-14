@@ -10,6 +10,7 @@ import javafx.scene.control.TextField;
 import pengoo.Factory;
 import pengoo.I18n;
 import pengoo.languages.Language;
+import pengoo.rest.RestClientException;
 
 // controller pre registraciu.
 public class RegisterController {
@@ -73,6 +74,9 @@ public class RegisterController {
             ScreenSwitcher.switchTo(registerButton, "Login.fxml");
         } catch (IllegalArgumentException e) {
             errorLabel.setText(I18n.get(e.getMessage()));
+        } catch (RestClientException e) {
+            // server nebezi alebo neodpoveda.
+            errorLabel.setText(I18n.get("error.server"));
         }
     }
 

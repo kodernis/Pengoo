@@ -359,7 +359,7 @@ public class PracticeController {
             );
         }
     }
-    // Uvolnenie prostriedkov pred opustenim aktualneho cvicenia.
+    // uvolnenie cvicenia pred odchodom.
     private void disposeExercise() {
         if (currentExercise != null) {
             currentExercise.dispose();

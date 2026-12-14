@@ -14,7 +14,7 @@ import java.io.IOException;
 // nacita fxml a vymeni obsah sceny.
 public class ScreenSwitcher {
 
-    // Dialog ma vlastnu scenu, preto prevezme aktualne CSS.
+    // dialog ma vlastnu scenu, dame mu css.
     public static void styleDialog(Node node, Dialog<?> dialog) {
         dialog.getDialogPane().getStylesheets().setAll(node.getScene().getStylesheets());
     }
@@ -35,7 +35,7 @@ public class ScreenSwitcher {
         }
     }
 
-    // Prepnutie obrazovky s nastavenim controllera.
+    // prepnutie obrazovky + nastavenie controllera.
     public static <T> void switchTo(Node node, String fxmlName, Consumer<T> configure) {
         try {
             FXMLLoader loader = new FXMLLoader(

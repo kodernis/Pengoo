@@ -8,11 +8,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.Map;
 
-// Spolocne spracovanie chyb pre vsetky REST controllery na serveri.
-// Ked databaza odmietne zmenu (duplicitny zaznam alebo zaznam, ktory sa este pouziva),
-// server vrati 409 Conflict namiesto 500. Rest*Dao na klientovi z 409 opat vytvori
-// DuplicateKeyException alebo DataIntegrityViolationException, ktore ocakava ContentService.
-// DuplicateKeyException je podtrieda DataIntegrityViolationException, preto staci jedna metoda.
+// chyby z db pre vsetky rest controllery.
+// duplicita alebo zaznam ktory sa pouziva -> 409 namiesto 500,
+// Rest*Dao z toho spravi vynimku pre ContentService.
+// DuplicateKeyException je podtrieda, staci jedna metoda.
 @RestControllerAdvice
 public class RestErrorHandler {
 

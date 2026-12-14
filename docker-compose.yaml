@@ -10,7 +10,9 @@ services:
       - "127.0.0.1:5432:5432"
     volumes:
       - pengoo_data:/var/lib/postgresql/data
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      # skripty sa spustia iba pri prvom vytvoreni databazy, v poradi podla mena
+      - ./init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+      - ./data.sql:/docker-entrypoint-initdb.d/02_data.sql:ro
 
 volumes:
   pengoo_data:

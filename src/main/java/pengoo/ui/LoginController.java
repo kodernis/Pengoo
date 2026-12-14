@@ -10,6 +10,7 @@ import pengoo.Factory;
 import pengoo.Session;
 import pengoo.users.User;
 import pengoo.languages.Language;
+import pengoo.rest.RestClientException;
 
 // controller pre login.
 public class LoginController {
@@ -31,7 +32,7 @@ public class LoginController {
     void login() {
         try {
             User user = Factory.INSTANCE.getUserService().login(emailField.getText(), passwordField.getText());
-            // Po prihlaseni ma preferovany jazyk prednost pred systemovym.
+            // po prihlaseni jazyk z profilu.
             Language language = Factory.INSTANCE.getLanguageDao().getById(user.getPreferredLanguageId());
             Session.setCurrentUser(user);
             if (language != null) {
@@ -42,6 +43,9 @@ public class LoginController {
             ScreenSwitcher.switchTo(loginButton, "Topics.fxml");
         } catch (IllegalArgumentException e) {
             errorLabel.setText(I18n.get(e.getMessage()));
+        } catch (RestClientException e) {
+            // server nebezi alebo neodpoveda.
+            errorLabel.setText(I18n.get("error.server"));
         }
     }
 

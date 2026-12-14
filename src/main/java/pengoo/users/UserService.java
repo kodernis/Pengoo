@@ -9,7 +9,7 @@ import java.util.List;
 
 // logika pre registraciu a prihlasenie.
 // najprv kontrola udajov, potom UserDao.
-// Ak je nieco zle, vyhodi IllegalArgumentException s klucom prekladu chyby.
+// chyba = IllegalArgumentException s klucom prekladu.
 public class UserService {
 
     private final UserDao userDao;

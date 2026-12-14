@@ -19,11 +19,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 
-// Generovanie cviceni z ucebnych materialov.
+// generovanie cviceni z materialov.
 public class ExerciseService {
 
     private final LearningMaterialDao materialDao;
     private final MaterialTranslationDao translationDao;
+
+    // vsetky preklady naraz, inak pri REST stovky poziadaviek a test sa nacitava dlho.
+    private List<MaterialTranslation> allTranslations = new ArrayList<>();
 
     public ExerciseService(LearningMaterialDao materialDao,
                            MaterialTranslationDao translationDao) {
@@ -31,7 +34,7 @@ public class ExerciseService {
         this.translationDao = translationDao;
     }
 
-    // Porovnanie textov bez rozdielu velkych pismen a okrajovych medzier.
+    // porovnanie textov bez velkych pismen a medzier.
     private boolean containsText(List<String> texts, String text) {
         for (String value : texts) {
             if (value.strip().equalsIgnoreCase(text.strip())) {
@@ -42,11 +45,12 @@ public class ExerciseService {
     }
 
     private List<String> getTranslations(LearningMaterial material, long languageId) {
-        List<MaterialTranslation> translations =
-                translationDao.getByMaterialAndLanguage(material.getId(), languageId);
-
         List<String> texts = new ArrayList<>();
-        for (MaterialTranslation translation : translations) {
+        for (MaterialTranslation translation : allTranslations) {
+            if (!material.getId().equals(translation.getMaterialId())
+                    || translation.getLanguageId() != languageId) {
+                continue;
+            }
             String text = translation.getTranslation();
             if (text != null && !text.isBlank() && !containsText(texts, text)) {
                 texts.add(text.strip());
@@ -80,7 +84,7 @@ public class ExerciseService {
         return wrongTranslations;
     }
 
-    // Pridame iba tolko moznosti z inych lekcii, kolko este chyba.
+    // doplnime moznosti z inych lekcii ak chybaju.
     private void addMissingOptions(List<String> wrongAnswers, List<String> candidates) {
         List<String> shuffled = new ArrayList<>(candidates);
         Collections.shuffle(shuffled);
@@ -119,7 +123,7 @@ public class ExerciseService {
         return options;
     }
 
-    // CHOICE: anglicky text -> preklad.
+    // CHOICE: anglicky -> preklad.
     private AttemptQuestion createChoiceQuestion(
             LearningMaterial material,
             List<LearningMaterial> materials,
@@ -134,7 +138,7 @@ public class ExerciseService {
         Collections.shuffle(correctTranslations);
         String correct = correctTranslations.get(0);
 
-        // Rovnaky anglicky text moze byt aj v inej lekcii.
+        // rovnaky text moze byt aj v inej lekcii.
         for (LearningMaterial other : allMaterials) {
             if (!other.getId().equals(material.getId())
                     && other.getTextEn().strip().equalsIgnoreCase(material.getTextEn().strip())) {
@@ -184,7 +188,7 @@ public class ExerciseService {
         return wrongEnglish;
     }
 
-    // CHOICE: preklad -> anglicky text.
+    // CHOICE: preklad -> anglicky.
     private AttemptQuestion createReverseChoiceQuestion(
             LearningMaterial material,
             List<LearningMaterial> materials,
@@ -199,7 +203,7 @@ public class ExerciseService {
         String questionText = translations.get(0);
         String correct = material.getTextEn();
 
-        // Vylucime aj ine anglicke texty s rovnakym spravnym prekladom.
+        // vylucime texty s rovnakym prekladom.
         List<String> correctEnglish = new ArrayList<>();
         correctEnglish.add(correct);
         for (LearningMaterial candidate : allMaterials) {
@@ -223,7 +227,7 @@ public class ExerciseService {
                 ExerciseType.CHOICE.name(), questionText, correct, options);
     }
 
-    // SENTENCE: doplnenie povodneho slova do vety.
+    // SENTENCE: doplnenie slova do vety.
     private AttemptQuestion createSentenceQuestion(
             LearningMaterial sentence,
             List<LearningMaterial> materials,
@@ -235,7 +239,7 @@ public class ExerciseService {
                 continue;
             }
 
-            // Hladame cele slovo, nie jeho cast (car != carrot).
+            // cele slovo, nie cast (car != carrot).
             Pattern pattern = Pattern.compile(
                     "\\b" + Pattern.quote(word.getTextEn().strip()) + "\\b",
                     Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
@@ -274,10 +278,11 @@ public class ExerciseService {
         }
 
         List<LearningMaterial> allMaterials = materialDao.getAll();
+        allTranslations = translationDao.getAll();
         Collections.shuffle(materials);
 
-        // Cvicenia ukladame do skupin, aby sa otazky
-        // typu miesani nerozdelili.
+        // cvicenia v skupinach aby sa matching
+        // nerozdelil.
         List<List<AttemptQuestion>> exercises = new ArrayList<>();
 
         for (LearningMaterial material : materials) {
@@ -290,7 +295,7 @@ public class ExerciseService {
                 );
             }
 
-            // Ak sa cvicenie neda vytvorit, pouzijeme CHOICE.
+            // ak sa neda, tak CHOICE.
             if (question == null) {
                 if (ThreadLocalRandom.current().nextBoolean()) {
                     question = createChoiceQuestion(
@@ -319,7 +324,7 @@ public class ExerciseService {
             }
         }
 
-        // Vytvorenie jedneho AUDIO cvicenia.
+        // jedno AUDIO cvicenie.
         for (LearningMaterial material : materials) {
             if (material.getMaterialType() != MaterialType.WORD) {
                 continue;
@@ -332,16 +337,16 @@ public class ExerciseService {
                 break;
             }
         }
-        // MATCHING obsahuje styri otazky v jednej skupine.
+        // MATCHING = 4 otazky v jednej skupine.
         List<AttemptQuestion> matchingQuestions =
                 createMatchingQuestions(materials, languageId);
 
         if (!matchingQuestions.isEmpty()) {
             exercises.add(matchingQuestions);
         }
-        // Zamiesame cele cvicenia, nie jednotlive otazky.
+        // miesame cele cvicenia, nie otazky.
         Collections.shuffle(exercises);
-        // Skupiny spojime do jedneho zoznamu otazok.
+        // skupiny do jedneho zoznamu.
         for (List<AttemptQuestion> exercise : exercises) {
             questions.addAll(exercise);
         }
@@ -427,7 +432,7 @@ public class ExerciseService {
         );
     }
 
-    // MATCHING: vytvorenie styroch dvojic slov a prekladov.
+    // MATCHING: 4 dvojice slovo - preklad.
     private List<AttemptQuestion> createMatchingQuestions(
             List<LearningMaterial> materials,
             long languageId) {

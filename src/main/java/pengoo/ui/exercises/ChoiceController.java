@@ -57,8 +57,8 @@ public class ChoiceController implements ExerciseController {
         }
     }
 
-    // Vrati text vybranej odpovede.
-    // Ak pouzivatel nic nevybral, vrati null.
+    // vybrana odpoved
+    // alebo null.
     @Override
     public String getSelectedAnswer() {
 

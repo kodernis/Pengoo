@@ -1,14 +1,14 @@
--- Aktualizacia existujucej databazy: pravidla ON DELETE pre cudzie kluce (bez straty dat).
--- init.sql uz tieto pravidla obsahuje, tento skript je iba pre databazu vytvorenu skor.
+-- pridanie ON DELETE do starej databazy (data ostanu).
+-- nova databaza to ma uz v init.sql.
 --
--- Spustenie (z priecinka projektu, Docker volume sa nemaze):
+-- spustenie:
 --   docker cp migration_cascade.sql pengoo-postgres:/migration_cascade.sql
 --   docker exec pengoo-postgres psql -U pengoo -d pengoo -f /migration_cascade.sql
 --
--- CASCADE  - pri vymazani riadku sa automaticky vymazu aj riadky, ktore nan odkazuju.
--- RESTRICT - riadok nejde vymazat, kym nan nieco odkazuje (chrani historiu testov).
--- Mena obmedzeni su predvolene mena PostgreSQL: <tabulka>_<stlpec>_fkey.
--- Vsetko je v jednej transakcii: ak jeden prikaz zlyha, nezmeni sa nic.
+-- CASCADE - zmaze aj riadky ktore odkazuju.
+-- RESTRICT - neda sa zmazat kym nan nieco odkazuje (historia testov).
+-- mena obmedzeni su predvolene: <tabulka>_<stlpec>_fkey.
+-- vsetko v jednej transakcii.
 
 BEGIN;
 

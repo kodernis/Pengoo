@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Karta Preklady: tabulka a formular -->
+<!-- karta preklady -->
 <HBox spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="pengoo.ui.admin.AdminTranslationsController">
     <padding>

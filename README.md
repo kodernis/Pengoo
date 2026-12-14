@@ -36,7 +36,7 @@ Projekt na predmet PAZ1c (UPJŠ Košice).
 | JSON (možnosti otázok) | [Jackson](https://github.com/FasterXML/jackson) |
 | Gettery/settery | [Lombok](https://projectlombok.org) |
 | Testy | [JUnit 5](https://junit.org/junit5/) + [Testcontainers](https://testcontainers.com) |
-| Zvuky v demo dátach | vygenerované syntézou reči [flite](http://www.festvox.org/flite/) |
+| Zvuky slov a viet | vygenerované syntézou reči [flite](http://www.festvox.org/flite/) |
 
 ## Požiadavky
 
@@ -55,25 +55,21 @@ docker compose up -d
 ```
 
 Vytvorí sa kontajner `pengoo-postgres` (databáza, používateľ aj heslo: `pengoo`, port `5432`).
-Pri prvom spustení sa automaticky vykoná `init.sql` – vytvoria sa tabuľky a jazyky.
+Pri prvom spustení sa automaticky vykoná `init.sql` (tabuľky a jazyky) a potom `data.sql` (obsah aplikácie).
 
-### 2. Testovacie dáta
+### 2. Obsah aplikácie
 
-Tri témy (Jedlo, Zvieratá, Farby), každá s jednou lekciou, slovami, vetami, prekladmi a zvukmi
-(`demo_fix_sentences.sql` mení vety tak, aby do medzery v cvičení Sentence sedelo iba jedno slovo):
+`data.sql` obsahuje 6 tém (Základy, Rodina a domov, Jedlo a nápoje, Zvieratá, Farby a oblečenie,
+Mesto a cestovanie), v každej 2 lekcie. Každá lekcia má 6 slov, 2–3 frázy a 2 vety s transkripciou,
+prekladom do slovenčiny a ukrajinčiny a zvukom (`media/audio`).
+
+Ak databáza už existovala pred touto verziou, obsah treba nahrať ručne (skript sa dá spustiť aj opakovane –
+zmaže staré témy a históriu testov, používatelia ostanú):
 
 ```
-docker cp demo_data.sql pengoo-postgres:/demo_data.sql
-docker exec pengoo-postgres psql -U pengoo -d pengoo -f /demo_data.sql
-
-docker cp demo_audio.sql pengoo-postgres:/demo_audio.sql
-docker exec pengoo-postgres psql -U pengoo -d pengoo -f /demo_audio.sql
-
-docker cp demo_fix_sentences.sql pengoo-postgres:/demo_fix_sentences.sql
-docker exec pengoo-postgres psql -U pengoo -d pengoo -f /demo_fix_sentences.sql
+docker cp data.sql pengoo-postgres:/data.sql
+docker exec pengoo-postgres psql -U pengoo -d pengoo -f /data.sql
 ```
-
-Skripty sa spúšťajú **raz a v tomto poradí**. Zvukové súbory sú v priečinku `media/audio`.
 
 ### 3. REST server
 
@@ -146,7 +142,7 @@ init.sql        schéma databázy
   V IntelliJ: *Settings → Editor → File Encodings* → *Default encoding for properties files* = **ISO-8859-1**
   a zapnúť **Transparent native-to-ascii conversion**. Potom sa v editore zobrazujú normálne písmená.
 - Ak databáza vznikla zo staršej verzie `init.sql`, treba raz spustiť `migration_cascade.sql`
-  (rovnako ako demo dáta cez `docker cp` a `psql -f`).
+  (rovnako ako `data.sql` cez `docker cp` a `psql -f`).
 - Každá entita má dve implementácie DAO: `Postgres*Dao` (JdbcTemplate) a `Rest*Dao` (HTTP klient).
   Ktorú použiť, určuje `Factory.setDaoType(...)` – server používa POSTGRESQL, aplikácia REST.
 - Ak Windows hlási časové pásmo `Europe/Kiev`, aplikácia ho sama prepne na `Europe/Kyiv`.

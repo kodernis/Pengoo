@@ -14,8 +14,7 @@ public interface ExerciseController {
 
     void showResult(String correctAnswer); //vizualne ukazuje result odpovede (green, red)
 
-    // Uvolnenie prostriedkov pri opusteni cvicenia.
-    // Pouziva sa hlavne na zastavenie a uvolnenie prehravaca audia.
-    // Ostatne cvicenia nemusia tuto metodu implementovat.
+    // pri odchode z cvicenia, hlavne pre audio prehravac.
+    // ostatne cvicenia ju nemusia mat.
     default void dispose(){}
 }

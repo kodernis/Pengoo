@@ -3,12 +3,12 @@ package pengoo;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
-// Sprava aktualneho jazyka aplikacie.
+// jazyk aplikacie.
 public class I18n {
 
     private static Locale locale = getSystemLocale();
 
-    // Vyber podporovaneho systemoveho jazyka.
+    // systemovy jazyk ak ho podporujeme.
     private static Locale getSystemLocale() {
         String language = Locale.getDefault().getLanguage();
 
@@ -19,22 +19,22 @@ public class I18n {
         return Locale.forLanguageTag("sk");
     }
 
-    // Nastavenie preferovaneho jazyka pouzivatela.
+    // jazyk pouzivatela.
     public static void setLanguage(String language) {
         locale = Locale.forLanguageTag(language);
     }
 
-    // Navrat k systemovemu jazyku po odhlaseni.
+    // po odhlaseni systemovy jazyk.
     public static void resetLanguage() {
         locale = getSystemLocale();
     }
 
-    // Nacitanie prekladov pre aktualny jazyk.
+    // nacitanie prekladov.
     public static ResourceBundle getBundle() {
         return ResourceBundle.getBundle("i18n.messages", locale);
     }
 
-    // Ziskanie prekladu podla kluca.
+    // preklad podla kluca.
     public static String get(String key) {
         return getBundle().getString(key);
     }

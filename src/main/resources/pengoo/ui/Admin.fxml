@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<!-- Admin panel: 5 kariet, kazda je samostatny FXML so svojim controllerom (fx:include) -->
+<!-- admin panel, 5 kariet cez fx:include -->
 <BorderPane prefHeight="750.0" prefWidth="1100.0" styleClass="root-pane"
             xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="pengoo.ui.AdminController">

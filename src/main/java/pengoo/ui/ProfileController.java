@@ -80,7 +80,7 @@ public class ProfileController {
             }
         }
 
-        // Nastavenie aktualnej temy
+        // aktualna tema
         themeBox.getItems().addAll(I18n.get("profile.theme.light"), I18n.get("profile.theme.dark"));
         themeBox.getSelectionModel().select(darkMode ? 1 : 0);
 
@@ -182,11 +182,11 @@ public class ProfileController {
         }
         userService.changeLanguage(user, language);
         I18n.setLanguage(language.getCode());
-        // Nacitanie profilu s novymi prekladmi bez restartu aplikacie.
+        // znova nacitame profil s novym jazykom.
         ScreenSwitcher.switchTo(languageBox, "Profile.fxml");
     }
 
-    // Prepnutie temy bez restartu aplikacie.
+    // prepnutie temy bez restartu.
     @FXML
     void changeTheme() {
         if (themeBox.getScene() == null) {

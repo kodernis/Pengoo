@@ -83,12 +83,12 @@ public enum Factory {
 
 
 
-    // Nastavenie typu DAO pred vytvorenim DAO a services.
+    // typ dao, nastavit pred vytvorenim dao.
     public void setDaoType(DaoType daoType) {
         this.daoType = daoType;
     }
 
-    // Ziskanie aktualneho typu DAO.
+    // aktualny typ dao.
     public DaoType getDaoType() {
         return daoType;
     }

@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
 
-// Spracovanie priebehu testu a jeho vysledkov.
+// priebeh testu a vysledky.
 public class PracticeService {
 
     private final ExerciseService exerciseService;
