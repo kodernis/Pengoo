@@ -627,4 +627,35 @@ FROM learning_material m
 ) AS t(text_en, translation) ON m.text_en = t.text_en
 WHERE m.lesson_id = (SELECT id FROM lesson WHERE title = 'Transport');
 
+-- Obrazky pre lekciu Fruit
+UPDATE learning_material
+SET image_url = 'media/images/apple.jpg'
+WHERE text_en = 'apple' AND material_type = 'WORD'
+  AND lesson_id = (SELECT id FROM lesson WHERE title = 'Fruit');
+
+UPDATE learning_material
+SET image_url = 'media/images/banan.jpg'
+WHERE text_en = 'banana' AND material_type = 'WORD'
+  AND lesson_id = (SELECT id FROM lesson WHERE title = 'Fruit');
+
+UPDATE learning_material
+SET image_url = 'media/images/orange.jpg'
+WHERE text_en = 'orange' AND material_type = 'WORD'
+  AND lesson_id = (SELECT id FROM lesson WHERE title = 'Fruit');
+
+UPDATE learning_material
+SET image_url = 'media/images/grapes.jpg'
+WHERE text_en = 'grapes' AND material_type = 'WORD'
+  AND lesson_id = (SELECT id FROM lesson WHERE title = 'Fruit');
+
+UPDATE learning_material
+SET image_url = 'media/images/lemon.jpg'
+WHERE text_en = 'lemon' AND material_type = 'WORD'
+  AND lesson_id = (SELECT id FROM lesson WHERE title = 'Fruit');
+
+UPDATE learning_material
+SET image_url = 'media/images/strawberry.jpg'
+WHERE text_en = 'strawberry' AND material_type = 'WORD'
+  AND lesson_id = (SELECT id FROM lesson WHERE title = 'Fruit');
+
 COMMIT;
